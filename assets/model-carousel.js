@@ -264,7 +264,7 @@
 /* Keep current content modules separate from the legacy index.html. */
 (() => {
   const modules = [
-    ['rf-profile-enhancements', 'assets/profile-enhancements.js?v=20260912-profile'],
+    ['rf-profile-enhancements', 'assets/profile-enhancements.js?v=20261130-training-label'],
     ['rf-site-context', 'assets/site-context.js?v=20261023-a11y']
   ];
   modules.forEach(([id, src]) => {
