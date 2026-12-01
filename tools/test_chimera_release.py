@@ -337,8 +337,9 @@ class LocalContentContract(unittest.TestCase):
         target = check.homepage_release()
         self.assertEqual(check.validate_homepage_captures(target, self.lock, self.inventory, check.ROOT), 16)
         false_target = copy.deepcopy(target)
-        package = f"SpectralForge-Chimera-{target['version']}-linux-x86_64.deb"
-        false_target["assets"][package] = "sha256:" + "0" * 64
+        capture = false_target.get("capture_release", false_target)
+        package = f"SpectralForge-Chimera-{capture['version']}-linux-x86_64.deb"
+        capture["assets"][package] = "sha256:" + "0" * 64
         with self.assertRaisesRegex(check.InvalidRelease, "capture package mismatch"):
             check.validate_homepage_captures(false_target, self.lock, self.inventory, check.ROOT)
         inventory = copy.deepcopy(self.inventory)
@@ -350,11 +351,13 @@ class LocalContentContract(unittest.TestCase):
 
     def test_every_homepage_rejects_missing_copy_or_wrong_release_links(self):
         for original in [p for p in self.inventory if p["file"] != "manual/chimera.html"]:
-            for corruption in ["missing AAX exclusion", "wrong package"]:
+            for corruption in ["missing AAX exclusion", "wrong package", "stale expiry"]:
                 page = copy.deepcopy(original)
                 if corruption == "wrong package":
                     link = next(link for link in page["links"] if "/releases/download/" in link["url"])
-                    link["url"] = link["url"].replace("1.5.0-beta.1", "1.4.1-beta.1")
+                    link["url"] = link["url"].replace(check.homepage_release()["version"], "0.0.0-beta.1")
+                elif corruption == "stale expiry":
+                    page["text"] = page["text"].replace(check.homepage_release()["expiry_display"][page["lang"]], "stale")
                 else:
                     page["downloadNote"] = "Choose an installer."
                 with self.subTest(lang=page["lang"], corruption=corruption), self.assertRaises(check.InvalidRelease):

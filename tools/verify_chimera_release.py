@@ -176,7 +176,13 @@ def validate_homepage_links(target, page):
     actual = {item["url"] for item in page["links"]
               if item["url"].startswith((base + "download/", base + "tag/"))}
     require(actual == expected, f"Incorrect homepage release link inventory: {page['file']}")
-    require(notes in {item["url"] for item in page["links"]}, "Missing source-pinned homepage release notes")
+    notes_asset = target.get("notes_asset")
+    if notes_asset is not None:
+        require(notes_asset in target["assets"], "Unpinned homepage release notes asset")
+        notes = downloads + notes_asset
+    require(notes in {item["url"] for item in page["links"]}, "Missing pinned homepage release notes")
+    if "expiry_display" in target:
+        require(target["expiry_display"][page["lang"]] in page["text"], "Wrong homepage beta expiry")
     require(page.get("releaseVersion") == "OPEN BETA · " + target["tag"], "Wrong homepage display version")
     excluded = {
         "en": "AAX for Pro Tools is not included in this beta.",
@@ -202,6 +208,7 @@ def validate_homepage_public(target):
 
 
 def validate_homepage_captures(target, lock, inventory, root):
+    target = target.get("capture_release", target)
     path = "assets/chimera/screens-beta150-linux-provenance.json"
     require(path in lock["reviewed_files"], "Unreviewed released homepage screenshot provenance")
     proof = json.loads((root / path).read_text())
