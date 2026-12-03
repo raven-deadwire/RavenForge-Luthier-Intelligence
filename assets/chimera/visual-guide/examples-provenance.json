@@ -1,0 +1,46 @@
+{
+  "source": "https://github.com/raven-deadwire/RavenForge-Luthier-Intelligence/blob/d97d7db758836be6dffb821454677073a97dd424/assets/chimera/screens-beta150-linux-provenance.json",
+  "evidence_boundary": "Operator-captured published standalone UI only. No audio, real DAW, publisher signing, OBS, Pro Tools or AAX qualification.",
+  "images": [
+    {
+      "path": "dual-example.webp",
+      "source": "rigs-dual-beta150-linux.png",
+      "source_sha256": "3b49b992a9f33206f0cbd85f7564db047eb68d8973e8728e2bc17551ae3777e7",
+      "sha256": "7f439c652b81e920382b6b2766687d393e1bed4856c4316a2fcd84bd1be43425",
+      "width": 1188,
+      "height": 814
+    },
+    {
+      "path": "matrix-example.webp",
+      "source": "matrix-hero-beta150-linux.png",
+      "source_sha256": "0233b515fc83f2afec29009c09168f0829ed52b7a73a6a5bb5b48fdd2829c76e",
+      "sha256": "78cd1482ffd034408c1ac837bd4400707b52065cbc28e12cab6f2b66cdff08bb",
+      "width": 1188,
+      "height": 814
+    },
+    {
+      "path": "dynamics-example.webp",
+      "source": "dynamics-beta150-linux.png",
+      "source_sha256": "fbc0a241e4e44ddebb3feb5ea0597860a8e614fa1f32b929cc01721eb60bca9f",
+      "sha256": "9d8f72314654215dcb142d5544467b4d37117b3280cdaa2b88bb6fec5c19bb3d",
+      "width": 1188,
+      "height": 814
+    },
+    {
+      "path": "cabinet-library-example.webp",
+      "source": "cabinet-library-beta150-linux.png",
+      "source_sha256": "4b9304ec55d152fee75285269dfb5e3cc7ad0c9ee485ed6b6c4f467256bf84fb",
+      "sha256": "d7d823eff1dc5305be713b0e852c15ccf99042303f5125108e2e78d038a2b8cb",
+      "width": 1188,
+      "height": 814
+    },
+    {
+      "path": "cabinet-room-example.webp",
+      "source": "cabinet-room-beta150-linux.png",
+      "source_sha256": "913d208a5390520c4e7afd4f53d4d8b04eeb35cbce3098261718da83e835ff83",
+      "sha256": "2f3120e3f50a26139cd94fe06e0d36890a6779254d48a3b1e4ef1290b228260c",
+      "width": 1188,
+      "height": 814
+    }
+  ]
+}
