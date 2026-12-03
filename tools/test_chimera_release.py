@@ -422,6 +422,27 @@ for (const lang of ['en', 'ko', 'de']) {
             with self.subTest(path=path), self.assertRaisesRegex(check.InvalidRelease, "changed since source review"):
                 check.validate_local(lock, self.inventory)
 
+    def test_online_manual_artwork_requires_exact_reviewed_source_and_path(self):
+        overrides = check.online_manual_artwork(self.lock)
+        self.assertEqual(len(overrides), 5)
+        for old_url, invalid in [
+            (url, check.RAW + self.lock["source_sha"] + "/" + path)
+            for path, (url, _) in overrides.items()
+        ] + [
+            (next(iter(overrides.values()))[0], check.RAW + self.lock["online_manual_artwork"]["source_sha"]
+             + "/Assets/Artwork/HeadShells/head-shell-00.png")
+        ]:
+            inventory = copy.deepcopy(self.inventory)
+            changed = 0
+            for page in inventory:
+                for item in page["links"]:
+                    if item["image"] and item["url"] == old_url:
+                        item["url"] = invalid
+                        changed += 1
+            self.assertGreater(changed, 0)
+            with self.subTest(url=invalid), self.assertRaises(check.InvalidRelease):
+                check.validate_local(self.lock, inventory)
+
     def test_missing_or_mutable_image_reference_is_blocked(self):
         for url in ["missing-chimera-image.png", check.RAW + "main/Assets/Artwork/anastrond.png"]:
             inventory = copy.deepcopy(self.inventory)
