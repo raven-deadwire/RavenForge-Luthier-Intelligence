@@ -33,9 +33,25 @@ const {chromium}=require('playwright');
       }
     }
     assert.equal(await page.locator('.manual-example').count(),11);
-    assert.equal(await page.locator('.manual-path li').count(),24);
+    assert.equal(await page.locator('.manual-path li').count(),20);
     assert.equal(await page.locator('#example-post + .manual-path + .manual-deep-dive').count(),1);
     assert.equal(await page.locator('#synthPageIntro + #example-synth + #synth-basic-waveforms').count(),1);
+    assert.equal(await page.locator('#preset-walkthrough-jump').getAttribute('href'),'#preset-walkthrough');
+    const preset=page.locator('#preset > #preset-walkthrough');
+    assert.equal(await preset.locator('.preset-step').count(),8);
+    assert.equal(await preset.locator('.preset-check').count(),8);
+    assert((await preset.locator('img').evaluateAll(async imgs=>Promise.all(imgs.map(async im=>{
+      im.loading='eager';await im.decode();return im.naturalWidth>300&&im.alt.includes(' · ');
+    })))).every(Boolean));
+    assert(await preset.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+    for(const step of [6,7]){
+     const shot=preset.locator('button[data-preset-view="'+step+'"]');
+     await shot.click();
+     assert(await page.locator('#visual-zoom-dialog').evaluate(dialog=>dialog.open));
+     assert(await page.locator('.vg-dialog-image img').evaluate(async im=>{await im.decode();return im.naturalWidth>300;}));
+     await page.keyboard.press('Escape');
+     assert(await shot.evaluate(button=>button===document.activeElement));
+    }
     const advanced=page.locator('#post .manual-deep-dive');
     assert.equal(await advanced.evaluate(n=>n.open),false);
     await advanced.locator('summary').click();
@@ -62,6 +78,7 @@ const {chromium}=require('playwright');
    await page.screenshot({path:path.join(output,'visual-manual-'+width+'.png')});
    await page.locator('#example-post').screenshot({path:path.join(output,'inline-post-'+width+'.png')});
    await page.locator('#manual-mode-screens').screenshot({path:path.join(output,'inline-rigs-'+width+'.png')});
+   await page.locator('.preset-step').last().screenshot({path:path.join(output,'preset-save-'+width+'.png')});
    await page.close();
    console.log('Visual manual PASS:',width,'px, Korean · English · German');
   }

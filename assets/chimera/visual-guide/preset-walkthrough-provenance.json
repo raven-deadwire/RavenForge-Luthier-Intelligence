@@ -1,0 +1,50 @@
+{
+  "source": "https://github.com/raven-deadwire/RavenForge-Luthier-Intelligence/blob/d97d7db758836be6dffb821454677073a97dd424/assets/chimera/screens-beta150-linux-provenance.json",
+  "images": [
+    {
+      "path": "preset-input-gate.webp",
+      "source": "rigs-dual-beta150-linux.png",
+      "source_version": "1.5.0-beta.1",
+      "sha256": "040231dab7cb5fde1268cc2d4b991301bc0db705a0db15915d12093b677c7763",
+      "source_sha256": "3b49b992a9f33206f0cbd85f7564db047eb68d8973e8728e2bc17551ae3777e7",
+      "crop_box_ltrb": [
+        12,
+        104,
+        434,
+        280
+      ],
+      "width": 844,
+      "height": 352
+    },
+    {
+      "path": "preset-ab-copy.webp",
+      "source": "rigs-dual-beta150-linux.png",
+      "source_version": "1.5.0-beta.1",
+      "sha256": "daf24a3567c1e4d1d9782924bf7481a4531a4951439b356061a4ecf033612bce",
+      "source_sha256": "3b49b992a9f33206f0cbd85f7564db047eb68d8973e8728e2bc17551ae3777e7",
+      "crop_box_ltrb": [
+        484,
+        38,
+        667,
+        97
+      ],
+      "width": 366,
+      "height": 118
+    },
+    {
+      "path": "preset-save-open.webp",
+      "source": "rigs-dual-beta150-linux.png",
+      "source_version": "1.5.0-beta.1",
+      "sha256": "3c5241f34a5fcf854f660be96fc03b6eab89bd2420f183434fa2931ac0f124ca",
+      "source_sha256": "3b49b992a9f33206f0cbd85f7564db047eb68d8973e8728e2bc17551ae3777e7",
+      "crop_box_ltrb": [
+        700,
+        118,
+        959,
+        210
+      ],
+      "width": 518,
+      "height": 184
+    }
+  ]
+}
