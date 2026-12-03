@@ -341,6 +341,8 @@ def validate_local(lock, inventory, root=ROOT):
                 and lock["reviewed_files"].get(filename) == record["sha256"],
                 "Native preset PNG differs from reviewed evidence: " + filename)
     image_prefix = RAW + lock["source_sha"] + "/"
+    online_artwork = online_manual_artwork(lock)
+    online_urls = {url: path for path, (url, _) in online_artwork.items()}
     images = set()
     for page in inventory:
         if page["file"] == "manual/chimera.html":
@@ -358,8 +360,14 @@ def validate_local(lock, inventory, root=ROOT):
                         or url in {WEB + "/releases/download/" + lock["tag"] + "/" + n for n in lock["assets"]},
                         "Unexpected historical release link in manual")
             if item["image"] and parsed.scheme:
-                require(url.startswith(image_prefix), f"Image must use the reviewed full source SHA: {url}")
-                path = unquote(url[len(image_prefix):])
+                is_manual = page["file"] == "manual/chimera.html"
+                if is_manual and url in online_urls:
+                    path = online_urls[url]
+                else:
+                    require(url.startswith(image_prefix), f"Image must use the reviewed full source SHA: {url}")
+                    path = unquote(url[len(image_prefix):])
+                    require(not is_manual or path not in online_artwork,
+                            f"Online manual uses superseded artwork: {path}")
                 require(path in lock["images"], f"Unreviewed image: {path}")
                 require(bool(item.get("alt")), f"Missing image description: {path}")
                 images.add(path)
@@ -369,6 +377,27 @@ def validate_local(lock, inventory, root=ROOT):
     require(images == set(lock["images"]), "Image inventory changed; review the source lock")
     return {"rendered_languages": ["en", "ko", "de"], "remote_images": len(images), "linked_assets": len(homepage["assets"]),
             "released_homepage_captures": homepage_captures}
+
+
+def online_manual_artwork(lock):
+    override = lock.get("online_manual_artwork")
+    if not override:
+        return {}
+    sha = override["source_sha"]
+    require(re.fullmatch(r"[0-9a-f]{40}", sha), "Mutable online artwork source")
+    blobs = override["blobs"]
+    require(blobs.keys() <= lock["images"].keys()
+            and all(re.fullmatch(r"[0-9a-f]{40}", digest) for digest in blobs.values()),
+            "Invalid online artwork inventory")
+    return {path: (RAW + sha + "/" + path, digest) for path, digest in blobs.items()}
+
+
+def validate_online_manual_artwork_public(lock):
+    for path, (url, digest) in online_manual_artwork(lock).items():
+        body, headers = fetch(url)
+        headers = {k.lower(): v for k, v in headers.items()}
+        require(headers.get("content-type", "").startswith("image/") and blob_sha(body) == digest,
+                f"Online artwork bytes differ from reviewed source: {path}")
 
 
 def validate_release_metadata(lock, release, tag_sha):
@@ -552,6 +581,7 @@ def main():
         if not args.offline:
             report["public"] = validate_public(lock)
             report["homepage_public"] = validate_homepage_public(homepage_release())
+            validate_online_manual_artwork_public(lock)
             report["public_verified"] = True
         report["status"] = "OFFLINE_PASS" if args.offline else "PUBLIC_PASS"
     except Exception as error:
