@@ -1,0 +1,41 @@
+{
+  "description": "Crops of genuine editor screenshots. The guide overlays numbered HTML annotations, which are not interactive controls. No draft POST, SYNTH, or CREATIVE artwork is depicted as shipped.",
+  "sources": [
+    {
+      "file": "easy.webp",
+      "url": "https://github.com/raven-deadwire/RavenForge-Luthier-Intelligence/blob/f67dafac8621a61b2b78af2b64f19cc0ee3251da/assets/chimera/easy-beta150-linux.png",
+      "git_blob": "b180c49917a62c2266d46814be8efe02a5067f1f",
+      "provenance": "Earlier beta 1.5 native screenshot"
+    },
+    {
+      "file": "pre-board.webp",
+      "url": "https://github.com/raven-deadwire/RavenForge-Luthier-Intelligence/blob/f67dafac8621a61b2b78af2b64f19cc0ee3251da/assets/chimera/pre-board-beta150-linux.png",
+      "git_blob": "0e2d4a688b75976591d383c5ec83a6daa3a177ea",
+      "provenance": "Earlier beta 1.5 native screenshot"
+    },
+    {
+      "file": "rigs-classic.webp",
+      "url": "https://github.com/raven-deadwire/RavenForge-Luthier-Intelligence/blob/f67dafac8621a61b2b78af2b64f19cc0ee3251da/assets/chimera/rigs-classic-beta150-linux.png",
+      "git_blob": "cf35bc4b637e477e46cadb54a1421ecaa774404d",
+      "provenance": "Earlier beta 1.5 native screenshot"
+    },
+    {
+      "file": "post.webp",
+      "url": "https://github.com/raven-deadwire/SpectralForge-Chimera-Amp-Matrix/blob/e4443895d8f2bbef3e8a56912a5efe40700a044b/docs/evidence/post-four-slots-20261125/post-page-delay3.png",
+      "git_blob": "f82fe8adb347a4c03c96e8ef4b0a35bb90ed8f0e",
+      "provenance": "1.6 development screenshot retained in released source"
+    },
+    {
+      "file": "creative.webp",
+      "url": "https://github.com/raven-deadwire/SpectralForge-Chimera-Amp-Matrix/blob/e4443895d8f2bbef3e8a56912a5efe40700a044b/docs/evidence/creative-page-20261124/creative-slicer.png",
+      "git_blob": "3ef0896193f4975620830068efcaacee5b93af10",
+      "provenance": "1.6 development screenshot retained in released source"
+    },
+    {
+      "file": "synth.webp",
+      "url": "https://github.com/raven-deadwire/SpectralForge-Chimera-Amp-Matrix/blob/e4443895d8f2bbef3e8a56912a5efe40700a044b/docs/evidence/synth-presets-20261126/synth-page-presets.png",
+      "git_blob": "692fa7d3fa9aafe1f63f36f5825ffa962846cb8e",
+      "provenance": "1.6 development screenshot retained in released source"
+    }
+  ]
+}

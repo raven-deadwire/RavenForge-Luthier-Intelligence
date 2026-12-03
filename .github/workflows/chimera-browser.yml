@@ -1,10 +1,10 @@
 name: Chimera responsive browser QA
 on:
   pull_request:
-    paths: ['index.html', 'assets/chimera*', 'assets/chimera/**', 'assets/ravenforge-design.css', 'tools/test_chimera_browser.cjs', '.github/workflows/chimera-browser.yml']
+    paths: ['index.html', 'manual/chimera.html', 'tools/test_chimera_visual_manual.cjs', 'assets/chimera*', 'assets/chimera/**', 'assets/ravenforge-design.css', 'tools/test_chimera_browser.cjs', '.github/workflows/chimera-browser.yml']
   push:
     branches: [main]
-    paths: ['index.html', 'assets/chimera*', 'assets/chimera/**', 'assets/ravenforge-design.css', 'tools/test_chimera_browser.cjs', '.github/workflows/chimera-browser.yml']
+    paths: ['index.html', 'manual/chimera.html', 'tools/test_chimera_visual_manual.cjs', 'assets/chimera*', 'assets/chimera/**', 'assets/ravenforge-design.css', 'tools/test_chimera_browser.cjs', '.github/workflows/chimera-browser.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +39,11 @@ jobs:
           sudo mkdir -p /usr/share/fonts/opentype/noto
           sudo cp ~/fonts-noto-cjk/*.ttc /usr/share/fonts/opentype/noto/
           sudo fc-cache -f
+      - name: Check the illustrated manual at phone and desktop widths
+        if: github.event_name == 'pull_request'
+        env:
+          CHIMERA_QA_DIR: ${{ runner.temp }}/chimera-browser
+        run: node tools/test_chimera_visual_manual.cjs
       - name: Render candidate at ten widths and three languages
         if: github.event_name == 'pull_request'
         env:
