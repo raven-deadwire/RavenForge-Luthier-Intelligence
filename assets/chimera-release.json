@@ -172,6 +172,16 @@
       "linked": false
     }
   },
+  "online_manual_artwork": {
+    "source_sha": "e4443895d8f2bbef3e8a56912a5efe40700a044b",
+    "blobs": {
+      "Assets/Artwork/HeadShells/head-shell-26.png": "992d7cba49477ec1ab2f9a083ebf02938eb7dc62",
+      "Assets/Artwork/HeadShells/head-shell-27.png": "22a12a65c378d164e9a600c957d9c202dc23fc72",
+      "Assets/Artwork/HeadShells/head-shell-28.png": "54f24f9831055d64d5bbedeab521dcbb7ff2361f",
+      "Assets/Artwork/HeadShells/head-shell-29.png": "6d854998f827d5da47bbc15be15e164045641dd4",
+      "Assets/Artwork/HeadShells/head-shell-30.png": "d31c0097ebbc06d3652620214d7cac49f64bdbdd"
+    }
+  },
   "images": {
     "Assets/Artwork/HeadShells/head-shell-00.png": "b829e896b95f9bb7511f950b0de42d0a9d32c883",
     "Assets/Artwork/HeadShells/head-shell-01.png": "a7f15521f06f74e006a9de16d90452e7657ac817",
