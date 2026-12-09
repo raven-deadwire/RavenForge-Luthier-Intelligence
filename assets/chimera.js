@@ -18,13 +18,72 @@
       "startNote": "Chimera opens in Easy view with six large knobs. Press AUTO SET and play for about half a minute to set your level and tone; FULL EDITOR opens pedals, two-amp rigs and EQ.",
       "workflowTitle": "From preset to playing",
       "download": "Download Open Beta 1.7.0-beta.1",
-      "downloadNote": "Choose the installer for your operating system. AAX for Pro Tools is not included in this beta. For the optional OBS Studio filter, see the installation guide.",
+      "downloadNote": "Choose the installer for your operating system. For the optional OBS Studio filter, see the installation guide.",
       "previewUpdate": "Updating from an earlier beta? Back up your projects, presets and IRs, then close Chimera and all DAWs before installing.",
       "win": "Windows 10/11 · x64",
       "mac": "macOS 12+ · Apple Silicon & Intel",
       "linux": "Debian / Ubuntu · x86_64 · glibc 2.35+",
       "installer": "Download installer",
       "portable": "Portable ZIP",
+      "aaxWin": "AAX test build (unsigned)",
+      "aaxMac": "AAX test build (unsigned)",
+      "aaxNote": "The AAX build offered with this beta is an unsigned test build, not a signed release for retail Pro Tools. It has no PACE signature, so it does not load in ordinary (retail) Pro Tools; it loads only in Pro Tools Developer, which cannot save sessions, and no Pro Tools has loaded it yet. For normal use, install the VST3 or AU.",
+      "aaxRelease": "AAX test build: install steps and checksums",
+      "rigsPrev": "Previous mode",
+      "rigsNext": "Next mode",
+      "rigsPick": "Rig mode",
+      "classicTag": "One rig",
+      "dualTag": "Two rigs",
+      "matrixTag": "Three lanes",
+      "classic1": "Any of the 36 amps can go here. The HEAD page shows that amp's own channels, inputs and controls.",
+      "classic2": "The quickest route to a conventional guitar or bass tone.",
+      "classic3": "The PRE pedals come before the rig and the POST rack after it.",
+      "dual1": "RIG 1 and RIG 2 each have their own amp and cabinet, with MUTE, SOLO and INV (polarity) for each.",
+      "dual2": "BLEND runs both rigs over the full range and sets the balance between them, for example a tight amp with a wide one.",
+      "dual3": "CROSSOVER splits at one frequency (LR4, 24 dB per octave), for example clean lows with driven highs.",
+      "matrix1": "LOW / MID and MID / HIGH set the two split frequencies (LR4, 24 dB per octave).",
+      "matrix2": "The LOW lane has its own DI compression and a DI / AMP blend.",
+      "matrix3": "Each lane has MUTE, SOLO and INV. Suited to extended-range guitars, low tunings and modern bass.",
+      "classicCaption": "HEAD · Classic with one rig · Actual 1.7.0-beta.1 Linux standalone interface · Select image to enlarge",
+      "dualCaption": "HEAD · Dual with two rigs and BLEND · Actual 1.7.0-beta.1 Linux standalone interface · Select image to enlarge",
+      "pre1": "51 models in eight groups: compressor, overdrive and distortion, fuzz, boost, envelope and wah, EQ, modulation, and pitch and octave.",
+      "pre2": "COPY duplicates a pedal into an empty slot. UNDO and REDO step through changes to the board.",
+      "pre3": "DETAIL / MIDI opens every control of a pedal, with MIDI Learn for each one.",
+      "post1": "Six models each for bus compressor, preamp, EQ, delay and reverb, and nine for modulation.",
+      "post2": "POST works once on the merged signal of all rigs: overall dynamics, colour, movement and space.",
+      "post3": "Delay can follow the tempo. Reverb has pre-delay, low cut, tone, width and FREEZE, which holds the tail.",
+      "cabTitle": "Cabinet and room",
+      "cabCount": "14 speakers · 20 microphones",
+      "cabHead": "CABINET · Speaker and microphones",
+      "cabBody": "Click a cabinet on the CAB page to edit it. Choose the cabinet, a matching speaker and two microphones, Mic A and Mic B.",
+      "cab1": "14 speaker designs (8 guitar, 6 bass) and 20 microphones (9 dynamic, 3 ribbon, 8 condenser).",
+      "cab2": "Drag a microphone to move it; Shift-drag changes its distance. Each microphone has level, delay, low cut, high cut and polarity.",
+      "cab3": "IR LOADER uses captured impulse responses instead: two factory IRs are included and you can add your own WAV or AIFF files.",
+      "roomCount": "One room · a send for each rig",
+      "roomHead": "ROOM · The space around the cabinets",
+      "roomBody": "The CAB page shows every active rig standing in one room. The button at the top opens the room panel.",
+      "room1": "ROOM switches the room on. Each rig has its own send, and RETURN sets the level of the room.",
+      "room2": "A size preset, absorption, early / late balance, decay and diffusion set the character; low cut, high cut and width shape the room signal.",
+      "room3": "The panel also lists the room's length, width and height, the floor, wall and ceiling materials, and the cabinet and microphone positions.",
+      "cabCaption": "CABINET · 4×12 with Mic A · Actual 1.7.0-beta.1 Linux standalone interface · Select image to enlarge",
+      "roomCaption": "CAB · Dual rigs with the room panel open · Actual 1.7.0-beta.1 Linux standalone interface · Select image to enlarge",
+      "dynMore": "The gate can sit before or after the rig (PRE RIG / POST RIG). The compressor comes after TONE EQ, and the limiter works on the final output.",
+      "synthMore": "The engines are Dvergr Analog, Seidr Dynamic and Mimir Impact. The synth is layered with your guitar or bass.",
+      "creativeMore": "Each effect has three controls, A, B and C. The other six are Step Harmonizer, Time Bend, Freq Shift, Freeze Hold, Glitch Stutter and Bit Crush.",
+      "tunerMore": "It reads the input before the gate and Transpose. When the strobe drifts right the note is sharp; left means flat.",
+      "obsTitle": "OBS Studio filter (optional)",
+      "obsBody": "An optional add-on puts SpectralForge Chimera in the audio filter list of OBS Studio, so an audio source can run through your Chimera sound while you stream or record.",
+      "obs1": "It loads the Chimera VST3 you installed, and Open Chimera editor in the filter properties opens the same editor.",
+      "obs2": "The sound is saved with the OBS scene and restored when OBS restarts. Copying the filter copies its sound.",
+      "obs3": "The input can be stereo, the left or the right channel only, or the sum of both.",
+      "obs4": "If Chimera cannot process, the filter is silent by default; you can choose to pass the unprocessed sound instead.",
+      "obs5": "The properties show the processing delay and the real-time load. OBS does not correct the delay automatically.",
+      "obs6": "MATCH is locked inside OBS. A / B selection and COPY still work.",
+      "obsStatus": "Development prototype. Windows Setup and the macOS PKG offer it as an option. On Linux it needs OBS 30 or later and is added with the script described in the installation guide. It has been run by automated tests inside OBS Studio; nobody has yet checked it by hand with a real audio device or a live stream.",
+      "classicAlt": "Actual Chimera 1.7.0-beta.1 Linux standalone HEAD page in Classic mode with one rig and the Tight 515 amp",
+      "dualAlt": "Actual Chimera 1.7.0-beta.1 Linux standalone HEAD page in Dual mode with RIG 1, RIG 2 and the BLEND balance",
+      "cabAlt": "Actual Chimera 1.7.0-beta.1 Linux standalone cabinet editor with a 4×12 guitar cabinet, Mic A on the upper left speaker and the speaker and microphone menus",
+      "roomAlt": "Actual Chimera 1.7.0-beta.1 Linux standalone CAB page in Dual mode with two rigs in the room and the open room panel",
       "archive": "TAR.GZ archive",
       "signing": "Windows packages are unsigned. The macOS beta is not Developer ID signed or notarized. Your operating system may display a warning during installation.",
       "manual": "Open manual",
@@ -114,13 +173,72 @@
       "startNote": "Chimera는 큰 노브 여섯 개로 된 이지 뷰로 열립니다. AUTO SET을 누르고 30초쯤 연주하면 레벨과 톤을 맞춰 줍니다. 페달, 두 앰프, EQ는 FULL EDITOR에서 다룹니다.",
       "workflowTitle": "프리셋을 고르고 바로 연주하세요",
       "download": "Open Beta 1.7.0-beta.1 다운로드",
-      "downloadNote": "운영체제에 맞는 설치 파일을 선택하세요. 이번 베타에는 Pro Tools용 AAX가 포함되지 않습니다. 선택 설치 항목인 OBS Studio 필터는 설치 안내를 참고하세요.",
+      "downloadNote": "운영체제에 맞는 설치 파일을 선택하세요. 선택 설치 항목인 OBS Studio 필터는 설치 안내를 참고하세요.",
       "previewUpdate": "이전 베타에서 업데이트하려면 프로젝트, 프리셋, IR을 백업하고 Chimera와 모든 DAW를 종료한 뒤 설치하세요.",
       "win": "Windows 10/11 · x64",
       "mac": "macOS 12 이상 · Apple Silicon 및 Intel",
       "linux": "Debian / Ubuntu · x86_64 · glibc 2.35 이상",
       "installer": "설치 파일 다운로드",
       "portable": "포터블 ZIP",
+      "aaxWin": "AAX 테스트 빌드 (미서명)",
+      "aaxMac": "AAX 테스트 빌드 (미서명)",
+      "aaxNote": "이번 베타에 포함된 AAX 빌드는 서명되지 않은 테스트 빌드이며, 일반판 Pro Tools용 서명 배포가 아닙니다. PACE 서명이 없어서 일반(상용) Pro Tools에서는 열리지 않습니다. 세션을 저장할 수 없는 Pro Tools Developer에서만 열리며, 아직 어떤 Pro Tools에서도 로드 시험을 하지 않았습니다. 일반 사용은 VST3 또는 AU를 설치하세요.",
+      "aaxRelease": "AAX 테스트 빌드 설치 방법과 체크섬",
+      "rigsPrev": "이전 모드",
+      "rigsNext": "다음 모드",
+      "rigsPick": "리그 모드",
+      "classicTag": "리그 1개",
+      "dualTag": "리그 2개",
+      "matrixTag": "레인 3개",
+      "classic1": "앰프 36종 중 무엇이든 고를 수 있습니다. HEAD 페이지에 그 앰프의 채널, 입력, 컨트롤이 나옵니다.",
+      "classic2": "일반적인 기타·베이스 톤을 가장 빨리 만드는 방법입니다.",
+      "classic3": "리그 앞에는 PRE 페달, 뒤에는 POST 랙이 놓입니다.",
+      "dual1": "RIG 1과 RIG 2에 앰프와 캐비넷이 따로 있고, 리그마다 MUTE, SOLO, INV(극성)가 있습니다.",
+      "dual2": "BLEND는 두 리그를 전 대역으로 함께 울리고 둘의 비율을 정합니다. 예를 들어 타이트한 앰프와 넓은 앰프를 섞습니다.",
+      "dual3": "CROSSOVER는 한 주파수에서 나눕니다(LR4, 옥타브당 24 dB). 예를 들어 저역은 깨끗하게, 고역은 드라이브를 겁니다.",
+      "matrix1": "LOW / MID와 MID / HIGH로 나누는 주파수 두 곳을 정합니다(LR4, 옥타브당 24 dB).",
+      "matrix2": "LOW 레인에는 전용 DI 컴프레션과 DI / AMP 블렌드가 있습니다.",
+      "matrix3": "레인마다 MUTE, SOLO, INV가 있습니다. 다현 기타, 저음 튜닝, 모던 베이스에 맞습니다.",
+      "classicCaption": "HEAD · 리그 하나의 Classic · 1.7.0-beta.1 Linux 스탠드얼론 실제 화면 · 이미지를 눌러 확대",
+      "dualCaption": "HEAD · 두 리그와 BLEND의 Dual · 1.7.0-beta.1 Linux 스탠드얼론 실제 화면 · 이미지를 눌러 확대",
+      "pre1": "51종을 여덟 그룹으로 나눴습니다: 컴프레서, 오버드라이브·디스토션, 퍼즈, 부스트, 엔벨로프·와, EQ, 모듈레이션, 피치·옥타브.",
+      "pre2": "COPY는 페달을 빈 슬롯에 복제합니다. UNDO와 REDO로 보드 변경을 되돌리거나 다시 적용합니다.",
+      "pre3": "DETAIL / MIDI를 누르면 페달의 모든 컨트롤이 열리고, 컨트롤마다 MIDI Learn을 쓸 수 있습니다.",
+      "post1": "버스 컴프레서, 프리앰프, EQ, 딜레이, 리버브는 6종씩, 모듈레이션은 9종입니다.",
+      "post2": "POST는 모든 리그를 합친 신호에 한 번 작용합니다. 전체 다이내믹, 색, 움직임, 공간을 다듬습니다.",
+      "post3": "딜레이는 템포에 맞출 수 있습니다. 리버브에는 프리딜레이, 로우 컷, 톤, 폭, 그리고 잔향을 붙잡는 FREEZE가 있습니다.",
+      "cabTitle": "캐비넷과 룸",
+      "cabCount": "스피커 14종 · 마이크 20종",
+      "cabHead": "CABINET · 스피커와 마이크",
+      "cabBody": "CAB 페이지에서 캐비넷을 누르면 편집 화면이 열립니다. 캐비넷과 그에 맞는 스피커, 마이크 두 개(Mic A, Mic B)를 고릅니다.",
+      "cab1": "스피커 14종(기타 8, 베이스 6)과 마이크 20종(다이내믹 9, 리본 3, 콘덴서 8)이 있습니다.",
+      "cab2": "마이크를 끌어 위치를 옮기고, Shift를 누른 채 끌면 거리가 바뀝니다. 마이크마다 레벨, 딜레이, 로우 컷, 하이 컷, 극성이 있습니다.",
+      "cab3": "IR LOADER는 대신 캡처한 임펄스 응답을 씁니다. 기본 IR 2개가 들어 있고 WAV, AIFF 파일을 직접 추가할 수 있습니다.",
+      "roomCount": "룸 1개 · 리그별 센드",
+      "roomHead": "ROOM · 캐비넷을 둘러싼 공간",
+      "roomBody": "CAB 페이지는 켜진 리그를 모두 한 방 안에 보여 줍니다. 위쪽 버튼을 누르면 룸 패널이 열립니다.",
+      "room1": "ROOM으로 룸을 켭니다. 리그마다 센드가 따로 있고 RETURN으로 룸의 레벨을 정합니다.",
+      "room2": "크기 프리셋, 흡음, 초기·후기 반사의 비율, 디케이, 디퓨전으로 성격을 정하고, 로우 컷, 하이 컷, 폭으로 룸 신호를 다듬습니다.",
+      "room3": "패널에는 방의 길이·너비·높이, 바닥·벽·천장 재질, 캐비넷과 마이크의 위치도 있습니다.",
+      "cabCaption": "CABINET · Mic A를 둔 4×12 · 1.7.0-beta.1 Linux 스탠드얼론 실제 화면 · 이미지를 눌러 확대",
+      "roomCaption": "CAB · 룸 패널을 연 Dual 리그 · 1.7.0-beta.1 Linux 스탠드얼론 실제 화면 · 이미지를 눌러 확대",
+      "dynMore": "게이트는 리그 앞이나 뒤(PRE RIG / POST RIG)에 둘 수 있습니다. 컴프레서는 TONE EQ 뒤에 있고, 리미터는 최종 출력에서 동작합니다.",
+      "synthMore": "엔진은 Dvergr Analog, Seidr Dynamic, Mimir Impact입니다. 신스 소리는 기타나 베이스 소리에 겹쳐집니다.",
+      "creativeMore": "이펙트마다 컨트롤이 A, B, C 세 개입니다. 나머지 여섯은 Step Harmonizer, Time Bend, Freq Shift, Freeze Hold, Glitch Stutter, Bit Crush입니다.",
+      "tunerMore": "게이트와 Transpose를 거치기 전의 입력을 읽습니다. 스트로브가 오른쪽으로 흐르면 음이 높고, 왼쪽이면 낮습니다.",
+      "obsTitle": "OBS Studio 필터 (선택 설치)",
+      "obsBody": "선택 설치 애드온을 쓰면 OBS Studio의 오디오 필터 목록에 SpectralForge Chimera가 생깁니다. 방송이나 녹화를 하면서 오디오 소스에 Chimera 소리를 입힐 수 있습니다.",
+      "obs1": "설치해 둔 Chimera VST3를 불러옵니다. 필터 속성의 Chimera 에디터 열기를 누르면 같은 에디터가 열립니다.",
+      "obs2": "소리는 OBS 장면과 함께 저장되고 OBS를 다시 열면 복원됩니다. 필터를 복사하면 소리도 함께 복사됩니다.",
+      "obs3": "입력은 스테레오, 왼쪽 채널만, 오른쪽 채널만, 양쪽의 합 중에서 고릅니다.",
+      "obs4": "Chimera가 처리할 수 없을 때는 기본으로 무음이 됩니다. 원음을 그대로 내보내도록 바꿀 수 있습니다.",
+      "obs5": "속성 창에 처리 지연과 실시간 부하가 표시됩니다. OBS는 이 지연을 자동으로 보정하지 않습니다.",
+      "obs6": "OBS 안에서는 MATCH가 잠깁니다. A / B 선택과 COPY는 그대로 쓸 수 있습니다.",
+      "obsStatus": "개발 시제품입니다. Windows Setup과 macOS PKG에서 선택 항목으로 설치할 수 있습니다. Linux는 OBS 30 이상이 필요하고, 설치 안내에 나온 스크립트로 추가합니다. OBS Studio 안에서 자동 시험은 했지만, 실제 오디오 장치나 실제 방송으로 사람이 직접 확인한 적은 아직 없습니다.",
+      "classicAlt": "Chimera 1.7.0-beta.1 Linux 스탠드얼론 실제 화면: 앰프 Tight 515를 쓴 리그 하나의 Classic 모드 HEAD 페이지",
+      "dualAlt": "Chimera 1.7.0-beta.1 Linux 스탠드얼론 실제 화면: RIG 1, RIG 2와 BLEND 비율이 보이는 Dual 모드 HEAD 페이지",
+      "cabAlt": "Chimera 1.7.0-beta.1 Linux 스탠드얼론 실제 화면: 4×12 기타 캐비넷, 왼쪽 위 스피커 앞의 Mic A, 스피커·마이크 메뉴가 보이는 캐비넷 편집 화면",
+      "roomAlt": "Chimera 1.7.0-beta.1 Linux 스탠드얼론 실제 화면: 방 안의 두 리그와 열린 룸 패널이 보이는 Dual 모드 CAB 페이지",
       "archive": "TAR.GZ 압축파일",
       "signing": "Windows는 코드서명 전이며, macOS는 Developer ID 서명·공증 전인 베타입니다. 설치 시 운영체제 경고가 표시될 수 있습니다.",
       "manual": "매뉴얼 보기",
@@ -210,13 +328,72 @@
       "startNote": "Chimera startet in der einfachen Ansicht mit sechs großen Reglern. AUTO SET drücken und etwa eine halbe Minute spielen, um Pegel und Klang einzustellen; FULL EDITOR öffnet Pedale, Zwei-Amp-Rigs und EQ.",
       "workflowTitle": "Vom Preset direkt zum Spielen",
       "download": "Open Beta 1.7.0-beta.1 herunterladen",
-      "downloadNote": "Wähle den Installer für dein Betriebssystem. AAX für Pro Tools ist in dieser Beta nicht enthalten. Hinweise zum optionalen OBS-Studio-Filter findest du in der Installationsanleitung.",
+      "downloadNote": "Wähle den Installer für dein Betriebssystem. Hinweise zum optionalen OBS-Studio-Filter findest du in der Installationsanleitung.",
       "previewUpdate": "Update von einer älteren Beta? Sichere deine Projekte, Presets und IRs und schließe Chimera und alle DAWs vor der Installation.",
       "win": "Windows 10/11 · x64",
       "mac": "macOS 12+ · Apple Silicon & Intel",
       "linux": "Debian / Ubuntu · x86_64 · glibc 2.35+",
       "installer": "Installer herunterladen",
       "portable": "Portable ZIP",
+      "aaxWin": "AAX-Testbuild (unsigniert)",
+      "aaxMac": "AAX-Testbuild (unsigniert)",
+      "aaxNote": "Der AAX-Build dieser Beta ist ein unsignierter Testbuild und keine signierte Veröffentlichung für das normale Pro Tools. Ohne PACE-Signatur lädt er nicht im normalen (Retail-)Pro Tools, sondern nur in Pro Tools Developer, das keine Sessions speichern kann; er wurde noch in keinem Pro Tools geladen. Für den normalen Einsatz VST3 oder AU installieren.",
+      "aaxRelease": "AAX-Testbuild: Installation und Prüfsummen",
+      "rigsPrev": "Vorheriger Modus",
+      "rigsNext": "Nächster Modus",
+      "rigsPick": "Rig-Modus",
+      "classicTag": "Ein Rig",
+      "dualTag": "Zwei Rigs",
+      "matrixTag": "Drei Wege",
+      "classic1": "Jeder der 36 Amps lässt sich wählen. Die HEAD-Seite zeigt dessen Kanäle, Eingänge und Regler.",
+      "classic2": "Der schnellste Weg zu einem üblichen Gitarren- oder Bass-Sound.",
+      "classic3": "Vor dem Rig liegen die PRE-Pedale, dahinter das POST-Rack.",
+      "dual1": "RIG 1 und RIG 2 haben je einen eigenen Amp und eine eigene Box, dazu jeweils MUTE, SOLO und INV (Polarität).",
+      "dual2": "BLEND lässt beide Rigs über den ganzen Frequenzbereich laufen und regelt ihr Verhältnis, etwa ein straffer Amp mit einem breiten.",
+      "dual3": "CROSSOVER trennt bei einer Frequenz (LR4, 24 dB pro Oktave), etwa saubere Tiefen mit verzerrten Höhen.",
+      "matrix1": "LOW / MID und MID / HIGH legen die beiden Trennfrequenzen fest (LR4, 24 dB pro Oktave).",
+      "matrix2": "Der LOW-Weg hat eine eigene DI-Kompression und eine DI/AMP-Mischung.",
+      "matrix3": "Jeder Weg hat MUTE, SOLO und INV. Geeignet für Extended-Range-Gitarren, tiefe Stimmungen und modernen Bass.",
+      "classicCaption": "HEAD · Classic mit einem Rig · Originaloberfläche der Linux-Standalone-App 1.7.0-beta.1 · Bild zum Vergrößern auswählen",
+      "dualCaption": "HEAD · Dual mit zwei Rigs und BLEND · Originaloberfläche der Linux-Standalone-App 1.7.0-beta.1 · Bild zum Vergrößern auswählen",
+      "pre1": "51 Modelle in acht Gruppen: Kompressor, Overdrive und Distortion, Fuzz, Boost, Envelope und Wah, EQ, Modulation sowie Pitch und Oktave.",
+      "pre2": "COPY dupliziert ein Pedal in einen freien Slot. UNDO und REDO nehmen Änderungen am Board zurück oder stellen sie wieder her.",
+      "pre3": "DETAIL / MIDI öffnet alle Regler eines Pedals, jeweils mit MIDI Learn.",
+      "post1": "Je sechs Modelle für Bus-Kompressor, Preamp, EQ, Delay und Reverb, neun für Modulation.",
+      "post2": "POST wirkt einmal auf das zusammengeführte Signal aller Rigs: Gesamtdynamik, Farbe, Bewegung und Raum.",
+      "post3": "Das Delay kann dem Tempo folgen. Der Reverb hat Pre-Delay, Low Cut, Tone, Width und FREEZE, das die Hallfahne hält.",
+      "cabTitle": "Box und Raum",
+      "cabCount": "14 Lautsprecher · 20 Mikrofone",
+      "cabHead": "CABINET · Lautsprecher und Mikrofone",
+      "cabBody": "Ein Klick auf eine Box auf der CAB-Seite öffnet sie zum Bearbeiten. Box, passenden Lautsprecher und zwei Mikrofone (Mic A, Mic B) wählen.",
+      "cab1": "14 Lautsprecher (8 Gitarre, 6 Bass) und 20 Mikrofone (9 dynamisch, 3 Bändchen, 8 Kondensator).",
+      "cab2": "Ein Mikrofon durch Ziehen verschieben; mit Shift ändert sich der Abstand. Jedes Mikrofon hat Pegel, Delay, Low Cut, High Cut und Polarität.",
+      "cab3": "IR LOADER nutzt stattdessen aufgenommene Impulsantworten: Zwei Werks-IRs sind enthalten, eigene WAV- oder AIFF-Dateien lassen sich hinzufügen.",
+      "roomCount": "Ein Raum · Send pro Rig",
+      "roomHead": "ROOM · Der Raum um die Boxen",
+      "roomBody": "Die CAB-Seite zeigt alle aktiven Rigs in einem Raum. Die Schaltfläche oben öffnet das Room-Panel.",
+      "room1": "ROOM schaltet den Raum ein. Jedes Rig hat einen eigenen Send, RETURN regelt den Pegel des Raums.",
+      "room2": "Größen-Preset, Absorption, Verhältnis früh/spät, Decay und Diffusion bestimmen den Charakter; Low Cut, High Cut und Width formen das Raumsignal.",
+      "room3": "Das Panel führt außerdem Länge, Breite und Höhe des Raums, die Materialien von Boden, Wand und Decke sowie die Positionen von Box und Mikrofon auf.",
+      "cabCaption": "CABINET · 4×12 mit Mic A · Originaloberfläche der Linux-Standalone-App 1.7.0-beta.1 · Bild zum Vergrößern auswählen",
+      "roomCaption": "CAB · Dual-Rigs mit geöffnetem Room-Panel · Originaloberfläche der Linux-Standalone-App 1.7.0-beta.1 · Bild zum Vergrößern auswählen",
+      "dynMore": "Das Gate kann vor oder hinter dem Rig liegen (PRE RIG / POST RIG). Der Kompressor folgt auf TONE EQ, der Limiter arbeitet am Ausgang.",
+      "synthMore": "Die Engines heißen Dvergr Analog, Seidr Dynamic und Mimir Impact. Der Synth wird mit Gitarre oder Bass überlagert.",
+      "creativeMore": "Jeder Effekt hat drei Regler, A, B und C. Die übrigen sechs sind Step Harmonizer, Time Bend, Freq Shift, Freeze Hold, Glitch Stutter und Bit Crush.",
+      "tunerMore": "Er liest den Eingang vor Gate und Transpose. Läuft das Stroboskop nach rechts, ist der Ton zu hoch, nach links zu tief.",
+      "obsTitle": "OBS-Studio-Filter (optional)",
+      "obsBody": "Ein optionales Add-on setzt SpectralForge Chimera in die Audiofilter-Liste von OBS Studio, sodass eine Audioquelle beim Streamen oder Aufnehmen durch den Chimera-Sound läuft.",
+      "obs1": "Es lädt das installierte Chimera-VST3; „Open Chimera editor“ in den Filtereigenschaften öffnet denselben Editor.",
+      "obs2": "Der Sound wird mit der OBS-Szene gespeichert und beim Neustart von OBS wiederhergestellt. Beim Kopieren des Filters wird er mitkopiert.",
+      "obs3": "Der Eingang kann Stereo, nur der linke oder rechte Kanal oder die Summe beider sein.",
+      "obs4": "Kann Chimera nicht verarbeiten, bleibt der Filter standardmäßig stumm; wahlweise wird das unbearbeitete Signal durchgereicht.",
+      "obs5": "Die Eigenschaften zeigen die Verarbeitungsverzögerung und die Echtzeitlast. OBS gleicht die Verzögerung nicht automatisch aus.",
+      "obs6": "In OBS ist MATCH gesperrt. A/B-Auswahl und COPY funktionieren weiter.",
+      "obsStatus": "Entwicklungsprototyp. Windows Setup und das macOS-PKG bieten ihn als Option an. Unter Linux braucht er OBS 30 oder neuer und wird mit dem Skript aus der Installationsanleitung hinzugefügt. Er lief in automatischen Tests in OBS Studio; von Hand mit einem echten Audiogerät oder einem Live-Stream hat ihn noch niemand geprüft.",
+      "classicAlt": "Originalansicht der Linux-Standalone-App Chimera 1.7.0-beta.1: HEAD-Seite im Modus Classic mit einem Rig und dem Amp Tight 515",
+      "dualAlt": "Originalansicht der Linux-Standalone-App Chimera 1.7.0-beta.1: HEAD-Seite im Modus Dual mit RIG 1, RIG 2 und dem BLEND-Verhältnis",
+      "cabAlt": "Originalansicht der Linux-Standalone-App Chimera 1.7.0-beta.1: Box-Editor mit 4×12-Gitarrenbox, Mic A vor dem Lautsprecher oben links sowie Lautsprecher- und Mikrofonmenüs",
+      "roomAlt": "Originalansicht der Linux-Standalone-App Chimera 1.7.0-beta.1: CAB-Seite im Modus Dual mit zwei Rigs im Raum und geöffnetem Room-Panel",
       "archive": "TAR.GZ-Archiv",
       "signing": "Die Windows-Pakete sind nicht signiert. Die macOS-Beta besitzt weder eine Developer-ID-Signatur noch eine Notarisierung. Bei der Installation kann das Betriebssystem eine Warnung anzeigen.",
       "manual": "Handbuch öffnen",
@@ -291,6 +468,55 @@
       "tunerAlt": "Originalansicht der Linux-Standalone-App Chimera 1.7.0-beta.1: Präzisions-Tuner mit Strobe-Anzeige und Referenztonhöhe"
     }
   };
+  function carousel(root) {
+    const slides = [...root.querySelectorAll('.rf-chimera-rig-slide')];
+    if (slides.length < 2) return () => {};
+    const bar = document.createElement('div');
+    bar.className = 'rf-chimera-rig-bar';
+    bar.setAttribute('role', 'group');
+    const arrow = (text, step) => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'rf-chimera-rig-arrow'; button.textContent = text;
+      button.addEventListener('click', () => { stop(); show(current + step); });
+      return button;
+    };
+    const previous = arrow('‹', -1), next = arrow('›', 1);
+    const tabs = slides.map((slide, index) => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'rf-chimera-rig-tab';
+      button.textContent = slide.dataset.chimeraMode;
+      button.addEventListener('click', () => { stop(); show(index); });
+      return button;
+    });
+    bar.append(previous, ...tabs, next);
+    root.prepend(bar);
+    root.classList.add('is-enhanced');
+    let current = 0, timer = null, held = false;
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === current);
+        slide.inert = i !== current;
+        tabs[i].setAttribute('aria-pressed', String(i === current));
+      });
+    }
+    function stop() { clearInterval(timer); timer = null; held = true; }
+    show(0);
+    if (typeof matchMedia === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let paused = false;
+      root.addEventListener('pointerenter', () => { paused = true; });
+      root.addEventListener('pointerleave', () => { paused = false; });
+      root.addEventListener('focusin', () => { paused = true; });
+      root.addEventListener('focusout', () => { paused = false; });
+      timer = setInterval(() => { if (!paused && !held && !document.hidden) show(current + 1); }, 8000);
+    }
+    return words => {
+      bar.setAttribute('aria-label', words.rigsPick);
+      previous.setAttribute('aria-label', words.rigsPrev);
+      next.setAttribute('aria-label', words.rigsNext);
+    };
+  }
+  const labelCarousels = [...document.querySelectorAll('[data-chimera-carousel]')].map(carousel);
   function translate() {
     const lang = Object.hasOwn(copy, document.documentElement.lang) ? document.documentElement.lang : 'en';
     document.querySelectorAll('[data-chimera-key]').forEach(node => {
@@ -299,6 +525,7 @@
     document.querySelectorAll('[data-chimera-alt]').forEach(node => {
       node.alt = copy[lang][node.dataset.chimeraAlt];
     });
+    labelCarousels.forEach(label => label(copy[lang]));
     document.querySelector('[data-chimera-story]').setAttribute('href', `research/BN01/${lang}.html`);
   }
   translate();

@@ -45,6 +45,10 @@
 .rf-chimera-downloads .rf-chimera-formats { margin-bottom: 1.4rem; color: #394844; font-weight: 500; }
 .rf-chimera-downloads .rf-chimera-button { margin-top: auto; }
 .rf-chimera-file { margin-top: .6rem; font-size: .75rem; color: #586162; text-align: center; }
+.rf-chimera-alt { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.1rem; margin-top: .6rem; font-size: .85rem; text-align: center; }
+.rf-chimera-aax-note { padding: .85rem 1rem; border-left: 3px solid #a4572c; background: #f6f1ea; color: #3d3a35; }
+.rf-chimera-aax-note a { display: block; margin-top: .45rem; color: #7a3f1d; text-decoration: underline; text-underline-offset: 3px; }
+.rf-chimera-alt a { text-decoration: underline; text-underline-offset: 3px; }
 .rf-chimera-install-note { margin: 1rem 0 1.5rem; color: #586162; font-size: .85rem; line-height: 1.75; }
 .rf-chimera-resources { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 1rem 2rem; }
 .rf-chimera-resources a, .rf-chimera-copyright a { display: inline-block; color: #714528; text-decoration: underline; text-underline-offset: .25em; font-weight: 500; }
@@ -142,3 +146,22 @@
 @media (max-width: 760px) {
   #chimera-sound-tools .rf-chimera-modes { grid-template-columns: 1fr; }
 }
+.rf-chimera-points { margin: 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+.rf-chimera-points li { position: relative; padding-left: 1.05rem; color: #4f5a56; font-size: .9rem; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.rf-chimera-points li::before { content: ""; position: absolute; left: 0; top: .68em; width: .4rem; height: .4rem; background: #ad8760; border-radius: 1px; }
+.rf-chimera-more { margin-top: .9rem !important; font-size: .9rem; color: #586162 !important; }
+.rf-chimera-rig-carousel { margin: 1.75rem 0 2rem; }
+.rf-chimera-rig-slides { display: grid; gap: 2.5rem; }
+.rf-chimera-rig-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1.25rem; }
+.rf-chimera-rig-tab, .rf-chimera-rig-arrow { min-height: 44px; padding: .45rem 1.1rem; border: 1px solid #b9c1b8; border-radius: 3px; background: #f8faf6; color: #1d2a2e; font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer; }
+.rf-chimera-rig-arrow { min-width: 44px; padding: .45rem .6rem; font-size: 1.25rem; line-height: 1; }
+.rf-chimera-rig-tab[aria-pressed="true"] { background: #1d2a2e; border-color: #1d2a2e; color: #fff; }
+.rf-chimera-rig-tab:hover, .rf-chimera-rig-arrow:hover { border-color: #855734; }
+.rf-chimera-rig-tab:focus-visible, .rf-chimera-rig-arrow:focus-visible { outline: 3px solid #855734; outline-offset: 3px; }
+.rf-chimera-rig-carousel.is-enhanced .rf-chimera-rig-slides { gap: 0; }
+.rf-chimera-rig-carousel.is-enhanced .rf-chimera-rig-slide { grid-area: 1 / 1; align-items: start; align-content: start; padding-top: 0; border-top: 0; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.rf-chimera-rig-carousel.is-enhanced .rf-chimera-rig-slide.is-active { opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .rf-chimera-rig-carousel.is-enhanced .rf-chimera-rig-slide { transition: none; } }
+.rf-chimera-obs .rf-chimera-points { max-width: 62rem; margin: 1.25rem 0; }
+@media (min-width: 900px) { .rf-chimera-obs .rf-chimera-points { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem 2.5rem; } }
+@media (max-width: 480px) { .rf-chimera-rig-bar { gap: .35rem; } .rf-chimera-rig-tab { padding: .45rem .7rem; } .rf-chimera-rig-arrow { min-width: 40px; padding: .45rem .4rem; } }

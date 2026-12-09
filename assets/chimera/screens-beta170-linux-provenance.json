@@ -8,7 +8,7 @@
   "package": "SpectralForge-Chimera-1.7.0-beta.1-linux-x86_64.deb",
   "package_digest": "sha256:69c1220c5e4d9a0bec2f9598b81a5a0a0b7a4040f53d316969033b5cb22e6887",
   "evidence_boundary": "Screens of the published standalone UI only, driven by an automated session with no person at the controls. No audio, real DAW, audio device, installer run, publisher signing, OBS, Pro Tools or AAX qualification.",
-  "capture": "Public DEB downloaded from the release, SHA-256 compared with the release digest, extracted using dpkg-deb -x and launched as usr/bin/chimera-amp-matrix without system installation. Direct application-window PNGs captured with ImageMagick import -window 'SpectralForge Chimera'; no pixel edits, cropping or compositing. Mouse input was sent with xdotool.",
+  "capture": "Public DEB downloaded from the release, SHA-256 compared with the release digest, extracted using dpkg-deb -x and launched as usr/bin/chimera-amp-matrix without system installation. Direct application-window PNGs captured with ImageMagick import -window 'SpectralForge Chimera' (cabinet editor: -window 'Chimera / Cabinet Room'); no pixel edits or compositing, and no cropping except the one root-window crop described for cab-room. Mouse input was sent with xdotool.",
   "environment": "Ubuntu 24.04 x86_64 container, isolated HOME and XDG directories, Xvfb 1920x1200x24 with openbox, 100% UI size, first launch with default settings and audio input off.",
   "standalone": "usr/bin/chimera-amp-matrix",
   "images": [
@@ -91,6 +91,38 @@
       "height": 814,
       "sha256": "e1ac54edd0be90ce36b21cf728b262980e8d0225b1b307bfe574a85c5049d223",
       "capture_context": "MODE set to CLASSIC, HEAD page, amp list Lead → Atelier 100. Other controls as left by the mode change."
+    },
+    {
+      "path": "assets/chimera/rig-classic-beta170-linux.png",
+      "view": "classic-head-init",
+      "width": 1188,
+      "height": 814,
+      "sha256": "8f6b635e37db3145147ed3c01589b06b16532a7b907a151d2448d8ab27510931",
+      "capture_context": "Second session. Preset INIT / CUSTOM, MODE CLASSIC, HEAD page."
+    },
+    {
+      "path": "assets/chimera/rig-dual-beta170-linux.png",
+      "view": "dual-head-init",
+      "width": 1188,
+      "height": 814,
+      "sha256": "40c3bc845045d79eb3cade1de14c2d3c932e5adb18622f36577d0035ee4b6a03",
+      "capture_context": "Second session. Preset INIT / CUSTOM, MODE DUAL, HEAD page."
+    },
+    {
+      "path": "assets/chimera/cabinet-editor-beta170-linux.png",
+      "view": "cabinet-editor-rig-2-mic-a",
+      "width": 1042,
+      "height": 820,
+      "sha256": "ae88a1a80937ab410865764a804711b330b987e411e0883b03a3ca34f64f0c62",
+      "capture_context": "Second session. MODE DUAL, CAB page, RIG 2 cabinet opened, Mic A switched on. Direct capture of the separate 'Chimera / Cabinet Room' application window (1042x820)."
+    },
+    {
+      "path": "assets/chimera/cab-room-beta170-linux.png",
+      "view": "dual-cab-room-panel",
+      "width": 1188,
+      "height": 814,
+      "sha256": "e7ca4b5e76860086d9a24a5009b37034e074ef78992f01d594354e062f397692",
+      "capture_context": "Second session. MODE DUAL, CAB page, room button pressed and ROOM switched on. The room panel is a separate pop-up window, so this one image is the X root window cropped to the main window rectangle (1188x814 at +369+196) with no other change; the black area beside the panel's rounded corners is the uncomposited pop-up window."
     }
   ]
 }
