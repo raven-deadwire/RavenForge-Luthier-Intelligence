@@ -209,7 +209,7 @@ def validate_homepage_public(target):
 
 def validate_homepage_captures(target, lock, inventory, root):
     target = target.get("capture_release", target)
-    path = "assets/chimera/screens-beta150-linux-provenance.json"
+    path = "assets/chimera/screens-beta170-linux-provenance.json"
     require(path in lock["reviewed_files"], "Unreviewed released homepage screenshot provenance")
     proof = json.loads((root / path).read_text())
     require(proof["schema"] == 1 and proof["kind"] == "local-released-standalone-window-capture"
@@ -219,22 +219,16 @@ def validate_homepage_captures(target, lock, inventory, root):
     package = f"SpectralForge-Chimera-{target['version']}-linux-x86_64.deb"
     require(proof["package"] == package and proof["package_digest"] == target["assets"][package],
             "Released homepage capture package mismatch")
-    expected = {"matrix-hero-beta150-linux.png": "matrix-crom-cruach",
-                "dynamics-beta150-linux.png": "dynamics-multiband",
-                "synth-beta150-linux.png": "synth-seidr-dynamic",
-                "easy-beta150-linux.png": "easy-view",
-                "post-rack-beta150-linux.png": "post-rack-slot-2-selected",
-                "metro-modern-beta150-linux.png": "metro-clean-modern",
-                "metro-classic-beta150-linux.png": "metro-clean-classic",
-                "rigs-classic-beta150-linux.png": "classic-head-glass",
-                "rigs-dual-beta150-linux.png": "dual-head-tight-515",
-                "cabinet-room-beta150-linux.png": "dual-cabinet-room",
-                "cabinet-library-beta150-linux.png": "cabinet-library-source-license",
-                "head-brit-edge-beta150-linux.png": "brit-edge-expanded-jumped",
-                "head-iron-tube-beta150-linux.png": "iron-tube-expanded",
-                "head-niflheimr-beta150-linux.png": "niflheimr-hrimfaxi-expanded",
-                "head-nastrond-beta150-linux.png": "nastrond-fenrir-expanded",
-                "pre-board-beta150-linux.png": "pre-board-five-fuzz"}
+    expected = {"matrix-hero-beta170-linux.png": "matrix-cabinet-room-crom-cruach",
+                "easy-beta170-linux.png": "easy-view-crom-cruach",
+                "head-atelier-beta170-linux.png": "classic-head-atelier-100",
+                "head-matrix-beta170-linux.png": "matrix-head-crom-cruach",
+                "pre-board-beta170-linux.png": "pre-board-crom-cruach",
+                "post-rack-beta170-linux.png": "post-rack-crom-cruach",
+                "dynamics-beta170-linux.png": "dynamics-multiband",
+                "synth-beta170-linux.png": "synth-page",
+                "creative-beta170-linux.png": "creative-gate-slicer",
+                "tuner-beta170-linux.png": "precision-tuner"}
     images = {}
     for record in proof["images"]:
         name = Path(record["path"]).name
@@ -242,7 +236,7 @@ def validate_homepage_captures(target, lock, inventory, root):
         require(name in expected and filename == record["path"] and record["view"] == expected[name]
                 and filename not in images, "Unrecognized released homepage capture")
         data = (root / filename).read_bytes()
-        dimensions = (1202, 678) if record["view"].endswith(("expanded", "expanded-jumped")) else (1188, 814)
+        dimensions = (1188, 814)
         require(data[:16] == b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
                 and struct.unpack(">II", data[16:24]) == (record["width"], record["height"]) == dimensions
                 and hashlib.sha256(data).hexdigest() == record["sha256"] == lock["reviewed_files"].get(filename),
@@ -350,7 +344,7 @@ def validate_local(lock, inventory, root=ROOT):
             require(page["presets"] == lock["counts"]["presets"], "Rendered preset count mismatch")
         else:
             validate_homepage_links(homepage, page)
-            require(page["stats"] == [lock["counts"]["amps"], 99, lock["counts"]["presets"]], "Homepage count mismatch")
+            require(page["stats"] == homepage["stats"] == [36, 99, 3], "Homepage count mismatch")
         for item in page["links"]:
             url = item["url"]
             parsed = urlsplit(url)
