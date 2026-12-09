@@ -173,13 +173,21 @@
     }
   },
   "online_manual_artwork": {
-    "source_sha": "e4443895d8f2bbef3e8a56912a5efe40700a044b",
+    "source_sha": "6cc51ec2fc415d9a4349d0a6a2161414a0221826",
     "blobs": {
       "Assets/Artwork/HeadShells/head-shell-26.png": "992d7cba49477ec1ab2f9a083ebf02938eb7dc62",
       "Assets/Artwork/HeadShells/head-shell-27.png": "22a12a65c378d164e9a600c957d9c202dc23fc72",
       "Assets/Artwork/HeadShells/head-shell-28.png": "54f24f9831055d64d5bbedeab521dcbb7ff2361f",
       "Assets/Artwork/HeadShells/head-shell-29.png": "6d854998f827d5da47bbc15be15e164045641dd4",
       "Assets/Artwork/HeadShells/head-shell-30.png": "d31c0097ebbc06d3652620214d7cac49f64bdbdd"
+    },
+    "added": {
+      "Assets/Artwork/HeadShells/head-shell-31.png": "225ae273c585cd8e2ab78612329c1b4731ad1ad1",
+      "Assets/Artwork/HeadShells/head-shell-32.png": "89c522a89146144705b254c80e3eadc287566407",
+      "Assets/Artwork/HeadShells/head-shell-33.png": "9f4adbb7a0d9c6af21f313084f14c4a1913247a6",
+      "Assets/Artwork/HeadShells/head-shell-34.png": "5f8da205a4d8b008b5b8070102b855e8a7e372d8",
+      "Assets/Artwork/HeadShells/head-shell-35.png": "290cd87f7b59e38ac0963c5101be6c09cd37fccb",
+      "Assets/Artwork/HeadShells/head-shell-36.png": "834ee73405630287a137af41bcc96250e6059078"
     }
   },
   "images": {
@@ -357,8 +365,8 @@
     "docs/validation/chimera-commercial-rigs-capture-2026-10-11.cpp": "6e341c38801ce9a448d262fad53578eedd463293d925212a250fd20a1bd98dc3",
     "docs/validation/chimera-commercial-rigs-capture-2026-10-11.log": "392464a125c78c2c38d08e5c5830c62116f701433a8b7960990921dc05f752cb",
     "docs/validation/chimera-rigs-capture-2026-10-11.cpp": "2f20dfd8ab82910ed1befe8cc4dc612df6885671673598a8db34a554ed8cc897",
-    "manual/chimera.html": "2e83451699800f4fce921bd5d9327629aae1d1e486fc68a5b379560205abbaf7",
-    "tools/chimera_page_inventory.cjs": "f735eecff062bada43dd8723925e5716babcd6d5f7ea4d5a7cfbb2e3d86a0c36",
+    "manual/chimera.html": "5cae6b0ef12b7096a3a063d139900bdbb314010d9b7a0e1182895686fb327ca6",
+    "tools/chimera_page_inventory.cjs": "e9cea78aacd632e2c6ad0c2ff872f4e7ad4cbe31c390fdd77c68c42cbc9cf280",
     "assets/chimera/screens-beta132-native-provenance.json": "25f93d59e3f485596f9197c7fb4d67099d2958a5706519bc8cdb8bb756f21f63",
     "assets/chimera/rigs-matrix-beta132.png": "e6769d3f0b3248ee60efacf8d0c45cd53f0a51bbdd6e07e0caa8034c4aa19f75",
     "assets/chimera/rigs-classic-beta132.png": "8cbc4ca3e3f5cff8ffd354ad0055f596913ae8c08cce91e1ec1894a508def249",

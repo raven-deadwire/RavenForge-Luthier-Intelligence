@@ -114,9 +114,9 @@ function collectInventory() {
       throw new Error(`${lang}: Manual update guidance needs the product download link`);
     }
     const ampImages = [...manual.window.document.querySelectorAll('#ampModels img')];
-    if (ampImages.length !== 30 || ampImages.some(image =>
+    if (ampImages.length !== 36 || ampImages.some(image =>
         !/^https:\/\/raw\.githubusercontent\.com\/raven-deadwire\/SpectralForge-Chimera-Amp-Matrix\/[a-f0-9]{40}\/Assets\/Artwork\/HeadShells\/head-shell-\d{2}\.png$/.test(image.getAttribute('src')))) {
-      throw new Error(`${lang}: All 30 active manual amps require the complete production enclosure artwork`);
+      throw new Error(`${lang}: All 36 active manual amps require the complete production enclosure artwork`);
     }
     for (const image of manual.window.document.querySelectorAll('.workflow-asset img')) {
       if (/\/Assets\/Artwork\/a[^/]+\.(png|jpg)$/.test(image.getAttribute('src'))) {
