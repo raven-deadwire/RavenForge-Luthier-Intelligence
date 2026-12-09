@@ -26,5 +26,13 @@
     36,
     99,
     3
-  ]
+  ],
+  "aax_test_build": {
+    "tag": "v1.7.0-beta.1-aax-dev",
+    "source_sha": "6cc51ec2fc415d9a4349d0a6a2161414a0221826",
+    "assets": {
+      "SpectralForge-Chimera-1.7.0-beta.1-6cc51ec2fc-windows-AAX-UNSIGNED-DEVELOPMENT.zip": "sha256:c4a2d2fd3bb4ca2ca3fce3fb521338775952ff2638ccefd5c5f92f1c3514ca65",
+      "SpectralForge-Chimera-1.7.0-beta.1-6cc51ec2fc-macos-AAX-UNSIGNED-DEVELOPMENT.zip": "sha256:4d711ffc04da5c1c02d2b69eace9f6902f131c5a23d27d953c2367422cc31e66"
+    }
+  }
 }

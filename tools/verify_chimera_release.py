@@ -172,6 +172,13 @@ def validate_homepage_links(target, page):
     downloads = base + "download/" + target["tag"] + "/"
     expected = {downloads + n for n in target["assets"]}
     expected.add(base + "tag/" + target["tag"])
+    aax = target["aax_test_build"]
+    require(aax["tag"] == target["tag"] + "-aax-dev" and aax["source_sha"] == target["source_sha"]
+            and len(aax["assets"]) == 2
+            and all(name.endswith("-AAX-UNSIGNED-DEVELOPMENT.zip") for name in aax["assets"]),
+            "Invalid AAX test build pin")
+    expected.update(base + "download/" + aax["tag"] + "/" + n for n in aax["assets"])
+    expected.add(base + "tag/" + aax["tag"])
     notes = RAW + target["source_sha"] + "/" + target["notes_path"]
     actual = {item["url"] for item in page["links"]
               if item["url"].startswith((base + "download/", base + "tag/"))}
@@ -184,12 +191,25 @@ def validate_homepage_links(target, page):
     if "expiry_display" in target:
         require(target["expiry_display"][page["lang"]] in page["text"], "Wrong homepage beta expiry")
     require(page.get("releaseVersion") == "OPEN BETA · " + target["tag"], "Wrong homepage display version")
-    excluded = {
-        "en": "AAX for Pro Tools is not included in this beta.",
-        "ko": "이번 베타에는 Pro Tools용 AAX가 포함되지 않습니다.",
-        "de": "AAX für Pro Tools ist in dieser Beta nicht enthalten.",
-    }
-    require(excluded[page["lang"]] in (page.get("downloadNote") or ""), "Missing localized AAX exclusion")
+    unsigned = {
+        "en": ("AAX test build (unsigned)",
+               "an unsigned test build, not a signed release for retail Pro Tools",
+               "does not load in ordinary (retail) Pro Tools",
+               "no Pro Tools has loaded it yet"),
+        "ko": ("AAX 테스트 빌드 (미서명)",
+               "서명되지 않은 테스트 빌드이며, 일반판 Pro Tools용 서명 배포가 아닙니다",
+               "일반(상용) Pro Tools에서는 열리지 않습니다",
+               "아직 어떤 Pro Tools에서도 로드 시험을 하지 않았습니다"),
+        "de": ("AAX-Testbuild (unsigniert)",
+               "ein unsignierter Testbuild und keine signierte Veröffentlichung für das normale Pro Tools",
+               "lädt er nicht im normalen (Retail-)Pro Tools",
+               "wurde noch in keinem Pro Tools geladen"),
+    }[page["lang"]]
+    require(all(phrase in page["text"] for phrase in unsigned[1:]), "Missing localized unsigned AAX notice")
+    for item in page["links"]:
+        if "/releases/download/" + aax["tag"] + "/" in item["url"]:
+            require(item.get("text") == unsigned[0], "AAX test build link is not labelled unsigned")
+    # The signed beta itself ships no AAX; only the separate unsigned test release does.
     require(not any("aax" in name.lower() for name in target["assets"]), "AAX cannot be listed for this beta")
 
 
@@ -204,7 +224,18 @@ def validate_homepage_public(target):
         require(assets[name]["digest"] == digest, "Homepage asset digest changed: " + name)
     body, _ = fetch(RAW + target["source_sha"] + "/" + target["notes_path"])
     require(target["version"].encode() in body, "Homepage notes do not identify the release")
-    return {"tag": tag, "source_sha": ref["sha"], "linked_assets": len(target["assets"])}
+    aax = target["aax_test_build"]
+    aax_ref = public_json(API + "/git/ref/tags/" + aax["tag"])["object"]
+    if aax_ref["type"] == "tag":
+        aax_ref = public_json(API + "/git/tags/" + aax_ref["sha"])["object"]
+    require(aax_ref["type"] == "commit", "Unresolved AAX test build tag")
+    aax_release = public_json(API + "/releases/tags/" + aax["tag"])
+    require(aax_release.get("prerelease") is True, "AAX test build must stay a pre-release")
+    aax_assets = validate_release_metadata(aax, aax_release, aax_ref["sha"])
+    for name, digest in aax["assets"].items():
+        require(aax_assets[name]["digest"] == digest, "AAX test build digest changed: " + name)
+    return {"tag": tag, "source_sha": ref["sha"], "linked_assets": len(target["assets"]),
+            "aax_test_build_assets": len(aax["assets"])}
 
 
 def validate_homepage_captures(target, lock, inventory, root):

@@ -77,6 +77,7 @@ function validateProductContent(product, lang) {
             `${file} screenshot must link to its full-size image`);
   }
   for (const key of ['download', 'downloadNote', 'previewUpdate', 'presetUpdate', 'signing',
+                     'aaxWin', 'aaxMac', 'aaxNote', 'aaxRelease',
                      'beta', 'update']) copy(product, key);
 }
 
@@ -126,7 +127,8 @@ function collectInventory() {
     for (const [file, scope] of [[homepageFile, product], ['manual/chimera.html', manual.window.document]]) {
       const links = [...scope.querySelectorAll('[href], img[src]')].map(node => ({
         url: node.getAttribute(node.tagName === 'IMG' ? 'src' : 'href'),
-        image: node.tagName === 'IMG', alt: node.tagName === 'IMG' ? node.alt : undefined
+        image: node.tagName === 'IMG', alt: node.tagName === 'IMG' ? node.alt : undefined,
+        text: node.tagName === 'A' ? node.textContent : undefined
       }));
       inventory.push({file, lang, links, text: scope.textContent,
         downloadNote: scope.querySelector('[data-chimera-key=downloadNote]')?.textContent,

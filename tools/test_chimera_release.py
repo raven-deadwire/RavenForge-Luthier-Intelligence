@@ -351,17 +351,24 @@ class LocalContentContract(unittest.TestCase):
 
     def test_every_homepage_rejects_missing_copy_or_wrong_release_links(self):
         for original in [p for p in self.inventory if p["file"] != "manual/chimera.html"]:
-            for corruption in ["missing AAX exclusion", "wrong package", "stale expiry"]:
+            for corruption in ["missing AAX notice", "unlabelled AAX link", "AAX in the beta", "wrong package", "stale expiry"]:
                 page = copy.deepcopy(original)
                 if corruption == "wrong package":
                     link = next(link for link in page["links"] if "/releases/download/" in link["url"])
                     link["url"] = link["url"].replace(check.homepage_release()["version"], "0.0.0-beta.1")
                 elif corruption == "stale expiry":
                     page["text"] = page["text"].replace(check.homepage_release()["expiry_display"][page["lang"]], "stale")
+                elif corruption == "unlabelled AAX link":
+                    link = next(link for link in page["links"] if "-aax-dev/" in link["url"])
+                    link["text"] = "AAX"
+                elif corruption == "AAX in the beta":
+                    link = next(link for link in page["links"] if "-aax-dev/" in link["url"])
+                    link["url"] = link["url"].replace("-aax-dev/", "/")
                 else:
-                    page["downloadNote"] = "Choose an installer."
+                    page["text"] = page["text"].replace("Pro Tools", "DAW")
                 with self.subTest(lang=page["lang"], corruption=corruption), self.assertRaises(check.InvalidRelease):
                     check.validate_homepage_links(check.homepage_release(), page)
+            check.validate_homepage_links(check.homepage_release(), copy.deepcopy(original))
 
     def test_removed_rigs_or_original_amp_content_is_blocked(self):
         # Exercise removal from the rendered DOM, including the whole section

@@ -339,8 +339,8 @@
     "assets/chimera/metro-modern-beta150-linux.png": "9b9361322b095f782985b9d20e8c9926df6d4e00b8c508f0304b070f2ec01971",
     "assets/chimera/post-rack-beta150-linux.png": "f7cafb00d5f18cabb18bcc265a4b3b7f5cd27775e163741fad589be2359e3f55",
     "assets/chimera/screens-beta150-linux-provenance.json": "476296ef02d857fe9657e4f628f02d1a5aaead85f04e70321b52cdd870533791",
-    "assets/chimera.css": "922665705820d665b5f99ae3f04e63888a8f03da81e705b71576f0a519c05b75",
-    "assets/chimera.js": "2c2b09b955c70ec03174756661fa2c4801003018a8d1e84ce1a1c12715e90395",
+    "assets/chimera.css": "aeb4ea9f8b242ff2bdc7d6bf02c9721408309b4aa0b3ca098941ff40c10e6b9e",
+    "assets/chimera.js": "be2a48c1252ba1283e0076e06d3667c1ac76ac24f0dcb87b4edce413e600c3bb",
     "assets/chimera/dual-cabinet-beta13.png": "9b635d96d1a2140801fcad0125adf0a9102ef379325106b2fef39ca57a915fca",
     "assets/chimera/head-brit-edge-beta131.png": "20c7f662306f536d221be40a9e65c6cbb15caf7cb3be362f35f780faff00697d",
     "assets/chimera/head-nastrond-beta131.png": "7c266df61c2602fe1ee1fc3a214fa2f4769f3adc6c11551271a5379546b09e92",
@@ -366,7 +366,7 @@
     "docs/validation/chimera-commercial-rigs-capture-2026-10-11.log": "392464a125c78c2c38d08e5c5830c62116f701433a8b7960990921dc05f752cb",
     "docs/validation/chimera-rigs-capture-2026-10-11.cpp": "2f20dfd8ab82910ed1befe8cc4dc612df6885671673598a8db34a554ed8cc897",
     "manual/chimera.html": "5cae6b0ef12b7096a3a063d139900bdbb314010d9b7a0e1182895686fb327ca6",
-    "tools/chimera_page_inventory.cjs": "e9cea78aacd632e2c6ad0c2ff872f4e7ad4cbe31c390fdd77c68c42cbc9cf280",
+    "tools/chimera_page_inventory.cjs": "a10c98df21430c2084be718035867ffb03f3a7e478266cd84aaade28c137b0bb",
     "assets/chimera/screens-beta132-native-provenance.json": "25f93d59e3f485596f9197c7fb4d67099d2958a5706519bc8cdb8bb756f21f63",
     "assets/chimera/rigs-matrix-beta132.png": "e6769d3f0b3248ee60efacf8d0c45cd53f0a51bbdd6e07e0caa8034c4aa19f75",
     "assets/chimera/rigs-classic-beta132.png": "8cbc4ca3e3f5cff8ffd354ad0055f596913ae8c08cce91e1ec1894a508def249",
@@ -402,7 +402,7 @@
     "assets/chimera/tuner-beta170-linux.png": "98ba0330e3144e09aa0df5966a71dabd0d5789606788c60571560bff2c5f950e",
     "assets/chimera/head-atelier-beta170-linux.png": "e1ac54edd0be90ce36b21cf728b262980e8d0225b1b307bfe574a85c5049d223"
   },
-  "product_markup_sha256": "042133afd06dae1d41cf7bd4ab971eefb4bd1ad11ed357b1a5382147466b76fe",
+  "product_markup_sha256": "d5a35d3f8bb40bb4ddabade8f479c1ea52d218b27fa82cc2d798f5895c1323ea",
   "native_capture": {
     "source_sha": "7b20cd9d1f90e3e2969c250712b199e893cf50cd",
     "version": "1.3.1-beta.1"
