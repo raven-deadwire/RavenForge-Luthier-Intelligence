@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "local-released-standalone-window-capture",
+  "version": "1.7.0-beta.1",
+  "tag": "v1.7.0-beta.1",
+  "source_sha": "6cc51ec2fc415d9a4349d0a6a2161414a0221826",
+  "platform": "linux-x86_64",
+  "package": "SpectralForge-Chimera-1.7.0-beta.1-linux-x86_64.deb",
+  "package_digest": "sha256:69c1220c5e4d9a0bec2f9598b81a5a0a0b7a4040f53d316969033b5cb22e6887",
+  "evidence_boundary": "Screens of the published standalone UI only, driven by an automated session with no person at the controls. No audio, real DAW, audio device, installer run, publisher signing, OBS, Pro Tools or AAX qualification.",
+  "capture": "Public DEB downloaded from the release, SHA-256 compared with the release digest, extracted using dpkg-deb -x and launched as usr/bin/chimera-amp-matrix without system installation. Direct application-window PNGs captured with ImageMagick import -window 'SpectralForge Chimera'; no pixel edits, cropping or compositing. Mouse input was sent with xdotool.",
+  "environment": "Ubuntu 24.04 x86_64 container, isolated HOME and XDG directories, Xvfb 1920x1200x24 with openbox, 100% UI size, first launch with default settings and audio input off.",
+  "standalone": "usr/bin/chimera-amp-matrix",
+  "images": [
+    {
+      "path": "assets/chimera/matrix-hero-beta170-linux.png",
+      "view": "matrix-cabinet-room-crom-cruach",
+      "width": 1188,
+      "height": 814,
+      "sha256": "0b82138afa2072bbd68d6322e6e8b6bf4d8617f6109b248eb2ce0767957acde6",
+      "capture_context": "Signature preset Deadwire → Crom Cruach chosen in Easy view, then FULL EDITOR; CAB page as opened."
+    },
+    {
+      "path": "assets/chimera/easy-beta170-linux.png",
+      "view": "easy-view-crom-cruach",
+      "width": 1188,
+      "height": 814,
+      "sha256": "bf598ec9d59deb4ef7397cbbbf215f1d11d74c917a17076a36a6f71ccd68689a",
+      "capture_context": "Easy view directly after choosing Deadwire → Crom Cruach from the preset menu."
+    },
+    {
+      "path": "assets/chimera/head-matrix-beta170-linux.png",
+      "view": "matrix-head-crom-cruach",
+      "width": 1188,
+      "height": 814,
+      "sha256": "2e5d67f5f8cbf46b690f224513d751b8c17d127aac1da1563428709700592630",
+      "capture_context": "Full editor, HEAD page, Crom Cruach."
+    },
+    {
+      "path": "assets/chimera/pre-board-beta170-linux.png",
+      "view": "pre-board-crom-cruach",
+      "width": 1188,
+      "height": 814,
+      "sha256": "273ed21a5c09fbf0f240217874efce45ff83e0c085e633ab0206249ea59ae879",
+      "capture_context": "Full editor, PRE page, Crom Cruach."
+    },
+    {
+      "path": "assets/chimera/post-rack-beta170-linux.png",
+      "view": "post-rack-crom-cruach",
+      "width": 1188,
+      "height": 814,
+      "sha256": "ff6bd959881a31612350aaad4121464c72c1fbadd276f3f6df58eb99fe3c70a3",
+      "capture_context": "Full editor, POST page, Crom Cruach."
+    },
+    {
+      "path": "assets/chimera/creative-beta170-linux.png",
+      "view": "creative-gate-slicer",
+      "width": 1188,
+      "height": 814,
+      "sha256": "3c0d3352a730d808868685d02fd8cae48fe26e5a5ae698a86c8f3add3abb30bf",
+      "capture_context": "Full editor, CREATIVE page, Crom Cruach; slot 1 as opened."
+    },
+    {
+      "path": "assets/chimera/synth-beta170-linux.png",
+      "view": "synth-page",
+      "width": 1188,
+      "height": 814,
+      "sha256": "4ec5d0fcfe01bfcf37715c167d12fa4ac1b69dbfac57b1a6f53a2d56ea5a9b9e",
+      "capture_context": "Full editor, SYNTH page, Crom Cruach; synth off, no notes played."
+    },
+    {
+      "path": "assets/chimera/dynamics-beta170-linux.png",
+      "view": "dynamics-multiband",
+      "width": 1188,
+      "height": 814,
+      "sha256": "2d55d9ade4427a8a66235e83db9cb8eb631b80562b59e0ceaef7445394b89c2f",
+      "capture_context": "Full editor, MULTIBAND button in DYNAMICS, Crom Cruach; no input signal."
+    },
+    {
+      "path": "assets/chimera/tuner-beta170-linux.png",
+      "view": "precision-tuner",
+      "width": 1188,
+      "height": 814,
+      "sha256": "98ba0330e3144e09aa0df5966a71dabd0d5789606788c60571560bff2c5f950e",
+      "capture_context": "Full editor, TUNER button; no input signal."
+    },
+    {
+      "path": "assets/chimera/head-atelier-beta170-linux.png",
+      "view": "classic-head-atelier-100",
+      "width": 1188,
+      "height": 814,
+      "sha256": "e1ac54edd0be90ce36b21cf728b262980e8d0225b1b307bfe574a85c5049d223",
+      "capture_context": "MODE set to CLASSIC, HEAD page, amp list Lead → Atelier 100. Other controls as left by the mode change."
+    }
+  ]
+}

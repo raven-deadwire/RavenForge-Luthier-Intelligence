@@ -23,114 +23,61 @@ function validateProductContent(product, lang) {
     require(value && value !== 'undefined', `missing translation: ${node.outerHTML}`);
   }
 
-  // Required sections must be asserted explicitly: scanning surviving nodes
-  // alone allowed the entire AMP / RIGS showcase to disappear unnoticed.
-  const beta150 = one(product, '#chimera-beta150');
-  require(beta150.querySelectorAll('.rf-chimera-modes > article').length === 3,
-          '1.5 highlights require three feature cards');
-  for (const key of ['beta150Title', 'beta150PostTitle', 'beta150Post', 'beta150MetroTitle',
-                     'beta150Metro', 'beta150AutoTitle', 'beta150Auto']) copy(beta150, key);
+  // Required sections are asserted explicitly: scanning surviving nodes alone
+  // would let a whole block disappear unnoticed.
+  const fresh = one(product, '#chimera-new170');
+  for (const key of ['newTitle', 'newAmpsTitle', 'newAmps', 'newRecTitle', 'newRec',
+                     'newArtTitle', 'newArt']) copy(fresh, key);
+  require(fresh.querySelectorAll('.rf-chimera-nastrond-features > article').length === 3,
+          'The 1.7 block requires three feature cards');
   const workflow = one(product, '#chimera-workflow');
   for (const key of ['workflowTitle', 'easyFeature', 'autoFeature', 'workflowGuide']) copy(workflow, key);
-  const spotlight = one(product, '#chimera-amp-spotlight');
-  for (const key of ['ampSpotTitle', 'ampSpotIntro', 'ampSpotGuide']) copy(spotlight, key);
-  const ampCards = [...spotlight.querySelectorAll('article')];
-  const amps = [['Crystal 120','ampCrystal'], ['Bluestack 100','ampBluestack'],
-    ['Eightyfire','ampEightyfire'], ['Fortress 103','ampFortress'], ['Northlight','ampNorthlight']];
-  require(ampCards.length === amps.length, 'Amp spotlight requires all five heads');
-  for (const [index, [name, key]] of amps.entries()) {
-    require(one(ampCards[index], 'h4').textContent === name, 'Missing named amp: ' + name);
-    copy(ampCards[index], key);
-  }
-  const soundTools = one(product, '#chimera-sound-tools');
-  for (const key of ['toolsTitle', 'dynTitle', 'dynBody', 'synthTitle', 'synthBody']) copy(soundTools, key);
   const rigs = one(product, '#chimera-rigs');
-  for (const key of ['rigsTitle', 'rigsIntro', 'rigsControlsTitle', 'rigsControls',
-                     'rigsPresetsTitle', 'rigsPresets']) copy(rigs, key);
-  require(rigs.querySelectorAll('.rf-chimera-modes > article').length === 3,
-          'AMP / RIGS requires three mode cards');
+  copy(rigs, 'rigsTitle'); copy(rigs, 'features');
+  const modes = one(rigs, '.rf-chimera-nastrond-features');
+  require(modes.querySelectorAll(':scope > article').length === 3, 'The rigs block requires three mode cards');
   for (const mode of ['Classic', 'Dual', 'Matrix']) {
-    copy(one(rigs, '.rf-chimera-modes'), mode.toLowerCase());
+    require(copy(modes, mode.toLowerCase()).closest('article').querySelector('h4').textContent === mode,
+            'Missing named mode: ' + mode);
+  }
+  const fx = one(product, '#chimera-fx');
+  for (const key of ['fxTitle', 'preCount', 'preTitle', 'preBody', 'postCount', 'postTitle', 'postBody']) copy(fx, key);
+  require(fx.querySelectorAll('.rf-chimera-fx-row').length === 2, 'The effects block requires the PRE and POST rows');
+  const soundTools = one(product, '#chimera-sound-tools');
+  copy(soundTools, 'toolsTitle');
+  require(soundTools.querySelectorAll('.rf-chimera-modes > article').length === 4,
+          'The tools block requires four cards');
+  for (const tool of ['dyn', 'synth', 'creative', 'tuner']) {
+    copy(soundTools, tool + 'Title'); copy(soundTools, tool + 'Body');
   }
   const hero = one(product, '.rf-chimera-preview');
   require(hero.querySelector('figcaption')?.textContent.includes('Crom Cruach'),
           'Matrix hero requires the Crom Cruach signature preset label');
-  const gallery = one(rigs, '.rf-chimera-rigs-gallery');
-  require(gallery.querySelectorAll('figure').length === 2,
-          'AMP / RIGS requires exactly two screenshots: Classic and Dual');
-  for (const [scope, alt, caption, file, label] of [
-    [hero, 'screenAlt', 'screen', 'matrix-hero-beta150-linux.png', 'Crom Cruach hero'],
-    [workflow, 'easyShotAlt', 'easyCaption', 'easy-beta150-linux.png', 'Easy View'],
-    [soundTools, 'dynShotAlt', 'dynCaption', 'dynamics-beta150-linux.png', 'Dynamics'],
-    [soundTools, 'synthShotAlt', 'synthCaption', 'synth-beta150-linux.png', 'Synth'],
-    [gallery, 'rigsClassicAlt', 'rigsClassicCaption', 'rigs-classic-beta150-linux.png', 'Classic'],
-    [gallery, 'rigsDualAlt', 'rigsDualCaption', 'rigs-dual-beta150-linux.png', 'Dual']
-  ]) {
+  const shots = [
+    [hero, 'screenAlt', 'screen', 'matrix-hero-beta170-linux.png'],
+    [fresh, 'atelierAlt', 'atelierCaption', 'head-atelier-beta170-linux.png'],
+    [workflow, 'easyShotAlt', 'easyCaption', 'easy-beta170-linux.png'],
+    [rigs, 'rigsAlt', 'rigsCaption', 'head-matrix-beta170-linux.png'],
+    [fx, 'preAlt', 'preCaption', 'pre-board-beta170-linux.png'],
+    [fx, 'postAlt', 'postCaption', 'post-rack-beta170-linux.png'],
+    [soundTools, 'dynShotAlt', 'dynCaption', 'dynamics-beta170-linux.png'],
+    [soundTools, 'synthShotAlt', 'synthCaption', 'synth-beta170-linux.png'],
+    [soundTools, 'creativeAlt', 'creativeCaption', 'creative-beta170-linux.png'],
+    [soundTools, 'tunerAlt', 'tunerCaption', 'tuner-beta170-linux.png']
+  ];
+  require(product.querySelectorAll('img').length === shots.length, 'Product requires exactly ten released screenshots');
+  for (const [scope, alt, caption, file] of shots) {
     const image = one(scope, `img[data-chimera-alt="${alt}"]`);
     const source = `assets/chimera/${file}`;
-    require(image.getAttribute('src') === source, `${label} screenshot is missing or replaced`);
+    require(image.getAttribute('src') === source, `${file} screenshot is missing or replaced`);
     const figure = image.closest('figure');
-    require(figure && scope.contains(figure), `${label} screenshot requires a figure`);
+    require(figure && scope.contains(figure), `${file} screenshot requires a figure`);
     copy(figure, caption);
     require(image.closest('a')?.getAttribute('href') === source,
-            `${label} screenshot must link to its full-size image`);
+            `${file} screenshot must link to its full-size image`);
   }
-
-  const editing = one(product, '#chimera-editing');
-  for (const key of ['editTitle', 'editIntro', 'headTitle', 'headBody',
-                     'knobTitle', 'knobBody', 'signalTitle', 'signalBody',
-                     'eqTitle', 'eqBody']) copy(editing, key);
-  require(editing.querySelectorAll('.rf-chimera-nastrond-features > article').length === 4,
-          'Direct editing requires head, knob, signal-path and EQ explanations');
-  const heads = one(editing, '.rf-chimera-head-gallery');
-  require(heads.querySelectorAll('figure').length === 2,
-          'Direct editing requires native Brit Edge and Iron Tube screenshots');
-  for (const [key, file] of [['headBrit', 'head-brit-edge-beta150-linux.png'],
-                            ['headBass', 'head-iron-tube-beta150-linux.png']]) {
-    const image = one(heads, `img[data-chimera-alt="${key}Alt"]`);
-    require(image.getAttribute('src') === `assets/chimera/${file}` &&
-            image.closest('a')?.getAttribute('href') === image.getAttribute('src'),
-            'Native head screenshot must link to its original image');
-    copy(image.closest('figure'), `${key}Caption`);
-  }
-
-  for (const [id, prefix, title, intro, channels] of [
-    ['chimera-niflheimr', 'niflheimr', 'niflheimrTitle', 'niflheimrBody',
-     ['Hrimfaxi', 'Garmr', 'Nidavellir', 'Ymir', 'Hel']],
-    ['chimera-nastrond', 'nastrond', 'newTitle', 'newBody',
-     ['Fenrir', 'Surtr', 'Nidhoggr', 'Fimbulvetr', 'Ragnarok']]
-  ]) {
-    const amp = one(product, `#${id}.rf-chimera-original`);
-    copy(amp, title); copy(amp, intro);
-    const artwork = one(amp, 'figure.rf-chimera-nastrond');
-    const image = one(artwork, `img[data-chimera-alt="${prefix}Alt"][src]`);
-    require(image.getAttribute('src').trim() &&
-            image.closest('a')?.getAttribute('href') === image.getAttribute('src'),
-            `${id} requires its native control image linked at full size`);
-    require(image.getAttribute('src') === `assets/chimera/head-${prefix}-beta150-linux.png`,
-            `${id} requires the revised native head controls`);
-    copy(artwork, `${prefix}Caption`);
-    const channelCards = one(amp, '.rf-chimera-nastrond-channels');
-    require(channelCards.querySelectorAll(':scope > article').length === 5,
-            `${id} requires five channel cards`);
-    for (const channel of channels) {
-      const description = copy(channelCards, prefix + channel);
-      require(description.closest('article')?.querySelector('h4')?.textContent.trim(),
-              `${id} requires a channel name for ${channel}`);
-    }
-    const features = one(amp, '.rf-chimera-nastrond-features');
-    require(features.querySelectorAll(':scope > article').length === 2,
-            `${id} requires control and signature-rig explanations`);
-    for (const feature of ['Shape', 'Rigs']) {
-      const description = copy(features, prefix + feature);
-      const article = description.closest('article');
-      require(article && features.contains(article), `${id} requires a ${feature} article`);
-      copy(article, prefix + feature + 'Title');
-    }
-    const manual = copy(amp, prefix + 'Manual');
-    require(manual.tagName === 'A' && manual.getAttribute('href') === 'manual/chimera.html#amps',
-            `${id} requires its amp manual link`);
-  }
+  for (const key of ['download', 'downloadNote', 'previewUpdate', 'presetUpdate', 'signing',
+                     'beta', 'update']) copy(product, key);
 }
 
 function collectInventory() {
@@ -139,8 +86,8 @@ function collectInventory() {
     const homepageFile = {en: 'index.html', ko: 'ko.html', de: 'de.html'}[lang];
     const home = new JSDOM(read(homepageFile), {url: 'https://example.test/', runScripts: 'outside-only'});
     home.window.document.documentElement.lang = lang;
-    const productFeatures = ['.rf-chimera-preview', '#chimera-beta150', '#chimera-workflow',
-      '#chimera-amp-spotlight', '#chimera-sound-tools'].join(',');
+    const productFeatures = ['.rf-chimera-preview', '#chimera-new170', '#chimera-workflow',
+      '#chimera-rigs', '#chimera-fx', '#chimera-sound-tools'].join(',');
     const featureCopy = () => [...home.window.document.querySelectorAll(productFeatures)]
       .flatMap(section => [...section.querySelectorAll('[data-chimera-key], [data-chimera-alt]')])
       .map(node => [

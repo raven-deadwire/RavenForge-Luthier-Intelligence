@@ -22,12 +22,9 @@
     "ko": "2027년 8월 31일 23:59 KST",
     "de": "31. August 2027 um 23:59 KST"
   },
-  "capture_release": {
-    "tag": "v1.5.0-beta.1",
-    "version": "1.5.0-beta.1",
-    "source_sha": "95a215eda8368c84e75bd0e8d32e9659b106361c",
-    "assets": {
-      "SpectralForge-Chimera-1.5.0-beta.1-linux-x86_64.deb": "sha256:6e1c2375858309d1f6e81ca1f2f64db9d3baed0d198925da82ea887c6327b8de"
-    }
-  }
+  "stats": [
+    36,
+    99,
+    3
+  ]
 }

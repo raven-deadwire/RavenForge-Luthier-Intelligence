@@ -328,14 +328,14 @@ class LocalContentContract(unittest.TestCase):
     def test_three_languages_render_and_all_local_links_exist(self):
         result = check.validate_local(self.lock, self.inventory)
         self.assertEqual(result["remote_images"], 132)
-        for path in ["assets/chimera/cabinet-room-beta141.png", "assets/chimera/cabinet-library-beta141.png"]:
-            self.assertIn(path, self.lock["reviewed_files"])
-            released = path.replace("beta141.png", "beta150-linux.png")
+        for name in ["matrix-hero", "easy", "head-atelier", "post-rack"]:
+            released = f"assets/chimera/{name}-beta170-linux.png"
+            self.assertIn(released, self.lock["reviewed_files"])
             self.assertTrue(any(i["image"] and i["url"] == released for i in self.inventory[0]["links"]))
 
     def test_released_homepage_captures_require_the_actual_release_and_labels(self):
         target = check.homepage_release()
-        self.assertEqual(check.validate_homepage_captures(target, self.lock, self.inventory, check.ROOT), 16)
+        self.assertEqual(check.validate_homepage_captures(target, self.lock, self.inventory, check.ROOT), 10)
         false_target = copy.deepcopy(target)
         capture = false_target.get("capture_release", false_target)
         package = f"SpectralForge-Chimera-{capture['version']}-linux-x86_64.deb"
@@ -344,7 +344,7 @@ class LocalContentContract(unittest.TestCase):
             check.validate_homepage_captures(false_target, self.lock, self.inventory, check.ROOT)
         inventory = copy.deepcopy(self.inventory)
         ko = next(page for page in inventory if page["file"] == "ko.html")
-        image = next(link for link in ko["links"] if link["image"] and link["url"].endswith("easy-beta150-linux.png"))
+        image = next(link for link in ko["links"] if link["image"] and link["url"].endswith("easy-beta170-linux.png"))
         image["alt"] = image["alt"].replace("Linux", "Windows")
         with self.assertRaisesRegex(check.InvalidRelease, "Missing source-labeled full-size capture"):
             check.validate_homepage_captures(target, self.lock, inventory, check.ROOT)
@@ -374,28 +374,24 @@ const { validateProductContent } = require('./tools/chimera_page_inventory.cjs')
 const html = fs.readFileSync('index.html', 'utf8');
 const copy = fs.readFileSync('assets/chimera.js', 'utf8');
 const removed = [
+  '#chimera-new170',
+  '#chimera-new170 [data-chimera-key="newRec"]',
+  '#chimera-new170 img[data-chimera-alt="atelierAlt"]',
   '#chimera-workflow',
   '#chimera-workflow [data-chimera-key="autoFeature"]',
-  '#chimera-amp-spotlight',
-  '#chimera-amp-spotlight [data-chimera-key="ampNorthlight"]',
+  '.rf-chimera-preview img',
+  '#chimera-rigs',
+  '#chimera-rigs img[data-chimera-alt="rigsAlt"]',
+  '#chimera-rigs [data-chimera-key="matrix"]',
+  '#chimera-fx',
+  '#chimera-fx .rf-chimera-fx-row',
+  '#chimera-fx [data-chimera-key="postBody"]',
   '#chimera-sound-tools [data-chimera-key="dynBody"]',
   '#chimera-sound-tools [data-chimera-key="synthBody"]',
   '#chimera-sound-tools img[data-chimera-alt="synthShotAlt"]',
-  '.rf-chimera-preview img',
-  '#chimera-rigs',
-  '#chimera-rigs img[data-chimera-alt="rigsDualAlt"]',
-  '#chimera-rigs [data-chimera-key="matrix"]',
-  '#chimera-rigs [data-chimera-key="rigsControls"]',
-  '#chimera-editing',
-  '#chimera-editing [data-chimera-key="headBody"]',
-  '#chimera-editing [data-chimera-key="knobBody"]',
-  '#chimera-editing [data-chimera-key="signalBody"]',
-  '#chimera-editing [data-chimera-key="eqBody"]',
-  '#chimera-editing .rf-chimera-head-gallery',
-  '#chimera-niflheimr',
-  '#chimera-niflheimr .rf-chimera-nastrond-features > article',
-  '#chimera-nastrond .rf-chimera-nastrond-channels > article',
-  '#chimera-nastrond [data-chimera-key="nastrondManual"]'
+  '#chimera-sound-tools .rf-chimera-modes > article',
+  '[data-chimera-key="downloadNote"]',
+  '[data-chimera-key="beta"]'
 ];
 for (const lang of ['en', 'ko', 'de']) {
   const dom = new JSDOM(html, {url: 'https://example.test/', runScripts: 'outside-only'});

@@ -73,22 +73,12 @@ function prefillPortfolioLabels(html, copy) {
 // Keep release-specific notices readable before Chimera's enhancement runs.
 function prefillChimeraRelease(html, lang) {
   const copy = loadAssetCopy('chimera.js')[lang];
-  for (const key of ['download', 'downloadNote', 'previewUpdate', 'presetUpdate',
-                     'beta150Title', 'beta150PostTitle', 'beta150Post', 'beta150MetroTitle', 'beta150Metro',
-                     'beta150AutoTitle', 'beta150Auto', 'screen', 'postCaption', 'metroModernCaption', 'metroClassicCaption',
-                     'workflowTitle', 'easyFeature', 'autoFeature', 'workflowGuide', 'easyCaption',
-                     'ampSpotTitle', 'ampSpotIntro', 'ampCrystal', 'ampBluestack', 'ampEightyfire',
-                     'ampFortress', 'ampNorthlight', 'ampSpotGuide', 'toolsTitle',
-                     'dynTitle', 'dynBody', 'dynCaption', 'dynGuide',
-                     'synthTitle', 'synthBody', 'synthCaption', 'synthGuide',
-                     'rigsClassicCaption', 'rigsDualCaption', 'cabArtwork', 'micArtwork', 'headBritCaption', 'headBassCaption',
-                     'niflheimrCaption', 'nastrondCaption', 'preCaption']) {
-    const pattern = new RegExp(`(<(?:h3|h4|p|a|figcaption)\\b[^>]* data-chimera-key="${key}"[^>]*>)[^<]*(<\\/(?:h3|h4|p|a|figcaption)>)`, 'g');
+  const tags = 'h3|h4|p|a|figcaption|span|strong|dt|dd';
+  for (const key of ["status", "subtitle", "tagline", "release", "amps", "effects", "startTitle", "start1Title", "start1Body", "start2Title", "start3Title", "start3Body", "startNote", "workflowTitle", "download", "downloadNote", "previewUpdate", "win", "mac", "linux", "portable", "archive", "signing", "manual", "manualNote", "installation", "feedback", "story", "releaseDocument", "offlineManual", "checksums", "copyright", "betaTitle", "betaHeading", "beta", "updateHeading", "update", "thirdparty", "intro", "synths", "start2Body", "newTitle", "newAmpsTitle", "newAmps", "newRecTitle", "newRec", "newArtTitle", "newArt", "easyFeature", "autoFeature", "workflowGuide", "rigsTitle", "classic", "dual", "matrix", "features", "fxTitle", "preCount", "preTitle", "preBody", "postCount", "postTitle", "postBody", "toolsTitle", "dynTitle", "dynBody", "synthTitle", "synthBody", "creativeTitle", "creativeBody", "tunerTitle", "tunerBody", "presetUpdate", "screen", "atelierCaption", "easyCaption", "rigsCaption", "preCaption", "postCaption", "dynCaption", "synthCaption", "creativeCaption", "tunerCaption"]) {
+    const pattern = new RegExp(`(<(?:${tags})\\b[^>]* data-chimera-key="${key}"[^>]*>)[^<]*(<\\/(?:${tags})>)`, 'g');
     html = replaceOnce(html, pattern, (_, start, end) => start + escapeText(copy[key]) + end, `Chimera release ${key}`);
   }
-  for (const key of ['screenAlt', 'easyShotAlt', 'dynShotAlt', 'synthShotAlt', 'postAlt', 'metroModernAlt', 'metroClassicAlt',
-                     'rigsClassicAlt', 'rigsDualAlt', 'cabArtworkAlt', 'micArtworkAlt', 'headBritAlt', 'headBassAlt',
-                     'niflheimrAlt', 'nastrondAlt', 'preAlt']) {
+  for (const key of ["screenAlt", "atelierAlt", "easyShotAlt", "rigsAlt", "preAlt", "postAlt", "dynShotAlt", "synthShotAlt", "creativeAlt", "tunerAlt"]) {
     const pattern = new RegExp(`<img\\b[^>]* data-chimera-alt="${key}"[^>]*>`, 'g');
     html = replaceOnce(html, pattern, tag => localizeAttribute(tag, 'alt', copy[key]), `Chimera capture ${key}`);
   }

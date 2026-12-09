@@ -14,7 +14,6 @@ const live = process.argv.includes('--public');
 const widths = [1440, 1024, 820, 768, 761, 760, 640, 390, 360, 320];
 const languages = {en:'EN',ko:'KR',de:'DE'};
 const markers = {en:'Select image to enlarge',ko:'이미지를 눌러 확대',de:'Bild zum Vergrößern auswählen'};
-const images = ['.rf-chimera-preview img','#chimera-rigs .rf-chimera-rigs-gallery img'];
 const report = {schema:1,target:live?'public':'candidate',started:new Date().toISOString(),cases:[],links:[],errors:[]};
 let browser, server;
 async function main() {
@@ -91,170 +90,86 @@ async function main() {
     await page.getByRole('button',{name:label,exact:true}).click();
     await page.waitForFunction(lang=>document.documentElement.lang===lang,lang);
     await page.evaluate(()=>document.fonts.ready);
-    await check('localized descriptions and links',async()=>{
-      await page.waitForFunction(marker=>document.querySelector('[data-chimera-key="rigsClassicCaption"]').textContent.includes(marker),markers[lang]);
-      for(const key of ['screenAlt','rigsClassicAlt','rigsDualAlt']) assert((await page.locator(`[data-chimera-alt="${key}"]`).getAttribute('alt')).length>30);
-      const captions = await page.locator('#chimera-rigs .rf-chimera-rigs-gallery figcaption').allTextContents();
-      assert.equal(captions.length,2); assert(captions.every(x=>x.includes(markers[lang])));
-      assert((await page.locator('.rf-chimera-preview figcaption').innerText()).includes('Linux'));
-      assert(captions.every(x=>x.includes('1.5.0-beta.1') && x.includes('Linux')));
-      assert((await page.locator('.rf-chimera-preview figcaption').innerText()).includes('1.5.0-beta.1'));
+    await check('localized captions, descriptions and links',async()=>{
+      await page.waitForFunction(marker=>document.querySelector('[data-chimera-key="rigsCaption"]').textContent.includes(marker),markers[lang]);
+      const alts = await page.locator('#chimera img').evaluateAll(nodes=>nodes.map(e=>e.alt));
+      assert.equal(alts.length,10);
+      assert(alts.every(x=>x.length>30 && x.includes('1.7.0-beta.1') && x.includes('Linux')),JSON.stringify(alts));
+      const captions = await page.locator('#chimera figcaption').allTextContents();
+      assert.equal(captions.length,10);
+      assert(captions.every(x=>x.includes('1.7.0-beta.1') && x.includes('Linux') && x.includes(markers[lang])),JSON.stringify(captions));
+      assert((await page.locator('.rf-chimera-preview figcaption').innerText()).includes('Crom Cruach'));
       assert((await page.locator('[data-chimera-story]').getAttribute('href')).endsWith('/'+lang+'.html'));
+      assert(!(await page.locator('#chimera').innerText()).includes('undefined'));
       return captions;
     });
-    await check('localized 1.5 feature highlights remain within viewport', async () => {
-      const highlights = page.locator('#chimera-beta150');
-      const heading = {en: 'What’s new', ko: '새 기능', de: 'Neu in'};
-      const title = (await highlights.locator('h3').innerText()).replace("'", '’');
-      assert(title.includes(heading[lang]) && title.includes('1.5.0-beta.1'), title);
-      const cards = highlights.locator('.rf-chimera-modes > article');
-      assert.equal(await cards.count(), 3);
-      for (const card of await cards.all()) {
-        assert((await card.innerText()).trim().length > 35, 'Empty beta highlight');
-        const box = await card.boundingBox();
-        assert(box && box.x >= 0 && box.x + box.width <= width + 1, 'Beta highlight exceeds viewport');
-      }
-      const metro = highlights.locator('#chimera-beta150-captures img');
-      assert.equal(await metro.count(), 2);
-      for (const shot of await metro.all()) {
-        await shot.scrollIntoViewIfNeeded();
-        await shot.evaluate(img => img.decode());
-        const box = await shot.boundingBox();
-        assert(box && box.x >= 0 && box.x + box.width <= width + 1, 'Metro Clean image exceeds viewport');
-        assert((await shot.getAttribute('alt')).includes('1.5.0-beta.1'));
-      }
-      return title;
-    });
-    await check('Matrix hero and localized product features', async () => {
-      const hero = page.locator('.rf-chimera-preview');
-      assert((await hero.locator('img').getAttribute('src')).endsWith('matrix-hero-beta150-linux.png'));
-      assert((await hero.locator('figcaption').innerText()).includes('Crom Cruach'));
-      const easy = page.locator('#chimera-workflow img');
-      for (const shot of await page.locator('#chimera-sound-tools img').all()) {
-        await shot.scrollIntoViewIfNeeded();
-        await shot.evaluate(img=>img.decode());
-        const box=await shot.boundingBox();
-        assert(box && box.x>=0 && box.x+box.width<=width+1, 'Feature image exceeds viewport');
-        assert((await shot.getAttribute('alt')).includes('1.5.0-beta.1'));
-      }
-      assert((await easy.getAttribute('src')).endsWith('easy-beta150-linux.png'));
-      await easy.scrollIntoViewIfNeeded();
-      await easy.evaluate(img=>img.decode());
-      for (const [section, count] of [
-        ['chimera-workflow', 2], ['chimera-amp-spotlight', 5], ['chimera-sound-tools', 2]
-      ]) {
+    await check('1.7 highlights and feature cards remain within viewport', async () => {
+      const heading = {en: 'New in 1.7', ko: '1.7의 새 기능', de: 'Neu in 1.7'};
+      assert.equal((await page.locator('#chimera-new170 h3').innerText()).trim(), heading[lang]);
+      for (const [section, count] of [['chimera-new170', 3], ['chimera-workflow', 2], ['chimera-rigs', 3],
+                                      ['chimera-fx', 2], ['chimera-sound-tools', 4]]) {
         const cards=page.locator('#'+section+' article');
-        assert.equal(await cards.count(),count);
+        assert.equal(await cards.count(),count,section);
         for (const card of await cards.all()) {
-          const body=(await card.locator('p').innerText()).trim();
-          assert(body.length>35 && body!=='undefined');
+          const body=(await card.locator('p').last().innerText()).trim();
+          assert(body.length>20 && body!=='undefined',section+': '+body);
           const box=await card.boundingBox();
-          assert(box && box.x>=0 && box.x+box.width<=width+1, 'Feature card exceeds viewport');
+          assert(box && box.x>=0 && box.x+box.width<=width+1, 'Feature card exceeds viewport: '+section);
         }
       }
     });
-    await check('uncropped images, proportions, spacing and breakpoint',async()=>{
-      for(const locator of await page.locator(images.join(',')).all()) {
+    await check('uncropped images, proportions and full-size links',async()=>{
+      for(const locator of await page.locator('#chimera img').all()) {
         await locator.scrollIntoViewIfNeeded();
         await locator.evaluate(img=>img.decode());
       }
-      const geometry = await page.locator(images.join(',')).evaluateAll(nodes=>nodes.map(e=>{
+      const geometry = await page.locator('#chimera img').evaluateAll(nodes=>nodes.map(e=>{
         const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();
-        return {src:e.getAttribute('src'),x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom,natural:[e.naturalWidth,e.naturalHeight],parent:{x:p.x,y:p.y,right:p.right,bottom:p.bottom}};
+        return {src:e.getAttribute('src'),href:e.closest('a')?.getAttribute('href'),x:r.x,y:r.y,width:r.width,height:r.height,right:r.right,bottom:r.bottom,natural:[e.naturalWidth,e.naturalHeight],parent:{x:p.x,y:p.y,right:p.right,bottom:p.bottom}};
       }));
-      assert.equal(geometry.length,3);
+      assert.equal(geometry.length,10);
       for(const g of geometry) {
-        const expected = [1188,814];
-        assert.deepEqual(g.natural, expected);
-        assert(Math.abs(g.width/g.height-expected[0]/expected[1])<0.002,'Aspect ratio: '+g.src);
+        assert(g.src.endsWith('-beta170-linux.png'),g.src);
+        assert.equal(g.href,g.src);
+        assert.deepEqual(g.natural,[1188,814]);
+        assert(Math.abs(g.width/g.height-1188/814)<0.002,'Aspect ratio: '+g.src);
         assert(g.width>0 && g.x>=0 && g.right<=width+1,'Horizontal clipping: '+JSON.stringify(g));
         assert(g.x>=g.parent.x-1 && g.right<=g.parent.right+1 && g.y>=g.parent.y-1 && g.bottom<=g.parent.bottom+1,'Parent clips '+g.src);
       }
-      const [,a,b]=geometry;
-      assert(Math.abs(a.width-b.width)<1,'Unequal image widths');
-      if(width<=760){assert(Math.abs(a.x-b.x)<1,'Images must stack');assert(b.y>a.bottom+10,'Missing vertical gap');}
-      else {assert(Math.abs(a.y-b.y)<1,'Images must share top edge');assert(b.x>a.right+10,'Missing horizontal gap');}
       return geometry;
     });
     await check('no page or product horizontal overflow',async()=>{
       const result = await page.evaluate(()=>{
         const w=document.documentElement.clientWidth;
-        return {viewport:w,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('#chimera *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.left<-.5||r.right>w+1);}).map(e=>({tag:e.tagName,class:e.className,text:e.textContent.slice(0,70),rect:e.getBoundingClientRect().toJSON()}))};
+        return {viewport:w,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('#chimera *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.left<-.5||r.right>w+1);}).map(e=>({tag:e.tagName,cls:e.className,right:e.getBoundingClientRect().right}))};
       });
       assert(result.scroll<=result.viewport+1,JSON.stringify(result));assert.equal(result.overflow.length,0,JSON.stringify(result.overflow));return result;
     });
     await check('aligned product statistics',async()=>{
+      const values=await page.locator('.rf-chimera-stats dd').allTextContents();
+      assert.deepEqual(values.map(Number),[36,99,3]);
       const tops=await page.locator('.rf-chimera-stats dd').evaluateAll(nodes=>nodes.map(e=>e.getBoundingClientRect().top));
       assert(Math.max(...tops)-Math.min(...tops)<1,'Statistic values drift with wrapped labels: '+tops);return tops;
     });
-    await check('three original-image popup links',async()=>{
-      const links = await page.locator('.rf-chimera-preview a,#chimera-rigs .rf-chimera-rigs-gallery a').all();
+    if(width===1440) await check('original-image popup links',async()=>{
       const opened=[];
-      for(const link of links){
+      for(const link of await page.locator('.rf-chimera-preview a,#chimera-new170 figure a,#chimera-fx figure a').all()){
         const href=await link.getAttribute('href');
         const popupPromise=page.waitForEvent('popup');
         await link.click();const popup=await popupPromise;
         await popup.waitForLoadState('load');
         assert.equal(popup.url(),new URL(href,base).href);
         await popup.locator('img').evaluate(img=>img.decode());
-        assert.deepEqual(await popup.locator('img').evaluate(img=>[img.naturalWidth,img.naturalHeight]),
-          [1188,814]);
+        assert.deepEqual(await popup.locator('img').evaluate(img=>[img.naturalWidth,img.naturalHeight]),[1188,814]);
         opened.push(popup.url());await popup.close();
-      }return opened;
-    });
-    await check('released POST image is legible and source-labeled', async () => {
-      const shot = page.locator('img[data-chimera-alt="postAlt"]');
-      await shot.scrollIntoViewIfNeeded();
-      const result = await shot.evaluate(async img => {
-        await img.decode();
-        const r = img.getBoundingClientRect();
-        return {natural:[img.naturalWidth,img.naturalHeight], left:r.left, right:r.right,
-          alt:img.alt, src:img.getAttribute('src'), href:img.closest('a').getAttribute('href')};
-      });
-      assert.deepEqual(result.natural, [1188,814]);
-      assert(result.left >= 0 && result.right <= width + 1);
-      assert(result.alt.includes('1.5.0-beta.1') && result.alt.includes('Linux'));
-      assert.equal(result.href, result.src);
-      return result;
-    });
-    await check('native head images and original PNG links',async()=>{
-      const headImages = await page.locator('.rf-chimera-head-gallery img,#chimera-niflheimr figure img,#chimera-nastrond figure img').all();
-      assert.equal(headImages.length,4);
-      for(const image of headImages){
-        await image.scrollIntoViewIfNeeded();
-        await image.evaluate(img=>img.decode());
-        const info=await image.evaluate(img=>{
-          const rect=img.getBoundingClientRect();
-          return {natural:[img.naturalWidth,img.naturalHeight],width:rect.width,height:rect.height,
-                  alt:img.alt,src:img.getAttribute('src'),href:img.closest('a')?.getAttribute('href')};
-        });
-        const released = info.src.endsWith('-beta150-linux.png');
-        const [w,h] = released ? [1202,678] : [1440,780];
-        assert.deepEqual(info.natural,[w,h]);
-        assert(Math.abs(info.width/info.height-w/h)<0.002,'Native head image proportions');
-        assert(info.alt.includes(released ? '1.5.0-beta.1' : '1.4.1')
-          && info.alt.includes(released ? 'Linux' : 'Windows'),'Native source caption missing');
-        assert.equal(info.href,info.src);
       }
-      const captions=await page.locator('.rf-chimera-head-gallery figcaption').allTextContents();
-      assert.equal(captions.length,2);
-      assert(captions.every(text=>text.includes('1.5.0-beta.1') && text.includes('Linux') && text.includes(markers[lang])));
-      if(width===1440){
-        for(const link of await page.locator('.rf-chimera-head-gallery a').all()){
-          const popupPromise=page.waitForEvent('popup');
-          await link.click();const popup=await popupPromise;
-          await popup.waitForLoadState('load');await popup.locator('img').evaluate(img=>img.decode());
-          assert.deepEqual(await popup.locator('img').evaluate(img=>[img.naturalWidth,img.naturalHeight]),[1202,678]);
-          await popup.close();
-        }
-      }
-      return {images:headImages.length,captions};
+      assert.equal(opened.length,4);return opened;
     });
     if([1440,820,760,390,320].includes(width)) {
       // Capture from the top so the sticky header is not painted over section crops.
       await page.evaluate(()=>window.scrollTo(0,0));
       item.screenshotRegions={};
-      for(const [name,selector] of [['hero','.rf-chimera-hero'],['rigs','#chimera-rigs'],['editing','#chimera-editing'],['downloads','.rf-chimera-downloads']]) item.screenshotRegions[name]=await page.locator(selector).boundingBox();
+      for(const [name,selector] of [['hero','.rf-chimera-hero'],['new','#chimera-new170'],['rigs','#chimera-rigs'],['tools','#chimera-sound-tools'],['downloads','.rf-chimera-downloads']]) item.screenshotRegions[name]=await page.locator(selector).boundingBox();
       await page.screenshot({path:path.join(output,`${width}-${lang}-page.png`),fullPage:true,animations:'disabled'});
     }
     console.log(JSON.stringify({width,lang,errors:item.errors}));
