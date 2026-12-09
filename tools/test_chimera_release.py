@@ -327,7 +327,7 @@ class LocalContentContract(unittest.TestCase):
 
     def test_three_languages_render_and_all_local_links_exist(self):
         result = check.validate_local(self.lock, self.inventory)
-        self.assertEqual(result["remote_images"], 132)
+        self.assertEqual(result["remote_images"], 138)
         for name in ["matrix-hero", "easy", "head-atelier", "post-rack"]:
             released = f"assets/chimera/{name}-beta170-linux.png"
             self.assertIn(released, self.lock["reviewed_files"])
@@ -420,7 +420,7 @@ for (const lang of ['en', 'ko', 'de']) {
 
     def test_online_manual_artwork_requires_exact_reviewed_source_and_path(self):
         overrides = check.online_manual_artwork(self.lock)
-        self.assertEqual(len(overrides), 5)
+        self.assertEqual(len(overrides), 11)
         for old_url, invalid in [
             (url, check.RAW + self.lock["source_sha"] + "/" + path)
             for path, (url, _) in overrides.items()

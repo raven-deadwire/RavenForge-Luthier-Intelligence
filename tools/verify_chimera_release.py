@@ -337,10 +337,11 @@ def validate_local(lock, inventory, root=ROOT):
     image_prefix = RAW + lock["source_sha"] + "/"
     online_artwork = online_manual_artwork(lock)
     online_urls = {url: path for path, (url, _) in online_artwork.items()}
+    added_artwork = set((lock.get("online_manual_artwork") or {}).get("added", {}))
     images = set()
     for page in inventory:
         if page["file"] == "manual/chimera.html":
-            require(page["models"] == {"preModels": 51, "ampModels": 30, "postModels": 39}, "Rendered model count mismatch")
+            require(page["models"] == {"preModels": 51, "ampModels": 36, "postModels": 39}, "Rendered model count mismatch")
             require(page["presets"] == lock["counts"]["presets"], "Rendered preset count mismatch")
         else:
             validate_homepage_links(homepage, page)
@@ -362,13 +363,13 @@ def validate_local(lock, inventory, root=ROOT):
                     path = unquote(url[len(image_prefix):])
                     require(not is_manual or path not in online_artwork,
                             f"Online manual uses superseded artwork: {path}")
-                require(path in lock["images"], f"Unreviewed image: {path}")
+                require(path in lock["images"] or (is_manual and path in added_artwork), f"Unreviewed image: {path}")
                 require(bool(item.get("alt")), f"Missing image description: {path}")
                 images.add(path)
             if not parsed.scheme and parsed.path:
                 local = (root / Path(page["file"]).parent / unquote(parsed.path)).resolve()
                 require(local.is_relative_to(root.resolve()) and local.is_file(), f"Missing local reference: {page['file']}: {url}")
-    require(images == set(lock["images"]), "Image inventory changed; review the source lock")
+    require(images == set(lock["images"]) | added_artwork, "Image inventory changed; review the source lock")
     return {"rendered_languages": ["en", "ko", "de"], "remote_images": len(images), "linked_assets": len(homepage["assets"]),
             "released_homepage_captures": homepage_captures}
 
@@ -379,9 +380,13 @@ def online_manual_artwork(lock):
         return {}
     sha = override["source_sha"]
     require(re.fullmatch(r"[0-9a-f]{40}", sha), "Mutable online artwork source")
-    blobs = override["blobs"]
-    require(blobs.keys() <= lock["images"].keys()
-            and all(re.fullmatch(r"[0-9a-f]{40}", digest) for digest in blobs.values()),
+    # "blobs" replace artwork the locked release also has; "added" is artwork of
+    # models newer than the locked release, which its tag cannot contain.
+    added = override.get("added", {})
+    require(override["blobs"].keys() <= lock["images"].keys()
+            and not added.keys() & lock["images"].keys(), "Invalid online artwork inventory")
+    blobs = {**override["blobs"], **added}
+    require(all(re.fullmatch(r"[0-9a-f]{40}", digest) for digest in blobs.values()),
             "Invalid online artwork inventory")
     return {path: (RAW + sha + "/" + path, digest) for path, digest in blobs.items()}
 
