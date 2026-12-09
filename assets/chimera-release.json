@@ -340,7 +340,7 @@
     "assets/chimera/post-rack-beta150-linux.png": "f7cafb00d5f18cabb18bcc265a4b3b7f5cd27775e163741fad589be2359e3f55",
     "assets/chimera/screens-beta150-linux-provenance.json": "476296ef02d857fe9657e4f628f02d1a5aaead85f04e70321b52cdd870533791",
     "assets/chimera.css": "caa6a6f49185a36bc0f4fae91c35ed1246f755fd8e3129d3d2d9afc7ac38581b",
-    "assets/chimera.js": "529dff205114a89e0a22c58de6c964c40a59e7c22c5dfcfe7da4f22f719e2a93",
+    "assets/chimera.js": "1ffd13ebe762f0a2900c90a49c78b4d9ac40ec8368c08e6f1be290a455f59558",
     "assets/chimera/dual-cabinet-beta13.png": "9b635d96d1a2140801fcad0125adf0a9102ef379325106b2fef39ca57a915fca",
     "assets/chimera/head-brit-edge-beta131.png": "20c7f662306f536d221be40a9e65c6cbb15caf7cb3be362f35f780faff00697d",
     "assets/chimera/head-nastrond-beta131.png": "7c266df61c2602fe1ee1fc3a214fa2f4769f3adc6c11551271a5379546b09e92",
@@ -365,7 +365,7 @@
     "docs/validation/chimera-commercial-rigs-capture-2026-10-11.cpp": "6e341c38801ce9a448d262fad53578eedd463293d925212a250fd20a1bd98dc3",
     "docs/validation/chimera-commercial-rigs-capture-2026-10-11.log": "392464a125c78c2c38d08e5c5830c62116f701433a8b7960990921dc05f752cb",
     "docs/validation/chimera-rigs-capture-2026-10-11.cpp": "2f20dfd8ab82910ed1befe8cc4dc612df6885671673598a8db34a554ed8cc897",
-    "manual/chimera.html": "5cae6b0ef12b7096a3a063d139900bdbb314010d9b7a0e1182895686fb327ca6",
+    "manual/chimera.html": "b6197c7c081a2ef5ac9656223deb6dcd8f5899f869e726bd9084b6f7719cbf80",
     "tools/chimera_page_inventory.cjs": "ebddb3fee9d920dcdcf8866d9c0883ddb7f6e2ba94b076e7c02447b75187235e",
     "assets/chimera/screens-beta132-native-provenance.json": "25f93d59e3f485596f9197c7fb4d67099d2958a5706519bc8cdb8bb756f21f63",
     "assets/chimera/rigs-matrix-beta132.png": "e6769d3f0b3248ee60efacf8d0c45cd53f0a51bbdd6e07e0caa8034c4aa19f75",
@@ -406,7 +406,7 @@
     "assets/chimera/cabinet-editor-beta170-linux.png": "ae88a1a80937ab410865764a804711b330b987e411e0883b03a3ca34f64f0c62",
     "assets/chimera/cab-room-beta170-linux.png": "e7ca4b5e76860086d9a24a5009b37034e074ef78992f01d594354e062f397692"
   },
-  "product_markup_sha256": "9dba20a925b0e2d4088f60bc3599983558969eddacbafc4be94ed8769163dd18",
+  "product_markup_sha256": "9923b063ddd6464be211f3fcac900711047c401d0ae69b4e2a9714316918ccd0",
   "native_capture": {
     "source_sha": "7b20cd9d1f90e3e2969c250712b199e893cf50cd",
     "version": "1.3.1-beta.1"
