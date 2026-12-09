@@ -328,14 +328,14 @@ class LocalContentContract(unittest.TestCase):
     def test_three_languages_render_and_all_local_links_exist(self):
         result = check.validate_local(self.lock, self.inventory)
         self.assertEqual(result["remote_images"], 138)
-        for name in ["matrix-hero", "easy", "head-atelier", "post-rack"]:
+        for name in ["matrix-hero", "easy", "head-atelier", "post-rack", "rig-classic", "rig-dual", "cabinet-editor", "cab-room"]:
             released = f"assets/chimera/{name}-beta170-linux.png"
             self.assertIn(released, self.lock["reviewed_files"])
             self.assertTrue(any(i["image"] and i["url"] == released for i in self.inventory[0]["links"]))
 
     def test_released_homepage_captures_require_the_actual_release_and_labels(self):
         target = check.homepage_release()
-        self.assertEqual(check.validate_homepage_captures(target, self.lock, self.inventory, check.ROOT), 10)
+        self.assertEqual(check.validate_homepage_captures(target, self.lock, self.inventory, check.ROOT), 14)
         false_target = copy.deepcopy(target)
         capture = false_target.get("capture_release", false_target)
         package = f"SpectralForge-Chimera-{capture['version']}-linux-x86_64.deb"

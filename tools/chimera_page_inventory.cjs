@@ -34,21 +34,30 @@ function validateProductContent(product, lang) {
   for (const key of ['workflowTitle', 'easyFeature', 'autoFeature', 'workflowGuide']) copy(workflow, key);
   const rigs = one(product, '#chimera-rigs');
   copy(rigs, 'rigsTitle'); copy(rigs, 'features');
-  const modes = one(rigs, '.rf-chimera-nastrond-features');
-  require(modes.querySelectorAll(':scope > article').length === 3, 'The rigs block requires three mode cards');
-  for (const mode of ['Classic', 'Dual', 'Matrix']) {
-    require(copy(modes, mode.toLowerCase()).closest('article').querySelector('h4').textContent === mode,
+  const slides = [...rigs.querySelectorAll('.rf-chimera-rig-carousel > .rf-chimera-rig-slides > article.rf-chimera-rig-slide')];
+  require(slides.length === 3, 'The rigs block requires three mode cards');
+  ['Classic', 'Dual', 'Matrix'].forEach((mode, index) => {
+    const slide = slides[index], name = mode.toLowerCase();
+    require(slide.dataset.chimeraMode === mode && slide.querySelector('h4').textContent === mode,
             'Missing named mode: ' + mode);
-  }
+    for (const key of [name, name + 'Tag', name + '1', name + '2', name + '3']) copy(slide, key);
+  });
+  const cab = one(product, '#chimera-cab');
+  for (const key of ['cabTitle', 'cabCount', 'cabHead', 'cabBody', 'cab1', 'cab2', 'cab3',
+                     'roomCount', 'roomHead', 'roomBody', 'room1', 'room2', 'room3']) copy(cab, key);
+  require(cab.querySelectorAll('.rf-chimera-fx-row').length === 2, 'The cabinet block requires the cabinet and room rows');
+  const obs = one(product, '#chimera-obs');
+  for (const key of ['obsTitle', 'obsBody', 'obs1', 'obs2', 'obs3', 'obs4', 'obs5', 'obs6', 'obsStatus']) copy(obs, key);
   const fx = one(product, '#chimera-fx');
-  for (const key of ['fxTitle', 'preCount', 'preTitle', 'preBody', 'postCount', 'postTitle', 'postBody']) copy(fx, key);
+  for (const key of ['fxTitle', 'preCount', 'preTitle', 'preBody', 'pre1', 'pre2', 'pre3',
+                     'postCount', 'postTitle', 'postBody', 'post1', 'post2', 'post3']) copy(fx, key);
   require(fx.querySelectorAll('.rf-chimera-fx-row').length === 2, 'The effects block requires the PRE and POST rows');
   const soundTools = one(product, '#chimera-sound-tools');
   copy(soundTools, 'toolsTitle');
   require(soundTools.querySelectorAll('.rf-chimera-modes > article').length === 4,
           'The tools block requires four cards');
   for (const tool of ['dyn', 'synth', 'creative', 'tuner']) {
-    copy(soundTools, tool + 'Title'); copy(soundTools, tool + 'Body');
+    copy(soundTools, tool + 'Title'); copy(soundTools, tool + 'Body'); copy(soundTools, tool + 'More');
   }
   const hero = one(product, '.rf-chimera-preview');
   require(hero.querySelector('figcaption')?.textContent.includes('Crom Cruach'),
@@ -57,7 +66,11 @@ function validateProductContent(product, lang) {
     [hero, 'screenAlt', 'screen', 'matrix-hero-beta170-linux.png'],
     [fresh, 'atelierAlt', 'atelierCaption', 'head-atelier-beta170-linux.png'],
     [workflow, 'easyShotAlt', 'easyCaption', 'easy-beta170-linux.png'],
+    [rigs, 'classicAlt', 'classicCaption', 'rig-classic-beta170-linux.png'],
+    [rigs, 'dualAlt', 'dualCaption', 'rig-dual-beta170-linux.png'],
     [rigs, 'rigsAlt', 'rigsCaption', 'head-matrix-beta170-linux.png'],
+    [cab, 'cabAlt', 'cabCaption', 'cabinet-editor-beta170-linux.png'],
+    [cab, 'roomAlt', 'roomCaption', 'cab-room-beta170-linux.png'],
     [fx, 'preAlt', 'preCaption', 'pre-board-beta170-linux.png'],
     [fx, 'postAlt', 'postCaption', 'post-rack-beta170-linux.png'],
     [soundTools, 'dynShotAlt', 'dynCaption', 'dynamics-beta170-linux.png'],
@@ -65,7 +78,7 @@ function validateProductContent(product, lang) {
     [soundTools, 'creativeAlt', 'creativeCaption', 'creative-beta170-linux.png'],
     [soundTools, 'tunerAlt', 'tunerCaption', 'tuner-beta170-linux.png']
   ];
-  require(product.querySelectorAll('img').length === shots.length, 'Product requires exactly ten released screenshots');
+  require(product.querySelectorAll('img').length === shots.length, 'Product requires exactly fourteen released screenshots');
   for (const [scope, alt, caption, file] of shots) {
     const image = one(scope, `img[data-chimera-alt="${alt}"]`);
     const source = `assets/chimera/${file}`;
@@ -88,7 +101,7 @@ function collectInventory() {
     const home = new JSDOM(read(homepageFile), {url: 'https://example.test/', runScripts: 'outside-only'});
     home.window.document.documentElement.lang = lang;
     const productFeatures = ['.rf-chimera-preview', '#chimera-new170', '#chimera-workflow',
-      '#chimera-rigs', '#chimera-fx', '#chimera-sound-tools'].join(',');
+      '#chimera-rigs', '#chimera-cab', '#chimera-fx', '#chimera-sound-tools', '#chimera-obs'].join(',');
     const featureCopy = () => [...home.window.document.querySelectorAll(productFeatures)]
       .flatMap(section => [...section.querySelectorAll('[data-chimera-key], [data-chimera-alt]')])
       .map(node => [

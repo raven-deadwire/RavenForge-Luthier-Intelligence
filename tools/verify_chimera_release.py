@@ -259,7 +259,13 @@ def validate_homepage_captures(target, lock, inventory, root):
                 "dynamics-beta170-linux.png": "dynamics-multiband",
                 "synth-beta170-linux.png": "synth-page",
                 "creative-beta170-linux.png": "creative-gate-slicer",
-                "tuner-beta170-linux.png": "precision-tuner"}
+                "tuner-beta170-linux.png": "precision-tuner",
+                "rig-classic-beta170-linux.png": "classic-head-init",
+                "rig-dual-beta170-linux.png": "dual-head-init",
+                "cabinet-editor-beta170-linux.png": "cabinet-editor-rig-2-mic-a",
+                "cab-room-beta170-linux.png": "dual-cab-room-panel"}
+    # The cabinet editor is its own, smaller application window.
+    sizes = {"cabinet-editor-beta170-linux.png": (1042, 820)}
     images = {}
     for record in proof["images"]:
         name = Path(record["path"]).name
@@ -267,7 +273,7 @@ def validate_homepage_captures(target, lock, inventory, root):
         require(name in expected and filename == record["path"] and record["view"] == expected[name]
                 and filename not in images, "Unrecognized released homepage capture")
         data = (root / filename).read_bytes()
-        dimensions = (1188, 814)
+        dimensions = sizes.get(name, (1188, 814))
         require(data[:16] == b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
                 and struct.unpack(">II", data[16:24]) == (record["width"], record["height"]) == dimensions
                 and hashlib.sha256(data).hexdigest() == record["sha256"] == lock["reviewed_files"].get(filename),
