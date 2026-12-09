@@ -332,7 +332,7 @@
     "assets/chimera/post-rack-beta150-linux.png": "f7cafb00d5f18cabb18bcc265a4b3b7f5cd27775e163741fad589be2359e3f55",
     "assets/chimera/screens-beta150-linux-provenance.json": "476296ef02d857fe9657e4f628f02d1a5aaead85f04e70321b52cdd870533791",
     "assets/chimera.css": "67c5ccfa4301eb6fd61dfe34b24bd7eebe3a3b3dac4438fc7848d287daa615be",
-    "assets/chimera.js": "b1411df922a1a7aed71ee40afa597edc40547a055a7f7517a4d5cd0a0f6fb453",
+    "assets/chimera.js": "0b5d926bf36cd4d0b66624869ed91a9ac1c020b1565645b5ed19b468dc0e9e22",
     "assets/chimera/dual-cabinet-beta13.png": "9b635d96d1a2140801fcad0125adf0a9102ef379325106b2fef39ca57a915fca",
     "assets/chimera/head-brit-edge-beta131.png": "20c7f662306f536d221be40a9e65c6cbb15caf7cb3be362f35f780faff00697d",
     "assets/chimera/head-nastrond-beta131.png": "7c266df61c2602fe1ee1fc3a214fa2f4769f3adc6c11551271a5379546b09e92",
@@ -383,7 +383,7 @@
     "assets/chimera/dynamics-beta150-linux.png": "fbc0a241e4e44ddebb3feb5ea0597860a8e614fa1f32b929cc01721eb60bca9f",
     "assets/chimera/synth-beta150-linux.png": "1f2f5dcd131ed04938a6eb2b8819d2f4e87631e4ac02af0dfd7645bc7d0a6be3"
   },
-  "product_markup_sha256": "5f2d0ca60a728bce45794c012fe32849dd5c31924d2ad24915d92f71a6bbb10a",
+  "product_markup_sha256": "271b531dc1981d74c87358eb6a5b643d159b630b078dbb5391a1ca458ce0fc34",
   "native_capture": {
     "source_sha": "7b20cd9d1f90e3e2969c250712b199e893cf50cd",
     "version": "1.3.1-beta.1"
