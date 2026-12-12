@@ -178,8 +178,7 @@ async function main() {
         // A modified click still opens the file itself.
         const tabPromise=context.waitForEvent('page');
         await link.click({modifiers:['ControlOrMeta']});const tab=await tabPromise;
-        await tab.waitForLoadState('load');
-        assert.equal(tab.url(),new URL(href,base).href);
+        await tab.waitForURL(new URL(href,base).href,{waitUntil:'load'});
         assert(await box.evaluate(node=>node.classList.contains('hidden')),'A modified click opened the popup');
         opened.push(tab.url());await tab.close();
       }
