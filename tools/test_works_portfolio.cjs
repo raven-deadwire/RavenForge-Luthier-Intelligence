@@ -12,6 +12,7 @@ const root = path.resolve(process.env.WORKS_SOURCE_ROOT || path.join(__dirname, 
 const out = path.resolve(process.env.WORKS_QA_DIR || '/tmp/works-qa');
 const report = { source: root, cases: [], layout: [], errors: [] };
 let browser, server;
+const missing = new Set();
 const scan = () => [...document.querySelectorAll('main h1,main h2,main h3,main h4,main h5,main p,main a,main button,main li,main dt,main dd,main summary,main strong,header h1,header p,header a,header button,footer p,footer a')].filter(el => {
   const r=el.getBoundingClientRect(); return r.width && r.height && el.checkVisibility({checkVisibilityCSS:true});
 }).flatMap(el => {
@@ -29,8 +30,11 @@ async function main() {
       if (name === '/__works-fixture.html') { res.writeHead(200,{'Content-Type':'text/html'}).end('<!doctype html><html><body></body></html>'); return; }
       const file=path.resolve(root,'.'+name); assert(file.startsWith(root+path.sep));
       const type={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.json':'application/json','.pdf':'application/pdf'}[path.extname(file)]||'application/octet-stream';
-      res.writeHead(200,{'Content-Type':type}).end(await fs.readFile(file));
-    } catch {res.writeHead(404).end('Not found');}
+      // Read before sending headers, so a missing file is answered with 404
+      // instead of a second writeHead that takes the server down.
+      const body=await fs.readFile(file);
+      res.writeHead(200,{'Content-Type':type}).end(body);
+    } catch {missing.add(req.url);if(!res.headersSent) res.writeHead(404);res.end('Not found');}
   });
   await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const base=`http://127.0.0.1:${server.address().port}/`;
@@ -168,6 +172,7 @@ async function main() {
 }
 main().catch(e=>{report.failure=e.stack;process.exitCode=1;}).finally(async()=>{
   await fs.mkdir(out,{recursive:true});await fs.writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2));
-  console.log(JSON.stringify({cases:report.cases.length,layoutViews:report.layout.length,layoutIssues:report.layout.filter(x=>x.issues.length).length,errors:report.errors,failure:report.failure,output:out},null,2));
+  report.missing=[...missing].sort();
+  console.log(JSON.stringify({missing:report.missing,cases:report.cases.length,layoutViews:report.layout.length,layoutIssues:report.layout.filter(x=>x.issues.length).length,errors:report.errors,failure:report.failure,output:out},null,2));
   await browser?.close();server?.close();
 });
