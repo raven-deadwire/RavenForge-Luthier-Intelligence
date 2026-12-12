@@ -516,6 +516,43 @@
       next.setAttribute('aria-label', words.rigsNext);
     };
   }
+  // Screenshots open in the page's image popup. Without it, and for modified
+  // clicks, the link still opens the file itself.
+  function zoom() {
+    const popup = document.getElementById('image-popup');
+    const frame = popup && popup.querySelector('.modal-content');
+    const close = document.getElementById('popup-close');
+    if (!frame || !close || typeof window.openImagePopup !== 'function' || typeof window.closeImagePopup !== 'function') return;
+    let opener = null;
+    const release = () => {
+      if (!opener) return;
+      frame.style.maxWidth = '';
+      const back = opener; opener = null;
+      back.focus({ preventScroll: true });
+    };
+    document.querySelectorAll('#chimera .rf-chimera-preview a, #chimera .rf-chimera-fx-image a').forEach(link => {
+      const image = link.querySelector('img');
+      if (!image) return;
+      image.style.cursor = 'zoom-in';
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        frame.style.maxWidth = 'min(95vw, 1240px)';
+        window.openImagePopup(link.getAttribute('href'), image.alt);
+        opener = link;
+        close.focus({ preventScroll: true });
+      });
+    });
+    popup.addEventListener('click', event => {
+      if (event.target === popup || close.contains(event.target)) release();
+    }, true);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !opener) return;
+      window.closeImagePopup();
+      release();
+    });
+  }
+  zoom();
   const labelCarousels = [...document.querySelectorAll('[data-chimera-carousel]')].map(carousel);
   function translate() {
     const lang = Object.hasOwn(copy, document.documentElement.lang) ? document.documentElement.lang : 'en';
