@@ -154,15 +154,34 @@ async function main() {
     });
     if(width===1440) await check('original-image popup links',async()=>{
       const opened=[];
+      const box=page.locator('#image-popup'),shown=page.locator('#popup-img');
       for(const link of await page.locator('.rf-chimera-preview a,#chimera-new170 figure a,#chimera-cab figure a,#chimera-fx figure a').all()){
         const href=await link.getAttribute('href');
-        const popupPromise=page.waitForEvent('popup');
-        await link.click();const popup=await popupPromise;
-        await popup.waitForLoadState('load');
-        assert.equal(popup.url(),new URL(href,base).href);
-        await popup.locator('img').evaluate(img=>img.decode());
-        assert.deepEqual(await popup.locator('img').evaluate(img=>[img.naturalWidth,img.naturalHeight]),href.includes('cabinet-editor-')?[1042,820]:[1188,814]);
-        opened.push(popup.url());await popup.close();
+        const size=href.includes('cabinet-editor-')?[1042,820]:[1188,814];
+        // A plain click enlarges the screenshot in the page.
+        const pages=context.pages().length;
+        await link.click();
+        await page.waitForFunction(()=>!document.getElementById('image-popup').classList.contains('hidden'));
+        assert.equal(context.pages().length,pages,'A plain click opened a new tab');
+        await shown.evaluate(img=>img.decode());
+        assert.equal(await shown.evaluate(img=>img.src),new URL(href,base).href);
+        assert.equal(await shown.getAttribute('alt'),await link.locator('img').getAttribute('alt'));
+        assert.deepEqual(await shown.evaluate(img=>[img.naturalWidth,img.naturalHeight]),size);
+        const fit=await shown.evaluate(img=>{const r=img.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight;});
+        assert(fit,'Enlarged screenshot leaves the viewport: '+href);
+        assert((await shown.boundingBox()).width>(await link.locator('img').boundingBox()).width,'Screenshot did not get larger: '+href);
+        assert.equal(await page.evaluate(()=>document.activeElement.id),'popup-close');
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(()=>document.getElementById('image-popup').classList.contains('hidden'));
+        assert(await link.evaluate(node=>document.activeElement===node),'Focus did not return to the screenshot');
+        assert.equal(await box.locator('.modal-content').evaluate(node=>node.style.maxWidth),'');
+        // A modified click still opens the file itself.
+        const tabPromise=context.waitForEvent('page');
+        await link.click({modifiers:['ControlOrMeta']});const tab=await tabPromise;
+        await tab.waitForLoadState('load');
+        assert.equal(tab.url(),new URL(href,base).href);
+        assert(await box.evaluate(node=>node.classList.contains('hidden')),'A modified click opened the popup');
+        opened.push(tab.url());await tab.close();
       }
       assert.equal(opened.length,6);return opened;
     });
