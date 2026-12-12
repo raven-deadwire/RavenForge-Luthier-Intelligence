@@ -77,10 +77,14 @@ async function main() {
       await page.locator('#image-popup').waitFor({state:'visible'});
       assert.equal(await page.locator('#popup-img').getAttribute('src'),await opener.getAttribute('data-works-image'));
       assert.equal(await page.locator('#popup-img').getAttribute('alt'),await opener.locator('img').getAttribute('alt'));
+      assert.equal(await page.locator('#image-popup .modal-content').evaluate(el=>el.style.maxWidth),'min(95vw, 1240px)');
+      await page.locator('#popup-img').evaluate(img=>img.decode());
+      assert.equal(await page.locator('#popup-img').evaluate(img=>{const r=img.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight;}),true);
       await page.keyboard.press('Tab'); assert.equal(await page.evaluate(()=>document.activeElement.id),'popup-close');
       await page.keyboard.press('Shift+Tab'); assert.equal(await page.evaluate(()=>document.activeElement.id),'popup-close');
       await page.keyboard.press('Escape'); await page.locator('#image-popup').waitFor({state:'hidden'});
       assert.equal(await opener.evaluate(el=>el===document.activeElement),true);
+      assert.equal(await page.locator('#image-popup .modal-content').evaluate(el=>el.style.maxWidth),'');
     }
     const badAssets=await page.locator('#about-content-works img,#works-repairs img').evaluateAll(async imgs=>{
       await Promise.all(imgs.map(img=>{img.loading='eager';return img.decode().catch(()=>{});}));

@@ -168,8 +168,19 @@
       updateUrl();
       render();
     }));
+    // The shared popup is capped at 896px; gallery originals are wider, so the
+    // frame is widened while one of them is open and restored when it closes.
+    const popup = document.getElementById('image-popup');
+    const frame = popup?.querySelector('.modal-content');
+    let widened = false;
+    if (popup && frame) new MutationObserver(() => {
+      if (!widened || !popup.classList.contains('hidden')) return;
+      widened = false;
+      frame.style.maxWidth = '';
+    }).observe(popup, { attributes: true, attributeFilter: ['class'] });
     imageButtons.forEach(button => button.addEventListener('click', () => {
       if (typeof window.openImagePopup !== 'function' || !button.dataset.worksImage) return;
+      if (frame) { frame.style.maxWidth = 'min(95vw, 1240px)'; widened = true; }
       window.openImagePopup(button.dataset.worksImage, labels()[button.dataset.worksLabel]);
     }));
 
