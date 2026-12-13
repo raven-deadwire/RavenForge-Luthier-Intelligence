@@ -1,0 +1,53 @@
+name: Works gallery browser QA
+on:
+  pull_request:
+    paths: ['index.html', 'ko.html', 'de.html', 'assets/works-portfolio.*', 'assets/works/**', 'tools/test_works_portfolio.cjs', 'tools/prefill_lang_keys.cjs', '.github/workflows/works-portfolio-browser.yml']
+  push:
+    branches: [main]
+    paths: ['index.html', 'ko.html', 'de.html', 'assets/works-portfolio.*', 'assets/works/**', 'tools/test_works_portfolio.cjs', 'tools/prefill_lang_keys.cjs', '.github/workflows/works-portfolio-browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Cache the Korean fonts
+        uses: actions/cache@v4
+        with:
+          path: ~/fonts-noto-cjk
+          key: noto-sans-cjk-2.004-v1
+      - name: Install browser and Korean fonts
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+          # Same fonts and source as the Chimera browser QA, so Korean text is
+          # measured with real glyphs.
+          if ! ls ~/fonts-noto-cjk/*.ttc >/dev/null 2>&1; then
+            mkdir -p ~/fonts-noto-cjk
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/noto-cjk.zip" https://github.com/notofonts/noto-cjk/releases/download/Sans2.004/03_NotoSansCJK-OTC.zip
+            unzip -j -o "$RUNNER_TEMP/noto-cjk.zip" NotoSansCJK-Regular.ttc NotoSansCJK-Bold.ttc -d ~/fonts-noto-cjk
+          fi
+          sudo mkdir -p /usr/share/fonts/opentype/noto
+          sudo cp ~/fonts-noto-cjk/*.ttc /usr/share/fonts/opentype/noto/
+          sudo fc-cache -f
+      - name: Check the works gallery at four widths and three languages
+        env:
+          WORKS_QA_DIR: ${{ runner.temp }}/works-portfolio
+        run: node tools/test_works_portfolio.cjs
+      - name: Preserve screenshots and the browser report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: works-portfolio-${{ github.event_name }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/works-portfolio
+          if-no-files-found: error
+          retention-days: 30
