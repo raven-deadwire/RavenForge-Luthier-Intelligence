@@ -44,7 +44,7 @@ async function main() {
     await page.goto(base+({en:'index.html',ko:'ko.html',de:'de.html'}[lang])+'?about=works#about');
     await page.locator('.rf-works-toolbar').waitFor({state:'visible'});
     assert.equal(await page.locator('html').getAttribute('lang'),lang);
-    assert.equal(await page.locator('[data-works-categories]:visible').count(),4);
+    assert.equal(await page.locator('[data-works-categories]:visible').count(),5);
     assert.equal(await page.locator('#works-repairs img').count(),15);
     assert.equal(await page.locator('#about-content-works #works-repairs .rf-repair-photo').count(),15);
     assert.equal(await page.locator('#btn-about-repairs, #about-content-repairs').count(),0);
@@ -59,11 +59,24 @@ async function main() {
       const response=await context.request.get(href);assert.equal(response.status(),200,href);
       if(href.endsWith('.pdf')) assert((await response.body()).subarray(0,5).equals(Buffer.from('%PDF-')));
     }
-    for(const [filter,projects,photos] of [['builds',1,0],['drawings',2,0],['models',3,0],['all',4,15],['repairs',0,15]]) {
+    for(const [filter,projects,photos] of [['builds',1,0],['furniture',2,0],['drawings',2,0],['models',3,0],['all',5,15],['repairs',0,15]]) {
       await page.locator(`[data-works-filter="${filter}"]`).press('Enter');
       assert.equal(await page.locator('[data-works-categories]:visible').count(),projects);
       assert.equal(await page.locator('#works-repairs img:visible').count(),photos);
       assert.equal(await page.locator(`[data-works-filter="${filter}"]`).getAttribute('aria-pressed'),'true');
+      if (filter === 'furniture') {
+        const chest = page.locator('[aria-labelledby="works-chest-title"]');
+        assert.equal(await chest.isVisible(), true);
+        const pdf = chest.locator('a[type="application/pdf"][hreflang="ko"]');
+        assert.equal(await pdf.getAttribute('href'), 'assets/works/portfolio/layers-of-color.pdf');
+        const opener = chest.locator('[data-works-label="chest"]');
+        await opener.press('Enter');
+        await page.locator('#image-popup').waitFor({state:'visible'});
+        await page.locator('#popup-img').evaluate(img => img.decode());
+        assert.equal(await page.locator('#popup-img').getAttribute('alt'), await opener.locator('img').getAttribute('alt'));
+        await page.keyboard.press('Escape');
+        await page.locator('#image-popup').waitFor({state:'hidden'});
+      }
       report.layout.push({lang,width,view:'works/'+filter,issues:await page.evaluate(scan)});
     }
     // Repair photographs are a filter within My Works, with no visible record copy.
