@@ -67,8 +67,19 @@ async function main() {
       if (filter === 'furniture') {
         const chest = page.locator('[aria-labelledby="works-chest-title"]');
         assert.equal(await chest.isVisible(), true);
-        const pdf = chest.locator('a[type="application/pdf"][hreflang="ko"]');
-        assert.equal(await pdf.getAttribute('href'), 'assets/works/portfolio/layers-of-color.pdf');
+        const pdf = chest.locator('a[type="application/pdf"]');
+        const checkPdf = async locale => {
+          const suffix = locale === 'ko' ? '' : '-' + locale;
+          assert.equal(await pdf.getAttribute('hreflang'), locale);
+          assert.equal(await pdf.getAttribute('href'), `assets/works/portfolio/layers-of-color${suffix}.pdf`);
+        };
+        await checkPdf(lang);
+        if (width === 1440) {
+          for (const next of ['de', 'ko', 'en', lang]) {
+            await page.locator(`#lang-${next === 'ko' ? 'kr' : next}-btn`).click();
+            await checkPdf(next);
+          }
+        }
         const opener = chest.locator('[data-works-label="chest"]');
         await opener.press('Enter');
         await page.locator('#image-popup').waitFor({state:'visible'});
