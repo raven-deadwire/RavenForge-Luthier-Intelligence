@@ -62,8 +62,12 @@ function prefillPortfolioLabels(html, copy) {
       const title = copy[key];
       if (typeof title !== 'string') throw new Error(`Missing portfolio image label: ${key}`);
       open = localizeAttribute(open, 'aria-label', copy.open(title));
-      body = replaceOnce(body, /<img\b[^>]*>/,
-        tag => localizeAttribute(tag, 'alt', title), `portfolio image ${key}`);
+      const localizedImage = copy[`${key}Image`];
+      if (localizedImage) open = localizeAttribute(open, 'data-works-image', localizedImage);
+      body = replaceOnce(body, /<img\b[^>]*>/, tag => {
+        if (localizedImage) tag = localizeAttribute(tag, 'src', localizedImage);
+        return localizeAttribute(tag, 'alt', title);
+      }, `portfolio image ${key}`);
       body = body.replace(/(<span data-works-caption>)[^<]*(<\/span>)/,
         (_, start, end) => start + escapeText(title) + end);
       return open + body + close;

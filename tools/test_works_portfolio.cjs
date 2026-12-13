@@ -68,25 +68,38 @@ async function main() {
         const chest = page.locator('[aria-labelledby="works-chest-title"]');
         assert.equal(await chest.isVisible(), true);
         const pdf = chest.locator('a[type="application/pdf"]');
-        const checkPdf = async locale => {
+        const checkChest = async locale => {
+          assert.equal(await pdf.textContent(), translations[locale].worksChestPdf.replace(/<[^>]*>/g, ''));
+          const detail = chest.locator('[data-works-label="chestJoint"]');
+          const image = `assets/works/portfolio/dovetail-${locale}.webp`;
+          assert.equal(await detail.getAttribute('data-works-image'), image);
+          assert.equal(await detail.locator('img').getAttribute('src'), image);
           const suffix = locale === 'ko' ? '' : '-' + locale;
           assert.equal(await pdf.getAttribute('hreflang'), locale);
           assert.equal(await pdf.getAttribute('href'), `assets/works/portfolio/layers-of-color${suffix}.pdf`);
         };
-        await checkPdf(lang);
+        await checkChest(lang);
         if (width === 1440) {
           for (const next of ['de', 'ko', 'en', lang]) {
             await page.locator(`#lang-${next === 'ko' ? 'kr' : next}-btn`).click();
-            await checkPdf(next);
+            await checkChest(next);
           }
         }
-        const opener = chest.locator('[data-works-label="chest"]');
-        await opener.press('Enter');
-        await page.locator('#image-popup').waitFor({state:'visible'});
-        await page.locator('#popup-img').evaluate(img => img.decode());
-        assert.equal(await page.locator('#popup-img').getAttribute('alt'), await opener.locator('img').getAttribute('alt'));
-        await page.keyboard.press('Escape');
-        await page.locator('#image-popup').waitFor({state:'hidden'});
+        for (const key of ['chest', 'chestDaily', 'chestJoint']) {
+          const opener = chest.locator(`[data-works-label="${key}"]`);
+          const img = opener.locator('img');
+          assert.equal(await img.getAttribute('src'), await opener.getAttribute('data-works-image'));
+          await opener.press('Enter');
+          await page.locator('#image-popup').waitFor({state:'visible'});
+          const popup = page.locator('#popup-img');
+          await popup.evaluate(el => el.decode());
+          assert.equal(await popup.getAttribute('src'), await img.getAttribute('src'));
+          assert.equal(await popup.getAttribute('alt'), await img.getAttribute('alt'));
+          assert.equal(await popup.evaluate(el => el.naturalWidth), key === 'chestJoint' ? 1800 : 1136);
+          await page.keyboard.press('Escape');
+          await page.locator('#image-popup').waitFor({state:'hidden'});
+          assert.equal(await opener.evaluate(el => el === document.activeElement), true);
+        }
       }
       report.layout.push({lang,width,view:'works/'+filter,issues:await page.evaluate(scan)});
     }
@@ -158,6 +171,9 @@ async function main() {
   for(const [lang,file,marker] of [['de','de.html','Vergrößern'],['ko','ko.html','크게 보기']]) {
     await staticPage.goto(base+file);
     for(const button of await staticPage.locator('[data-works-image]').all()) assert((await button.getAttribute('aria-label')).includes(marker));
+    const joint = staticPage.locator('[data-works-label="chestJoint"]');
+    assert.equal(await joint.getAttribute('data-works-image'), `assets/works/portfolio/dovetail-${lang}.webp`);
+    assert.equal(await joint.locator('img').getAttribute('src'), await joint.getAttribute('data-works-image'));
     assert.equal(await staticPage.locator('#about-content-works #works-repairs img').count(),15);
     assert.equal((await staticPage.locator('#works-repairs').textContent()).trim(),'');
     assert.equal(await staticPage.locator('#btn-about-repairs, #about-content-repairs').count(),0);

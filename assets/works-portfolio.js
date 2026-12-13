@@ -16,6 +16,9 @@
       count: projects => `${projects} ${projects === 1 ? 'project' : 'projects'}`,
       open: title => `Enlarge: ${title}`,
       chest: "Open wooden chest with picks and a clip-on tuner above, spare strings and an instrument cable in the drawer below",
+      chestDaily: "Glasses and a watch under the lid, a notebook and a charging cable in the drawer",
+      chestJoint: "Dovetail drawing showing the three tails as wide as the side panel is thick, with six matching points at the corner",
+      chestJointImage: "assets/works/portfolio/dovetail-en.webp",
       workshop: 'RavenForge workshop — four-room 3D design study',
       askr: 'ASKR R8 — body and bevel modeling study',
       furniture: 'Furniture coursework — Type 4 and Type 6 assembly, interior and exploded views',
@@ -49,6 +52,9 @@
       count: projects => `${projects} ${projects === 1 ? 'Projekt' : 'Projekte'}`,
       open: title => `Vergrößern: ${title}`,
       chest: "Offenes Holzkästchen mit Plektren und Clip-Stimmgerät oben sowie Ersatzsaiten und Instrumentenkabel in der Schublade",
+      chestDaily: "Brille und Armbanduhr unter dem Deckel, Notizbuch und Ladekabel in der Schublade",
+      chestJoint: "Schwalbenschwanzverbindung mit sechs Passpunkten an der Ecke. Die Breite der drei Schwalben entspricht der Dicke der Seitenwand.",
+      chestJointImage: "assets/works/portfolio/dovetail-de.webp",
       workshop: 'RavenForge-Werkstatt — 3D-Entwurf mit vier Räumen',
       askr: 'ASKR R8 — Modellstudie zu Korpus und Abschrägung',
       furniture: 'Möbelübung — Typ 4 und Typ 6, Gesamt-, Innen- und Explosionsansichten',
@@ -82,6 +88,9 @@
       count: projects => `프로젝트 ${projects}개`,
       open: title => `${title} 크게 보기`,
       chest: "윗칸에는 피크와 클립 튜너를, 아래 서랍에는 여분의 현과 악기 케이블을 담은 첩채함",
+      chestDaily: "윗칸에 안경과 손목시계를, 아래 서랍에 수첩과 충전 케이블을 담은 첩채함",
+      chestJoint: "주먹장 세 개의 가로 길이와 옆판 두께가 같고 모서리의 경계 여섯 곳이 이어지는 주먹장 맞춤 상세도",
+      chestJointImage: "assets/works/portfolio/dovetail-ko.webp",
       workshop: 'RavenForge 공방 — 네 개 공간의 3D 설계 모델',
       askr: 'ASKR R8 — 바디와 베벨 모델링 검토',
       furniture: '가구 실습 — TYPE 4·TYPE 6 조립·내부·분해도',
@@ -152,17 +161,24 @@
       }
       sessionStorage.setItem('activeWorksCategory', selected);
 
+      // Find the open image before a language change replaces the drawing URL.
+      const popupImage = document.getElementById('popup-img');
+      const matchingButton = imageButtons.find(button => button.dataset.worksImage === popupImage?.getAttribute('src'));
       imageButtons.forEach(button => {
         const title = t[button.dataset.worksLabel];
         if (typeof title !== 'string') return;
         button.setAttribute('aria-label', t.open(title));
         const image = button.querySelector('img');
         if (image) image.alt = title;
+        const localizedImage = t[`${button.dataset.worksLabel}Image`];
+        if (localizedImage && localizedImage !== button.dataset.worksImage) {
+          button.dataset.worksImage = localizedImage;
+          if (image) image.src = localizedImage;
+          if (popupImage && button === matchingButton) popupImage.src = localizedImage;
+        }
         const caption = button.querySelector('[data-works-caption]');
         if (caption) caption.textContent = title;
       });
-      const popupImage = document.getElementById('popup-img');
-      const matchingButton = imageButtons.find(button => button.dataset.worksImage === popupImage?.getAttribute('src'));
       if (popupImage && matchingButton) popupImage.alt = t[matchingButton.dataset.worksLabel];
     }
 

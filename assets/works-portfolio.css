@@ -53,6 +53,18 @@ html[lang="ko"] #about-content-works :is(h3, h4, p, a, button, li, time) { word-
 @media (max-width: 480px) {
   .rf-build-gallery { grid-template-columns: minmax(0, 1fr); }
 }
+/* The chest photos are portraits. Keep the whole chest and the drawing visible. */
+@media (min-width: 721px) {
+  .rf-chest-project { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+}
+.rf-chest-project .rf-works-media img { aspect-ratio: auto; }
+.rf-chest-details { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.414fr); align-items: start; gap: .85rem; width: 100%; margin-bottom: 1rem; }
+.rf-chest-details .rf-works-media { background: transparent; text-align: start; font-size: .825rem; font-weight: 600; color: #774222; line-height: 1.5; }
+.rf-chest-details .rf-works-media img { margin-bottom: .45rem; border: 1px solid var(--rf-line, #cbd2cc); }
+.rf-chest-details .rf-works-media:is(:hover, :focus-visible) img { border-color: var(--rf-accent, #9a542e); }
+@media (max-width: 440px) {
+  .rf-chest-details { grid-template-columns: minmax(0, 1fr); }
+}
 @media print {
   .rf-works-toolbar, .rf-works-media-label { display: none; }
   .rf-works-card { break-inside: avoid; }
