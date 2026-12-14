@@ -1,0 +1,55 @@
+name: Pages deployment integrity
+on:
+  # After every Pages deployment and once a day: a deployment can be green and
+  # still serve empty files (2026-12-13), and nothing else looks at all of them.
+  workflow_run:
+    # Registered name and run display name of the dynamic Pages workflow.
+    workflows: ['pages-build-deployment', 'pages build and deployment']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '47 4 * * *'
+  pull_request:
+    paths: ['tools/check_pages_integrity.py', '.github/workflows/pages-integrity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  # A newer deployment replaces the files an older check is still comparing.
+  group: pages-integrity-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
+  cancel-in-progress: true
+jobs:
+  live:
+    name: Compare the live site with the deployed commit
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the deployed site
+        uses: actions/checkout@v5
+        with:
+          # The commit Pages just deployed; otherwise whatever main is now.
+          # A pull request is not deployed, so it is also compared from main.
+          ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+          persist-credentials: false
+      - name: Load the check from this workflow's commit
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          path: .workflow-tools
+          sparse-checkout: tools/check_pages_integrity.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Fetch every published file and compare it with the commit
+        run: |
+          python3 .workflow-tools/tools/check_pages_integrity.py \
+            https://raven-deadwire.github.io/RavenForge-Luthier-Intelligence/ \
+            --rounds 4 --wait 240 --report "$RUNNER_TEMP/pages-integrity/report.json"
+      - name: Preserve the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-integrity-${{ github.event_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pages-integrity
+          if-no-files-found: warn
+          retention-days: 30
