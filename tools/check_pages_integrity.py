@@ -67,25 +67,39 @@ def main():
     tracked = subprocess.check_output(['git', 'ls-files', '-z'], text=True).split('\0')
     paths = [name for name in published(tracked) if name]
     assert 'index.html' in paths, 'run from the repository root'
-    state, seen_empty = {}, set()
+    state, seen_empty, history = {}, set(), []
     pending = paths
     for round_number in range(1, args.rounds + 1):
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
             results = list(pool.map(lambda name: fetch(root, name), pending))
+        problems = []
         for name, (status, body) in zip(pending, results):
-            state[name] = classify(name, pathlib.Path(name).read_bytes(), status, body)
+            expected = pathlib.Path(name).read_bytes()
+            state[name] = classify(name, expected, status, body)
             if state[name] == 'empty':
                 seen_empty.add(name)
+            if state[name] in ('empty', 'different', 'error'):
+                # What came back: the HTTP status, or the network error when there was none.
+                detail = f'HTTP {status}, {len(body)} of {len(expected)} bytes' if status else body.decode(errors='replace')[:160]
+                problems.append({'round': round_number, 'file': name, 'kind': state[name], 'detail': detail})
+        history.extend(problems)
         pending = [name for name in pending if state[name] in ('empty', 'different', 'error')]
         counts = {kind: sum(1 for value in state.values() if value == kind) for kind in ('ok', 'empty', 'different', 'error', 'missing')}
         print(f'round {round_number}/{args.rounds}: {counts}', flush=True)
+        # Name every file that is not right in this round, also the ones a later round clears.
+        for problem in problems[:50]:
+            print(f"  {problem['kind']}: {problem['file']} ({problem['detail']})", flush=True)
+        if len(problems) > 50:
+            print(f'  ... and {len(problems) - 50} more, all in the report', flush=True)
         if not pending or round_number == args.rounds:
             break
         time.sleep(args.wait)
     by_kind = {kind: sorted(name for name, value in state.items() if value == kind) for kind in ('empty', 'different', 'error', 'missing')}
     missing_required = [name for name in by_kind['missing'] if name in REQUIRED]
     report = {'root': root, 'commit': sha, 'checked': len(paths), 'ok': sum(1 for value in state.values() if value == 'ok'),
-              'recovered_after_empty': sorted(seen_empty - set(by_kind['empty'])), **by_kind, 'missing_required': missing_required}
+              'recovered_after_empty': sorted(seen_empty - set(by_kind['empty'])), **by_kind, 'missing_required': missing_required,
+              # Every problem seen in any round, with what the server answered.
+              'rounds': history}
     if args.report:
         pathlib.Path(args.report).parent.mkdir(parents=True, exist_ok=True)
         pathlib.Path(args.report).write_text(json.dumps(report, indent=2) + '\n')
@@ -101,6 +115,10 @@ def main():
 
     if by_kind['missing']:
         print(f"::notice title=Not published::{len(by_kind['missing'])} tracked files answer 404: {shown(by_kind['missing'])}")
+    final = set(by_kind['empty']) | set(by_kind['different']) | set(by_kind['error'])
+    retried = sorted({problem['file'] for problem in history if problem['kind'] == 'error'} - final)
+    if retried:
+        print(f"::warning title=Requests failed at first::{len(retried)} files needed another round: {shown(retried)}")
     if report['recovered_after_empty']:
         print(f"::warning title=Empty responses recovered::{len(report['recovered_after_empty'])} files were served empty at first: {shown(report['recovered_after_empty'])}")
     failed = False
