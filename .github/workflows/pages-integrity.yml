@@ -22,7 +22,11 @@ permissions:
 concurrency:
   # A newer deployment replaces the files an older check is still comparing.
   group: pages-integrity-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
-  cancel-in-progress: true
+  # Except when the deployment is a rerun of the same commit: that is usually
+  # this workflow publishing again, and the run that did it is still waiting to
+  # check the result. The follow-up run then queues behind it instead of
+  # cancelling it.
+  cancel-in-progress: ${{ !(github.event_name == 'workflow_run' && github.event.workflow_run.run_attempt > 1) }}
 jobs:
   live:
     name: Compare the live site with the deployed commit
