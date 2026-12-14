@@ -12,6 +12,11 @@ on:
   pull_request:
     paths: ['tools/check_pages_integrity.py', '.github/workflows/pages-integrity.yml']
   workflow_dispatch:
+    inputs:
+      force_redeploy:
+        description: 'Publish the site again even if no file is empty, then check it'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -23,7 +28,15 @@ jobs:
     name: Compare the live site with the deployed commit
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      # Rerunning the Pages deployment is the only write this job makes.
+      actions: write
+    env:
+      LIVE_ROOT: https://raven-deadwire.github.io/RavenForge-Luthier-Intelligence/
+      # The original deployment plus at most two automatic ones per commit.
+      MAX_DEPLOY_ATTEMPTS: 3
     steps:
       - name: Check out the deployed site
         uses: actions/checkout@v5
@@ -41,10 +54,69 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Fetch every published file and compare it with the commit
+        id: check
+        # A failure here is decided below: empty files get one new deployment.
+        continue-on-error: true
         run: |
-          python3 .workflow-tools/tools/check_pages_integrity.py \
-            https://raven-deadwire.github.io/RavenForge-Luthier-Intelligence/ \
+          python3 .workflow-tools/tools/check_pages_integrity.py "$LIVE_ROOT" \
             --rounds 4 --wait 240 --report "$RUNNER_TEMP/pages-integrity/report.json"
+      - name: Publish the site again when files are empty
+        id: redeploy
+        # Never from a pull request: it must not be able to redeploy the site.
+        if: >-
+          github.event_name != 'pull_request' &&
+          (steps.check.outputs.empty != '0' && steps.check.outputs.empty != '' || inputs.force_redeploy == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          sha=$(git rev-parse HEAD)
+          # The Pages run that deployed this commit (the dynamic workflow has no file to dispatch).
+          run=$(gh api "repos/$REPO/actions/runs?head_sha=$sha&per_page=100" \
+            --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")] | sort_by(.created_at) | last | "\(.id) \(.run_attempt) \(.status)"')
+          set -- $run
+          run_id=${1:-} attempt=${2:-0} status=${3:-}
+          if [ -z "$run_id" ] || [ "$run_id" = null ]; then
+            echo "::error title=No Pages deployment to rerun::No pages build and deployment run exists for ${sha:0:12}."
+            exit 1
+          fi
+          if [ "$attempt" -ge "$MAX_DEPLOY_ATTEMPTS" ]; then
+            echo "::error title=Not publishing again::The Pages deployment of ${sha:0:12} already ran $attempt times and files are still empty. This needs a person."
+            exit 1
+          fi
+          want=$attempt
+          if [ "$status" = completed ]; then
+            gh api -X POST "repos/$REPO/actions/runs/$run_id/rerun"
+            want=$((attempt + 1))
+            echo "::warning title=Published the site again::Reran Pages deployment $run_id for ${sha:0:12} (attempt $((attempt + 1)) of $MAX_DEPLOY_ATTEMPTS)."
+          else
+            echo "::notice title=Deployment already running::Pages deployment $run_id is $status; waiting for it."
+          fi
+          # Wait for the deployment itself, up to 15 minutes.
+          for _ in $(seq 60); do
+            sleep 15
+            # The attempt number tells the new deployment from the finished old one.
+            state=$(gh api "repos/$REPO/actions/runs/$run_id" --jq '"\(.run_attempt) \(.status) \(.conclusion)"')
+            case "$state" in "$want completed"*) break ;; esac
+          done
+          echo "Pages deployment $run_id (attempt status conclusion): $state"
+          [ "$state" = "$want completed success" ] || { echo "::error title=Pages deployment failed::Run $run_id ended as: $state"; exit 1; }
+      - name: Check the new deployment
+        id: recheck
+        if: steps.redeploy.outcome == 'success'
+        run: |
+          python3 .workflow-tools/tools/check_pages_integrity.py "$LIVE_ROOT" \
+            --rounds 4 --wait 240 --report "$RUNNER_TEMP/pages-integrity/report-after-redeploy.json"
+      - name: Report the result
+        if: always()
+        env:
+          CHECK: ${{ steps.check.outcome }}
+          REDEPLOY: ${{ steps.redeploy.outcome }}
+          RECHECK: ${{ steps.recheck.outcome }}
+        run: |
+          echo "first check: $CHECK, redeploy: $REDEPLOY, check after redeploy: $RECHECK"
+          # Intact at once, or intact after publishing again; anything else fails the run.
+          if [ "$REDEPLOY" = skipped ]; then [ "$CHECK" = success ]; else [ "$RECHECK" = success ]; fi
       - name: Preserve the report
         if: always()
         uses: actions/upload-artifact@v4

@@ -90,6 +90,12 @@ def main():
         pathlib.Path(args.report).parent.mkdir(parents=True, exist_ok=True)
         pathlib.Path(args.report).write_text(json.dumps(report, indent=2) + '\n')
 
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            for kind in ('empty', 'different', 'error'):
+                output.write(f'{kind}={len(by_kind[kind])}\n')
+            output.write(f'missing_required={len(missing_required)}\n')
+
     def shown(names):
         return ', '.join(names[:12]) + (f' (+{len(names) - 12} more)' if len(names) > 12 else '')
 
@@ -106,7 +112,7 @@ def main():
         failed = True
         print(f"::error title=Required pages are missing::{shown(missing_required)}")
     if failed:
-        print('Rerun the latest "pages build and deployment" run to publish the site again, then rerun this check.')
+        print('The workflow publishes the site again when files are empty; otherwise rerun the latest "pages build and deployment" run and then this check.')
         return 1
     print(f"::notice title=Pages is intact::{report['ok']} published files on {root} match {sha[:12]}")
     return 0
