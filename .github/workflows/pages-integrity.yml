@@ -86,7 +86,8 @@ jobs:
           fi
           want=$attempt
           if [ "$status" = completed ]; then
-            gh api -X POST "repos/$REPO/actions/runs/$run_id/rerun"
+            # Silence the empty JSON reply: printed without a newline it swallowed the annotation below.
+            gh api -X POST "repos/$REPO/actions/runs/$run_id/rerun" > /dev/null
             want=$((attempt + 1))
             echo "::warning title=Published the site again::Reran Pages deployment $run_id for ${sha:0:12} (attempt $((attempt + 1)) of $MAX_DEPLOY_ATTEMPTS)."
           else
