@@ -8,7 +8,10 @@ on:
     types: [completed]
     branches: [main]
   schedule:
-    - cron: '47 4 * * *'
+    # Scheduled runs in this repository start 14 to 20 hours late (measured
+    # 2026-12-15 on the other daily workflows), so 13:07 UTC is meant to land
+    # in the early hours of the next UTC day. Seven past avoids the full hour.
+    - cron: '7 13 * * *'
   pull_request:
     paths: ['tools/check_pages_integrity.py', '.github/workflows/pages-integrity.yml']
   workflow_dispatch:
