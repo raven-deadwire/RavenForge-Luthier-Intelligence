@@ -65,6 +65,10 @@ jobs:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
           SINCE: ${{ inputs.since }}
         run: |
+          if [ -z "$DATA_GO_KR_API_KEY" ]; then
+            echo "::warning title=Climate log not collected::The DATA_GO_KR_API_KEY secret is not set, so no climate data was collected."
+            echo "- Climate log: **not collected** (the DATA_GO_KR_API_KEY secret is not set)" >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ -n "$SINCE" ]; then node tools/ops_climate.mjs --since "$SINCE"; else node tools/ops_climate.mjs; fi
 
       - name: Search trends
@@ -72,10 +76,21 @@ jobs:
         env:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
-        run: node tools/ops_search_trends.mjs
+        run: |
+          if [ -z "$NAVER_CLIENT_ID" ] || [ -z "$NAVER_CLIENT_SECRET" ]; then
+            echo "::warning title=Search trends not collected::The NAVER_CLIENT_ID or NAVER_CLIENT_SECRET secret is not set, so no search trends were collected."
+            echo "- Search trends: **not collected** (the NAVER_CLIENT_ID or NAVER_CLIENT_SECRET secret is not set)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          node tools/ops_search_trends.mjs
 
       - name: Commit changed data
         run: |
+          # The collectors create ops/data on their first write; without their
+          # secrets they write nothing and the folder may not exist yet.
+          if [ ! -d ops/data ]; then
+            echo "No data changes (ops/data does not exist yet)."
+            exit 0
+          fi
           git add ops/data
           if git diff --cached --quiet; then
             echo "No data changes."
