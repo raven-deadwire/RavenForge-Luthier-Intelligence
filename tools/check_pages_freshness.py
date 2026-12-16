@@ -10,7 +10,8 @@ to $GITHUB_OUTPUT. A lagging deploy is not a failure: the caller decides.
 import concurrent.futures, os, pathlib, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 PATHSPECS = ['index.html', 'ko.html', 'de.html', 'configurator.html', 'assets/configurator*',
-             'assets/vendor/babel.min.js']
+             'assets/vendor/babel.min.js', 'assets/vendor/react.production.min.js',
+             'assets/vendor/react-dom.production.min.js', 'assets/vendor/html2pdf.bundle.min.js']
 
 
 def fetch(root, name):
