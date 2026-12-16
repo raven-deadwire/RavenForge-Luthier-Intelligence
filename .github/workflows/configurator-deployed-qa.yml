@@ -29,7 +29,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import concurrent.futures, hashlib, json, os, pathlib, subprocess, urllib.parse, urllib.request
-          paths = subprocess.check_output(['git', 'ls-files', '--', 'configurator.html', 'ravenforge.png', 'assets/configurator*', 'Edda Prototype Design.png', 'EMBLA Prototype Design.png', 'ASKR Prototype Design.png'], text=True).splitlines()
+          paths = subprocess.check_output(['git', 'ls-files', '--', 'configurator.html', 'ravenforge.png', 'assets/configurator*', 'assets/vendor/babel.min.js', 'Edda Prototype Design.png', 'EMBLA Prototype Design.png', 'ASKR Prototype Design.png'], text=True).splitlines()
           assert paths and 'configurator.html' in paths
           def verify(name):
               url = os.environ['LIVE_ROOT'] + urllib.parse.quote(name, safe='/')
