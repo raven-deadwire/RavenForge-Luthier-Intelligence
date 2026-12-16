@@ -60,8 +60,10 @@ staticDOM.window.close();
 class LocalResources extends ResourceLoader {
   fetch(url) {
     if (!url.startsWith(ORIGIN)) return null;
-    // jsdom has no canvas; Chart.js is exercised in the real-browser tests instead.
-    if (url.includes('/assets/vendor/chart.umd.min.js')) return null;
+    // Third-party libraries are not loaded here. jsdom has no canvas for Chart.js, and the
+    // quote form in the configurator iframe (React, Babel, html2pdf) is exercised in the
+    // real-browser tests instead; it stays unrendered here, as when those came from CDNs.
+    if (url.includes('/assets/vendor/')) return null;
     const file = localPath(url);
     return file ? Promise.resolve(fs.readFileSync(file)) : null;
   }
