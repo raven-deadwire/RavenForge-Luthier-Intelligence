@@ -12,15 +12,16 @@
   <!-- Tailwind CSS -->
   <link rel="stylesheet" href="assets/configurator-tailwind.css">
   
-  <!-- React Library (v18) -->
-  <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-  
-  <!-- Babel (JSX compiler) -->
-  <script src="https://unpkg.com/@babel/standalone@7.29.2/babel.min.js"></script>
+  <!-- React and ReactDOM 18.3.1, served from this site like configurator.html.
+       The ./assets/ form lets tools/build_configurator_standalone.py embed them. -->
+  <script src="./assets/vendor/react.production.min.js?v=18.3.1"></script>
+  <script src="./assets/vendor/react-dom.production.min.js?v=18.3.1"></script>
 
-  <!-- html2pdf.js for PDF generation -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Babel (JSX compiler): @babel/standalone 7.29.2 -->
+  <script src="./assets/vendor/babel.min.js?v=7.29.2"></script>
+
+  <!-- html2pdf.js 0.10.1 for PDF generation -->
+  <script src="./assets/vendor/html2pdf.bundle.min.js?v=0.10.1"></script>
 
   <style>
     body {
