@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build one review HTML with exact original image bytes and local code embedded.
 
-React, Babel and html2pdf still load from the same CDNs as the existing
-configurator; the prebuilt Tailwind CSS is inlined. No pixel conversion
-or source modification is performed. The output is safe to move out of its folder.
+React, ReactDOM, Babel and html2pdf are embedded from assets/vendor, like the
+page's own scripts; the prebuilt Tailwind CSS is inlined. No pixel conversion
+or source modification is performed. The output is safe to move out of its
+folder and loads no script from another host.
 """
 import argparse
 import base64
