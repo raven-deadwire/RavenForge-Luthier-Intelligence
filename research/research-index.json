@@ -22,6 +22,26 @@
       }
     },
     {
+      "id": "B07",
+      "date": "2026-12-24",
+      "category": "craft",
+      "ko": {
+        "title": "Vertical Integration in Boutique Instrument Design — 소규모 공방의 수직 통합, 픽업 코일은 언제 직접 감을까?",
+        "excerpt": "단품 검사를 통과한 픽업을 베이스에 장착하니 소리가 약해졌다. 누가 원인을 찾을까? 제작사 여섯 곳의 사례와 비용 모형, 검사·승인 기록지를 바탕으로 자체 제작과 주문 외주, 표준품 구매의 선택 기준을 살펴본다.",
+        "link": "research/B07/ko.html"
+      },
+      "en": {
+        "title": "Vertical Integration in Boutique Instrument Design — When should a small shop wind its own pickups?",
+        "excerpt": "A pickup passes the bench test but sounds weak in the bass. Who investigates? Six makers’ accounts, a cost model and a proposed acceptance record show how a small shop can decide what to make, commission or buy.",
+        "link": "research/B07/en.html"
+      },
+      "de": {
+        "title": "Vertical Integration in Boutique Instrument Design — Wann lohnt es sich für eine kleine Werkstatt, Tonabnehmer selbst zu wickeln?",
+        "excerpt": "Ein Tonabnehmer besteht die Prüfung auf der Werkbank. Eingebaut in den Bass klingt er zu leise. Wer geht der Ursache nach? Anhand von Berichten aus sechs Betrieben, einer Beispielrechnung und einem Entwurf für ein Abnahmeprotokoll untersuchen wir, wann sich Eigenfertigung, Auftragsfertigung oder der Kauf eines Standardteils anbietet.",
+        "link": "research/B07/de.html"
+      }
+    },
+    {
       "id": "NB01",
       "date": "2026-11-06",
       "category": "log",
