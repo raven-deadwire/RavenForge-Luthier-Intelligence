@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="de" width="1280" height="624" viewBox="0 0 1280 624" lang="de" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, sans-serif">
+<title id="title">Den Halsrohling in zwei definierten Zuständen prüfen</title>
+<desc id="desc">A zeigt den eingespannten Halsrohling, B den ausgespannten Rohling auf zwei festgelegten Auflagen. Die mögliche Krümmung ist überzeichnet. Erneutes Auflegen und Messen prüft die Wiederholbarkeit.</desc>
+<rect x="0" y="0" width="1280" height="624" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<rect x="35" y="24" width="7" height="24" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<text x="55" y="44" text-anchor="start" font-size="20" font-weight="700" fill="#245579">RAVENFORGE    /    L05</text>
+<text x="1244" y="44" text-anchor="end" font-size="19" font-weight="400" fill="#516778">Prinzipskizze   ·   Keine Messdaten</text>
+<text x="35" y="101" text-anchor="start" font-size="38" font-weight="700" fill="#27313a">Den Halsrohling in zwei definierten Zuständen prüfen</text>
+<path d="M35 126H1245" stroke="#c0d1df" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(35 150)">
+<rect x="0" y="0" width="585" height="336" rx="8" fill="#f5f8fb" stroke="#c0d1df" stroke-width="1.6"/>
+<rect x="22" y="18" width="37" height="37" rx="3" fill="#245579" stroke="none" stroke-width="0"/>
+<text x="40" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">A</text>
+<text x="76" y="45" text-anchor="start" font-size="25" font-weight="700" fill="#27313a">In der Vorrichtung gespannt</text>
+</g>
+<g transform="translate(327 150)">
+<rect x="-253" y="205" width="506" height="32" rx="3" fill="#245579" stroke="none" stroke-width="0"/>
+<rect x="-228" y="237" width="456" height="9" rx="0" fill="#27313a" stroke="none" stroke-width="0"/>
+<rect x="-228" y="167" width="456" height="38" rx="2" fill="#f1dec2" stroke="#ae8154" stroke-width="2"/>
+<path d="M-224 178.4q112 -5 224 0t224 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-224 193.22q112 -5 224 0t224 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-171 0)">
+<path d="M-43 93H43" stroke="#245579" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-9" y="88" width="18" height="63" rx="0" fill="#245579" stroke="none" stroke-width="0"/>
+<rect x="-32" y="151" width="64" height="11" rx="3" fill="#27313a" stroke="none" stroke-width="0"/>
+<rect x="-28" y="162" width="56" height="5" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+</g>
+<g transform="translate(171 0)">
+<path d="M-43 93H43" stroke="#245579" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-9" y="88" width="18" height="63" rx="0" fill="#245579" stroke="none" stroke-width="0"/>
+<rect x="-32" y="151" width="64" height="11" rx="3" fill="#27313a" stroke="none" stroke-width="0"/>
+<rect x="-28" y="162" width="56" height="5" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+</g>
+<path d="M-205 204H205" stroke="#9d1c20" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 5"/>
+<text x="0" y="287" text-anchor="middle" font-size="22" font-weight="700" fill="#245579">Auflage und Spannzustand festhalten</text>
+</g>
+<g transform="translate(660 150)">
+<rect x="0" y="0" width="585" height="336" rx="8" fill="#f5f8fb" stroke="#c0d1df" stroke-width="1.6"/>
+<rect x="22" y="18" width="37" height="37" rx="3" fill="#245579" stroke="none" stroke-width="0"/>
+<text x="40" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">B</text>
+<text x="76" y="45" text-anchor="start" font-size="25" font-weight="700" fill="#27313a">Auf festgelegten Auflagen</text>
+</g>
+<g transform="translate(952 150)">
+<g transform="translate(-190 205)">
+<path d="M0 0L-19 23H19Z" stroke="#245579" stroke-width="2" fill="#eaf1f8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-25 27H25" stroke="#245579" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(190 205)">
+<path d="M0 0L-19 23H19Z" stroke="#245579" stroke-width="2" fill="#eaf1f8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-25 27H25" stroke="#245579" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-229 184Q0 70 229 184V222Q0 108 -229 222Z" stroke="#ae8154" stroke-width="2.6" fill="#f1dec2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-225 195Q0 84 225 195" stroke="#d0a775" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-225 209Q0 98 225 209" stroke="#d0a775" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-237 204H237" stroke="#245579" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="11 6"/>
+<path d="M0 169V199M-6 177L0 169L6 177M-6 191L0 199L6 191" stroke="#9d1c20" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 119V94H27" stroke="#9d1c20" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="101" text-anchor="start" font-size="20" font-weight="700" fill="#9d1c20">Mögliche Wölbung</text>
+<text x="0" y="287" text-anchor="middle" font-size="22" font-weight="700" fill="#245579">Auflage- und Messpunkte festhalten</text>
+</g>
+<path d="M632 331H649" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(645 331)">
+<path d="M0 -7L9 0L0 7" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="35" y="505" width="1210" height="60" rx="5" fill="#eaf1f8" stroke="none" stroke-width="0"/>
+<path d="M88 524a15 15 0 1 0 6 13M76 525h13v-13" stroke="#245579" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="118" y="543" text-anchor="start" font-size="23" font-weight="700" fill="#245579">Erneut auf dieselben Auflagen legen und an denselben Punkten messen.</text>
+<text x="40" y="600" text-anchor="start" font-size="21" font-weight="400" fill="#516778">Seitenansicht. Die mögliche Wölbung ist überzeichnet. Ihre Ursache lässt sich daraus nicht ableiten.</text>
+</svg>
