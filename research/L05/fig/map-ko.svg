@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" width="1280" height="526" viewBox="0 0 1280 526" lang="ko" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, sans-serif">
+<title id="title">트러스로드 홈 가공에서 판단이 필요한 다섯 지점</title>
+<desc id="desc">설계 기준, 고정 상태, 공구 경로, 가공 중 점검, 고정 해제 뒤의 재검사를 순서대로 검토한다. 결과가 다르면 고정 상태부터 다시 살핀다.</desc>
+<rect x="0" y="0" width="1280" height="526" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<rect x="35" y="24" width="7" height="24" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<text x="55" y="44" text-anchor="start" font-size="20" font-weight="700" fill="#245579">RAVENFORGE    /    L05</text>
+<text x="1244" y="44" text-anchor="end" font-size="19" font-weight="400" fill="#516778">개념도   ·   실측 자료 없음</text>
+<text x="35" y="101" text-anchor="start" font-size="38" font-weight="700" fill="#27313a">트러스로드 홈 가공에서 판단이 필요한 다섯 지점</text>
+<path d="M35 126H1245" stroke="#c0d1df" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(150 225)">
+<rect x="-111" y="-77" width="222" height="145" rx="8" fill="#f5f8fb" stroke="none" stroke-width="0"/>
+<rect x="-71" y="-37" width="142" height="78" rx="2" fill="#f1dec2" stroke="#ae8154" stroke-width="2"/>
+<path d="M-67 -13.600000000000001q33.5 -5 67 0t67 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-67 16.819999999999993q33.5 -5 67 0t67 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-71 -38H71" stroke="#245579" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -53V53" stroke="#245579" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<path d="M-58 -55V-43L-66 -53Z" stroke="#9d1c20" stroke-width="2" fill="#9d1c20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -5H35" stroke="#9d1c20" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="0" cy="-5" r="7" fill="#fff" stroke="#9d1c20" stroke-width="3"/>
+</g>
+<path d="M170 321h205" stroke="#245579" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(358 321)">
+<path d="M0 -7L9 0L0 7" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="150" cy="321" r="21" fill="#245579" stroke="none" stroke-width="0"/>
+<text x="150" y="329" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">1</text>
+<text x="150" y="378" text-anchor="middle" font-size="27" font-weight="700" fill="#245579">설계</text>
+<text x="150" y="414" text-anchor="middle" font-size="21" font-weight="400" fill="#27313a">기준면 설정</text>
+<g transform="translate(395 225)">
+<rect x="-111" y="-77" width="222" height="145" rx="8" fill="#f5f8fb" stroke="none" stroke-width="0"/>
+<rect x="-85" y="32" width="170" height="14" rx="0" fill="#245579" stroke="none" stroke-width="0"/>
+<rect x="-77" y="-2" width="154" height="34" rx="2" fill="#f1dec2" stroke="#ae8154" stroke-width="2"/>
+<path d="M-73 8.2q36.5 -5 73 0t73 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-73 21.459999999999997q36.5 -5 73 0t73 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-42 -53)">
+<rect x="-7" y="0" width="14" height="42" rx="0" fill="#245579" stroke="none" stroke-width="0"/>
+<path d="M-20 4 H20" stroke="#27313a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-24" y="37" width="48" height="10" rx="2" fill="#27313a" stroke="none" stroke-width="0"/>
+<rect x="-20" y="47" width="40" height="4" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+</g>
+<g transform="translate(42 -53)">
+<rect x="-7" y="0" width="14" height="42" rx="0" fill="#245579" stroke="none" stroke-width="0"/>
+<path d="M-20 4 H20" stroke="#27313a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-24" y="37" width="48" height="10" rx="2" fill="#27313a" stroke="none" stroke-width="0"/>
+<rect x="-20" y="47" width="40" height="4" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+</g>
+<path d="M-63 31H-25M25 31H63" stroke="#9d1c20" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M415 321h205" stroke="#245579" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(603 321)">
+<path d="M0 -7L9 0L0 7" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="395" cy="321" r="21" fill="#245579" stroke="none" stroke-width="0"/>
+<text x="395" y="329" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">2</text>
+<text x="395" y="378" text-anchor="middle" font-size="27" font-weight="700" fill="#245579">고정</text>
+<text x="395" y="414" text-anchor="middle" font-size="21" font-weight="400" fill="#27313a">접촉 상태 확인</text>
+<g transform="translate(640 225)">
+<rect x="-111" y="-77" width="222" height="145" rx="8" fill="#f5f8fb" stroke="none" stroke-width="0"/>
+<rect x="-75" y="-38" width="150" height="74" rx="2" fill="#f1dec2" stroke="#ae8154" stroke-width="2"/>
+<path d="M-71 -15.8q35.5 -5 71 0t71 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-71 13.059999999999995q35.5 -5 71 0t71 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-56 -1H54" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<circle cx="-56" cy="-1" r="5" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<circle cx="54" cy="-1" r="21" fill="#fff" stroke="#245579" stroke-width="3"/>
+<circle cx="54" cy="-1" r="13" fill="#eaf1f8" stroke="#245579" stroke-width="2"/>
+<path d="M26 -1 H82M54 -30V27" stroke="#27313a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(11 -1)">
+<path d="M0 -7L9 0L0 7" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<path d="M660 321h205" stroke="#245579" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(848 321)">
+<path d="M0 -7L9 0L0 7" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="640" cy="321" r="21" fill="#245579" stroke="none" stroke-width="0"/>
+<text x="640" y="329" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">3</text>
+<text x="640" y="378" text-anchor="middle" font-size="27" font-weight="700" fill="#245579">CAM</text>
+<text x="640" y="414" text-anchor="middle" font-size="21" font-weight="400" fill="#27313a">공구 경로 검토</text>
+<g transform="translate(885 225)">
+<rect x="-111" y="-77" width="222" height="145" rx="8" fill="#f5f8fb" stroke="none" stroke-width="0"/>
+<rect x="-72" y="8" width="144" height="28" rx="2" fill="#f1dec2" stroke="#ae8154" stroke-width="2"/>
+<path d="M-68 16.4q34 -5 68 0t68 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-68 27.32q34 -5 68 0t68 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-28 8V20Q-28 25 -23 25H-5Q0 25 0 20V8" stroke="#ae8154" stroke-width="2" fill="#f5f8fb" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="-14" cy="7" r="32" fill="none" stroke="#245579" stroke-width="5"/>
+<path d="M9 29L34 52" stroke="#245579" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="39" y="-51" width="10" height="34" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<rect x="57" y="-51" width="10" height="34" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+</g>
+<path d="M905 321h205" stroke="#245579" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(1093 321)">
+<path d="M0 -7L9 0L0 7" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="885" cy="321" r="21" fill="#245579" stroke="none" stroke-width="0"/>
+<text x="885" y="329" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">4</text>
+<text x="885" y="378" text-anchor="middle" font-size="27" font-weight="700" fill="#245579">절삭</text>
+<text x="885" y="414" text-anchor="middle" font-size="21" font-weight="400" fill="#27313a">정지 후 점검</text>
+<g transform="translate(1130 225)">
+<rect x="-111" y="-77" width="222" height="145" rx="8" fill="#f5f8fb" stroke="none" stroke-width="0"/>
+<rect x="-75" y="-12" width="150" height="23" rx="2" fill="#f1dec2" stroke="#ae8154" stroke-width="2"/>
+<path d="M-71 -5.1000000000000005q35.5 -5 71 0t71 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-71 3.869999999999999q35.5 -5 71 0t71 0" stroke="#d0a775" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(-51 11)">
+<path d="M0 0L-19 23H19Z" stroke="#245579" stroke-width="2" fill="#eaf1f8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-25 27H25" stroke="#245579" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(51 11)">
+<path d="M0 0L-19 23H19Z" stroke="#245579" stroke-width="2" fill="#eaf1f8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-25 27H25" stroke="#245579" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M-64 -33H64" stroke="#245579" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-60 -33v12" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-50 -33v6" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-40 -33v6" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-30 -33v12" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-20 -33v6" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-10 -33v6" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M0 -33v12" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10 -33v6" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 -33v6" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 -33v12" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 -33v6" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 -33v6" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 -33v12" stroke="#245579" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="1130" cy="321" r="21" fill="#245579" stroke="none" stroke-width="0"/>
+<text x="1130" y="329" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">5</text>
+<text x="1130" y="378" text-anchor="middle" font-size="27" font-weight="700" fill="#245579">고정 해제</text>
+<text x="1130" y="414" text-anchor="middle" font-size="21" font-weight="400" fill="#27313a">다시 측정</text>
+<path d="M1130 438V458Q1130 477 1111 477H414Q395 477 395 458V439" stroke="#9d1c20" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M386 449L395 438L404 449" stroke="#9d1c20" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="500" y="454" width="530" height="45" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="765" y="485" text-anchor="middle" font-size="22" font-weight="700" fill="#9d1c20">결과가 다르면 고정 상태 재검토</text>
+</svg>
