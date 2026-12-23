@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="de" lang="de" width="1280" height="734" viewBox="0 0 1280 734" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, sans-serif">
+<title id="title">Bei 40 Gutteilen sind die Gesamtkosten gleich</title>
+<desc id="desc">Für 0 bis 80 Gutteile q kostet die Eigenfertigung 1200 + 30q, die Auftragsfertigung 200 + 55q. Bei 40 Gutteilen liegen beide bei 2400 fiktiven Kosteneinheiten.</desc>
+<rect x="0" y="0" width="1280" height="734" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<rect x="35" y="24" width="7" height="24" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<text x="55" y="44" font-size="20" fill="#245579" font-weight="700" text-anchor="start">RAVENFORGE   /   B07   ·   KOSTENVERGLEICH</text>
+<text x="1245" y="44" font-size="20" fill="#435f73" font-weight="400" text-anchor="end">Fiktive Kosteneinheiten (CU) · Rechenbeispiel</text>
+<text x="35" y="101" font-size="37" fill="#27313a" font-weight="700" text-anchor="start">Bei 40 Gutteilen sind die Gesamtkosten gleich</text>
+<path d="M35 126H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="36" y="166" font-size="22" fill="#435f73" font-weight="700" text-anchor="start">Gesamtkosten (CU)</text>
+<path d="M130 615H850" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="108" y="623" font-size="22" fill="#435f73" font-weight="400" text-anchor="end">0</text>
+<path d="M130 507H850" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="108" y="515" font-size="22" fill="#435f73" font-weight="400" text-anchor="end">1200</text>
+<path d="M130 399H850" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="108" y="407" font-size="22" fill="#435f73" font-weight="400" text-anchor="end">2400</text>
+<path d="M130 291H850" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="108" y="299" font-size="22" fill="#435f73" font-weight="400" text-anchor="end">3600</text>
+<path d="M130 183H850" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="108" y="191" font-size="22" fill="#435f73" font-weight="400" text-anchor="end">4800</text>
+<path d="M130 183V615" stroke="#d9e3ec" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="130" y="649" font-size="23" fill="#435f73" font-weight="400" text-anchor="middle">0</text>
+<path d="M310 183V615" stroke="#d9e3ec" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="310" y="649" font-size="23" fill="#435f73" font-weight="400" text-anchor="middle">20</text>
+<path d="M490 183V615" stroke="#d9e3ec" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="490" y="649" font-size="23" fill="#245579" font-weight="700" text-anchor="middle">40</text>
+<path d="M670 183V615" stroke="#d9e3ec" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="670" y="649" font-size="23" fill="#435f73" font-weight="400" text-anchor="middle">60</text>
+<path d="M850 183V615" stroke="#d9e3ec" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="850" y="649" font-size="23" fill="#435f73" font-weight="400" text-anchor="middle">80</text>
+<path d="M130 183V615H850" stroke="#27313a" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M130 399H490V615" stroke="#245579" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 8"/>
+<path d="M130 507L490 399L850 291" stroke="#245579" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="124" y="501" width="12" height="12" rx="0" fill="#fff" stroke="#245579" stroke-width="3"/>
+<rect x="844" y="285" width="12" height="12" rx="0" fill="#fff" stroke="#245579" stroke-width="3"/>
+<path d="M903 195h65" stroke="#245579" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="929" y="189" width="12" height="12" rx="0" fill="#fff" stroke="#245579" stroke-width="3"/>
+<text x="903" y="234" font-size="24" fill="#245579" font-weight="700" text-anchor="start">Eigenfertigung</text>
+<text x="903" y="271" font-size="29" fill="#27313a" font-weight="700" text-anchor="start">1200 + 30q</text>
+<path d="M130 597L490 399L850 201" stroke="#9d1c20" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="13 8"/>
+<circle cx="130" cy="597" r="7" fill="#fff" stroke="#9d1c20" stroke-width="3"/>
+<circle cx="850" cy="201" r="7" fill="#fff" stroke="#9d1c20" stroke-width="3"/>
+<path d="M903 323h65" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="13 8"/>
+<circle cx="935" cy="323" r="7" fill="#fff" stroke="#9d1c20" stroke-width="3"/>
+<text x="903" y="362" font-size="24" fill="#9d1c20" font-weight="700" text-anchor="start">Auftragsfertigung</text>
+<text x="903" y="399" font-size="29" fill="#27313a" font-weight="700" text-anchor="start">200 + 55q</text>
+<circle cx="490" cy="399" r="12" fill="#fff" stroke="#27313a" stroke-width="3"/>
+<circle cx="490" cy="399" r="5" fill="#27313a" stroke="none" stroke-width="0"/>
+<path d="M490 386V315L458 283" stroke="#27313a" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="275" y="209" width="215" height="78" rx="7" fill="#fff" stroke="#27313a" stroke-width="2"/>
+<text x="382" y="240" font-size="24" fill="#27313a" font-weight="700" text-anchor="middle">q = 40</text>
+<text x="382" y="271" font-size="26" fill="#27313a" font-weight="700" text-anchor="middle">2400 CU</text>
+<rect x="895" y="443" width="350" height="176" rx="8" fill="#f3f7fb" stroke="none" stroke-width="0"/>
+<text x="916" y="480" font-size="22" fill="#27313a" font-weight="700" text-anchor="start">Günstigere Variante</text>
+<path d="M915 493H1223" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="916" y="537" font-size="21" fill="#435f73" font-weight="700" text-anchor="start">q &lt; 40</text>
+<text x="1010" y="537" font-size="21" fill="#9d1c20" font-weight="700" text-anchor="start">Auftragsfertigung</text>
+<text x="916" y="590" font-size="21" fill="#435f73" font-weight="700" text-anchor="start">q &gt; 40</text>
+<text x="1010" y="590" font-size="21" fill="#245579" font-weight="700" text-anchor="start">Eigenfertigung</text>
+<text x="490" y="703" font-size="24" fill="#27313a" font-weight="700" text-anchor="middle">Anzahl der Gutteile q</text>
+</svg>

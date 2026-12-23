@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="de" lang="de" width="1280" height="646" viewBox="0 0 1280 646" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, sans-serif">
+<title id="title">Wer übernimmt welchen Schritt beim Tonabnehmer?</title>
+<desc id="desc">Bei Eigenfertigung übernimmt die Werkstatt alle Schritte. Bei Auftragsfertigung legen beide die Spezifikation fest und der Lieferant wickelt die Spule. Beim Standardteil bestimmt der Lieferant auch die Spezifikation. Prüfung und Freigabe liegen hier immer bei der Werkstatt.</desc>
+<rect x="0" y="0" width="1280" height="646" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<rect x="35" y="24" width="7" height="24" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<text x="55" y="44" font-size="20" fill="#245579" font-weight="700" text-anchor="start">RAVENFORGE   /   B07   ·   AUFGABEN</text>
+<text x="1245" y="44" font-size="20" fill="#435f73" font-weight="400" text-anchor="end">Beispiel · keine realen Vertragsdaten</text>
+<text x="35" y="101" font-size="37" fill="#27313a" font-weight="700" text-anchor="start">Wer übernimmt welchen Schritt beim Tonabnehmer?</text>
+<path d="M35 126H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(166 202)">
+<path d="M-8 21v14c0 8 19 8 19 0V19" stroke="#9d1c20" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-78" y="-20" width="156" height="42" rx="16" fill="#27313a" stroke="#245579" stroke-width="2"/>
+<rect x="-78" y="-26" width="156" height="42" rx="16" fill="#385a74" stroke="#245579" stroke-width="2"/>
+<circle cx="-58" cy="-5" r="7" fill="#fff" stroke="#a6c1d5" stroke-width="2"/>
+<path d="M-61 -3l6 -4" stroke="#435f73" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-35" cy="-5" r="7" fill="#fff" stroke="#a6c1d5" stroke-width="2"/>
+<path d="M-38 -3l6 -4" stroke="#435f73" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-12" cy="-5" r="7" fill="#fff" stroke="#a6c1d5" stroke-width="2"/>
+<path d="M-15 -3l6 -4" stroke="#435f73" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="11" cy="-5" r="7" fill="#fff" stroke="#a6c1d5" stroke-width="2"/>
+<path d="M8 -3l6 -4" stroke="#435f73" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="34" cy="-5" r="7" fill="#fff" stroke="#a6c1d5" stroke-width="2"/>
+<path d="M31 -3l6 -4" stroke="#435f73" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="57" cy="-5" r="7" fill="#fff" stroke="#a6c1d5" stroke-width="2"/>
+<path d="M54 -3l6 -4" stroke="#435f73" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="166" y="282" font-size="23" fill="#435f73" font-weight="700" text-anchor="middle">Beschaffungsweg</text>
+<g transform="translate(433 185)">
+<rect x="-21" y="-30" width="42" height="57" rx="4" fill="#fff" stroke="#245579" stroke-width="3"/>
+<rect x="-9" y="-34" width="18" height="9" rx="3" fill="#245579" stroke="none" stroke-width="0"/>
+<path d="M-12 -15h23" stroke="#245579" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-12 -6h23" stroke="#245579" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-12 3h23" stroke="#245579" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-7 22L1 20L31 -10L25 -16L-5 14Z" stroke="#9d1c20" stroke-width="2.5" fill="#f8dfdd" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="433" y="253" font-size="24" fill="#27313a" font-weight="700" text-anchor="middle">Spezifikation</text>
+<text x="433" y="282" font-size="24" fill="#27313a" font-weight="700" text-anchor="middle">festlegen</text>
+<g transform="translate(662 185)">
+<rect x="-28" y="-24" width="56" height="47" rx="7" fill="#f5dfbe" stroke="#885224" stroke-width="2.5"/>
+<path d="M-27 -16l54 -5" stroke="#885224" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-27 -9l54 -5" stroke="#885224" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-27 -2l54 -5" stroke="#885224" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-27 5l54 -5" stroke="#885224" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-27 12l54 -5" stroke="#885224" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-27 19l54 -5" stroke="#885224" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-37" y="-30" width="74" height="8" rx="4" fill="#245579" stroke="none" stroke-width="0"/>
+<rect x="-37" y="21" width="74" height="8" rx="4" fill="#245579" stroke="none" stroke-width="0"/>
+<path d="M29 10h8q6 0 6 7t7 7" stroke="#885224" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="662" y="253" font-size="24" fill="#27313a" font-weight="700" text-anchor="middle">Spule</text>
+<text x="662" y="282" font-size="24" fill="#27313a" font-weight="700" text-anchor="middle">wickeln</text>
+<g transform="translate(891 185)">
+<path d="M-35 -13l27 -15l25 14v29l-26 14l-26 -13Z" stroke="#245579" stroke-width="2.7" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-35 -13l26 13v29M-9 0l26 -14M-23 -20l25 14" stroke="#245579" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="14" cy="5" r="17" fill="#e2eef8" stroke="#245579" stroke-width="3"/>
+<path d="M26 18l13 13" stroke="#245579" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M5 5h5l3 -6l4 12l3 -6h4" stroke="#9d1c20" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="891" y="253" font-size="24" fill="#27313a" font-weight="700" text-anchor="middle">Eingang</text>
+<text x="891" y="282" font-size="24" fill="#27313a" font-weight="700" text-anchor="middle">prüfen</text>
+<g transform="translate(1120 185)">
+<rect x="-30" y="-29" width="45" height="57" rx="4" fill="#fff" stroke="#245579" stroke-width="2.8"/>
+<rect x="-20" y="-34" width="24" height="10" rx="3" fill="#245579" stroke="none" stroke-width="0"/>
+<path d="M-21 -14h23" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-21 -5h23" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-21 4h23" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-21 13h23" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="15" cy="9" r="21" fill="#245579" stroke="#fff" stroke-width="2.5"/>
+<path d="M5 9l7 7l13 -15" stroke="#fff" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1120" y="253" font-size="24" fill="#27313a" font-weight="700" text-anchor="middle">Nach Montage</text>
+<text x="1120" y="282" font-size="24" fill="#27313a" font-weight="700" text-anchor="middle">freigeben</text>
+<path d="M35 303H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="42" y="361" font-size="24" fill="#27313a" font-weight="700" text-anchor="start">Eigenfertigung</text>
+<rect x="324" y="318" width="218" height="68" rx="5" fill="#e6f0f9" stroke="none" stroke-width="0"/>
+<g transform="translate(348 352)">
+<path d="M-10 9V-2L0 -11L10 -2V9Z" stroke="#245579" stroke-width="2" fill="#245579" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-3" y="0" width="6" height="10" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+</g>
+<text x="442" y="361" font-size="24" fill="#245579" font-weight="700" text-anchor="middle">Werkstatt</text>
+<rect x="553" y="318" width="218" height="68" rx="5" fill="#e6f0f9" stroke="none" stroke-width="0"/>
+<g transform="translate(577 352)">
+<path d="M-10 9V-2L0 -11L10 -2V9Z" stroke="#245579" stroke-width="2" fill="#245579" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-3" y="0" width="6" height="10" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+</g>
+<text x="671" y="361" font-size="24" fill="#245579" font-weight="700" text-anchor="middle">Werkstatt</text>
+<rect x="782" y="318" width="218" height="68" rx="5" fill="#e6f0f9" stroke="none" stroke-width="0"/>
+<g transform="translate(806 352)">
+<path d="M-10 9V-2L0 -11L10 -2V9Z" stroke="#245579" stroke-width="2" fill="#245579" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-3" y="0" width="6" height="10" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+</g>
+<text x="900" y="361" font-size="24" fill="#245579" font-weight="700" text-anchor="middle">Werkstatt</text>
+<rect x="1011" y="318" width="218" height="68" rx="5" fill="#e6f0f9" stroke="none" stroke-width="0"/>
+<g transform="translate(1035 352)">
+<path d="M-10 9V-2L0 -11L10 -2V9Z" stroke="#245579" stroke-width="2" fill="#245579" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-3" y="0" width="6" height="10" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+</g>
+<text x="1129" y="361" font-size="24" fill="#245579" font-weight="700" text-anchor="middle">Werkstatt</text>
+<text x="42" y="447" font-size="24" fill="#27313a" font-weight="700" text-anchor="start">Auftragsfertigung</text>
+<rect x="324" y="404" width="218" height="68" rx="5" fill="#fbf0df" stroke="none" stroke-width="0"/>
+<g transform="translate(348 438)">
+<circle cx="-5" cy="0" r="8" fill="none" stroke="#885224" stroke-width="2.6"/>
+<circle cx="5" cy="0" r="8" fill="none" stroke="#885224" stroke-width="2.6"/>
+</g>
+<text x="442" y="447" font-size="24" fill="#885224" font-weight="700" text-anchor="middle">Gemeinsam</text>
+<rect x="553" y="404" width="218" height="68" rx="5" fill="#f9e9e9" stroke="none" stroke-width="0"/>
+<g transform="translate(577 438)">
+<path d="M-11 8V-3L-2 -10H11V8Z" stroke="#9d1c20" stroke-width="2" fill="#9d1c20" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-6 3h12M0 -2h6" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="671" y="447" font-size="24" fill="#9d1c20" font-weight="700" text-anchor="middle">Lieferant</text>
+<rect x="782" y="404" width="218" height="68" rx="5" fill="#e6f0f9" stroke="none" stroke-width="0"/>
+<g transform="translate(806 438)">
+<path d="M-10 9V-2L0 -11L10 -2V9Z" stroke="#245579" stroke-width="2" fill="#245579" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-3" y="0" width="6" height="10" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+</g>
+<text x="900" y="447" font-size="24" fill="#245579" font-weight="700" text-anchor="middle">Werkstatt</text>
+<rect x="1011" y="404" width="218" height="68" rx="5" fill="#e6f0f9" stroke="none" stroke-width="0"/>
+<g transform="translate(1035 438)">
+<path d="M-10 9V-2L0 -11L10 -2V9Z" stroke="#245579" stroke-width="2" fill="#245579" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-3" y="0" width="6" height="10" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+</g>
+<text x="1129" y="447" font-size="24" fill="#245579" font-weight="700" text-anchor="middle">Werkstatt</text>
+<text x="42" y="533" font-size="24" fill="#27313a" font-weight="700" text-anchor="start">Standardteil</text>
+<rect x="324" y="490" width="218" height="68" rx="5" fill="#f9e9e9" stroke="none" stroke-width="0"/>
+<g transform="translate(348 524)">
+<path d="M-11 8V-3L-2 -10H11V8Z" stroke="#9d1c20" stroke-width="2" fill="#9d1c20" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-6 3h12M0 -2h6" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="442" y="533" font-size="24" fill="#9d1c20" font-weight="700" text-anchor="middle">Lieferant</text>
+<rect x="553" y="490" width="218" height="68" rx="5" fill="#f9e9e9" stroke="none" stroke-width="0"/>
+<g transform="translate(577 524)">
+<path d="M-11 8V-3L-2 -10H11V8Z" stroke="#9d1c20" stroke-width="2" fill="#9d1c20" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-6 3h12M0 -2h6" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="671" y="533" font-size="24" fill="#9d1c20" font-weight="700" text-anchor="middle">Lieferant</text>
+<rect x="782" y="490" width="218" height="68" rx="5" fill="#e6f0f9" stroke="none" stroke-width="0"/>
+<g transform="translate(806 524)">
+<path d="M-10 9V-2L0 -11L10 -2V9Z" stroke="#245579" stroke-width="2" fill="#245579" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-3" y="0" width="6" height="10" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+</g>
+<text x="900" y="533" font-size="24" fill="#245579" font-weight="700" text-anchor="middle">Werkstatt</text>
+<rect x="1011" y="490" width="218" height="68" rx="5" fill="#e6f0f9" stroke="none" stroke-width="0"/>
+<g transform="translate(1035 524)">
+<path d="M-10 9V-2L0 -11L10 -2V9Z" stroke="#245579" stroke-width="2" fill="#245579" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-3" y="0" width="6" height="10" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+</g>
+<text x="1129" y="533" font-size="24" fill="#245579" font-weight="700" text-anchor="middle">Werkstatt</text>
+<path d="M35 579H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="36" y="619" font-size="22" fill="#435f73" font-weight="400" text-anchor="start">Bei Eigenfertigung prüft die Montage die Spule bei der Übergabe aus der Wickelei.</text>
+</svg>

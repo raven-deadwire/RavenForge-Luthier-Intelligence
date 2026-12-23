@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="1280" height="730" viewBox="0 0 1280 730" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, sans-serif">
+<title id="title">장착 후 픽업 소리가 약하면 어디부터 확인할까?</title>
+<desc id="desc">개별 픽업과 로트를 식별하고, 같은 가진과 기준 부하에서 픽업을 따로 점검한다. 이상이 있으면 로트를 격리하고 협력사와 검토한다. 정상이면 배선, 부하와 높이를 확인한다. 재검에서 기준을 충족해야 승인한다.</desc>
+<rect x="0" y="0" width="1280" height="730" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<rect x="35" y="24" width="7" height="24" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<text x="55" y="44" font-size="20" fill="#245579" font-weight="700" text-anchor="start">RAVENFORGE   /   B07   ·   원인 추적</text>
+<text x="1245" y="44" font-size="20" fill="#435f73" font-weight="400" text-anchor="end">공방 검사 절차 제안 · 실측 결과 없음</text>
+<text x="35" y="101" font-size="37" fill="#27313a" font-weight="700" text-anchor="start">장착 후 픽업 소리가 약하면 어디부터 확인할까?</text>
+<path d="M35 126H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="35" y="152" width="500" height="136" rx="8" fill="#f3f7fb" stroke="#bed0df" stroke-width="2"/>
+<g transform="translate(102 219)">
+<path d="M-32 -17L-15 -34H31V31H-32Z" stroke="#245579" stroke-width="3" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-14" cy="-17" r="5" fill="#fff" stroke="#9d1c20" stroke-width="2.5"/>
+<path d="M-20 -2v20" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-14 -2v20" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-8 -2v20" stroke="#245579" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 -2v20" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M7 -2v20" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13 -2v20" stroke="#245579" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M20 -2v20" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="162" y="207" font-size="25" fill="#245579" font-weight="700" text-anchor="start">개별 픽업 식별</text>
+<text x="162" y="246" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">개체 번호와 로트 기록</text>
+<path d="M546 220H613" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M603 213l10 7l-10 7" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="625" y="152" width="620" height="136" rx="8" fill="#f3f7fb" stroke="#bed0df" stroke-width="2"/>
+<g transform="translate(703 219)">
+<rect x="-42" y="-31" width="84" height="60" rx="5" fill="#fff" stroke="#245579" stroke-width="3"/>
+<path d="M-32 0H32M0 -23V22" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-35 0C-20 -64 15 64 35 0" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="768" y="207" font-size="25" fill="#245579" font-weight="700" text-anchor="start">픽업 단품 재검</text>
+<text x="768" y="246" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">기준 부하와 동일한 가진 조건 적용</text>
+<path d="M935 288V322H335V354" stroke="#9d1c20" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M935 322V354" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="935" cy="322" r="5" fill="#27313a" stroke="none" stroke-width="0"/>
+<path d="M328 344l7 10l7 -10" stroke="#9d1c20" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M928 344l7 10l7 -10" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="35" y="364" width="590" height="159" rx="8" fill="#fbefee" stroke="none" stroke-width="0"/>
+<rect x="35" y="364" width="7" height="159" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<g transform="translate(99 445)">
+<path d="M-33 -16L0 -32L33 -16V20L0 35L-33 20ZM-33 -16L0 0L33 -16M0 0V35" stroke="#9d1c20" stroke-width="3" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="20" cy="15" r="17" fill="#9d1c20" stroke="#fff" stroke-width="2"/>
+<path d="M20 6V16" stroke="#fff" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="20" cy="23" r="2.3" fill="#fff" stroke="none" stroke-width="0"/>
+</g>
+<text x="165" y="406" font-size="25" fill="#9d1c20" font-weight="700" text-anchor="start">단품 검사에서 기준 이탈</text>
+<text x="165" y="448" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">해당 로트 격리</text>
+<text x="165" y="490" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">협력사와 원인 및 조치 검토</text>
+<rect x="655" y="364" width="590" height="159" rx="8" fill="#edf4fb" stroke="none" stroke-width="0"/>
+<rect x="655" y="364" width="7" height="159" rx="0" fill="#245579" stroke="none" stroke-width="0"/>
+<g transform="translate(719 444)">
+<path d="M-31 -30H28V-12M28 4V25H-31V-30" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-41" y="-14" width="20" height="26" rx="2" fill="#fff" stroke="#245579" stroke-width="3"/>
+<circle cx="28" cy="-12" r="4.5" fill="#fff" stroke="#245579" stroke-width="2.5"/>
+<circle cx="28" cy="4" r="4.5" fill="#fff" stroke="#245579" stroke-width="2.5"/>
+<path d="M28 -12L13 -2" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-9 17V-20M-15 -13L-9 -21L-3 -13M-15 10L-9 18L-3 10" stroke="#9d1c20" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="785" y="406" font-size="25" fill="#245579" font-weight="700" text-anchor="start">단품 검사에서 기준 충족</text>
+<text x="785" y="448" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">배선과 실제 부하 확인</text>
+<text x="785" y="490" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">픽업과 현 사이 거리 확인</text>
+<path d="M330 523V557H950V523M640 557v27" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="640" cy="557" r="4.5" fill="#245579" stroke="none" stroke-width="0"/>
+<path d="M633 574l7 10l7 -10" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="35" y="594" width="1210" height="110" rx="8" fill="#245579" stroke="none" stroke-width="0"/>
+<text x="640" y="639" font-size="28" fill="#fff" font-weight="700" text-anchor="middle">재검에서 기준을 충족할 때만 승인</text>
+<text x="640" y="679" font-size="22" fill="#fff" font-weight="400" text-anchor="middle">검사 조건이나 결과가 불확실하면 판정을 보류한다.</text>
+</svg>
