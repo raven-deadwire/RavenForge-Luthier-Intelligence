@@ -2,6 +2,26 @@
   "schemaVersion": 1,
   "articles": [
     {
+      "id": "L05",
+      "date": "2026-12-24",
+      "category": "liberal",
+      "ko": {
+        "title": "Craft, CNC and the Location of Judgment — 누가 중심선을 정하고, 가공을 멈추고, 다음 공정을 승인하는가?",
+        "excerpt": "트러스로드가 홈에 들어간다. 홈의 위치도 정확할까? 세 공방의 사례와 검사 기록 양식 제안을 통해 설계, 공작물 고정, CNC 가공, 최종 합격 판정에서 제작자가 어떤 판단을 내리는지 살펴본다.",
+        "link": "research/L05/ko.html"
+      },
+      "en": {
+        "title": "Craft, CNC and the Location of Judgment — Who sets the centreline, who can stop the cut, and who accepts the neck?",
+        "excerpt": "A truss rod fits. Is the channel in the right place? Three workshop accounts and a proposed inspection record trace how makers exercise judgment across design, workholding, CNC machining and final acceptance.",
+        "link": "research/L05/en.html"
+      },
+      "de": {
+        "title": "Craft, CNC and the Location of Judgment — Wer legt die Mittellinie fest, wer darf die Bearbeitung stoppen und wer nimmt den Hals ab?",
+        "excerpt": "Der Halsstab passt. Liegt die Nut auch an der richtigen Stelle? Drei Werkstattberichte und ein Vorschlag für ein Prüfprotokoll zeigen, wo beim Entwerfen, Aufspannen, CNC-Fräsen und Abnehmen eines Halses handwerkliches Urteilsvermögen gefragt ist.",
+        "link": "research/L05/de.html"
+      }
+    },
+    {
       "id": "NB01",
       "date": "2026-11-06",
       "category": "log",
