@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="1280" height="735" viewBox="0 0 1280 735" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, sans-serif">
+<title id="title">37인치라는 숫자로 어디까지 알 수 있을까?</title>
+<desc id="desc">최저음 현의 표기 스케일은 37인치다. 진동수와 선밀도가 같으면 이상적인 현의 정적 장력은 34인치보다 약 18.4% 높다. 저음 뮤트와 음의 선명도는 따로 시험하고 선호는 연주자에게 확인한다.</desc>
+<rect x="0" y="0" width="1280" height="735" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="35" y="24" width="7" height="24" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<text id="txt0" x="55" y="44" font-size="20" fill="#245579" font-weight="700" text-anchor="start">RAVENFORGE   /   L12   ·   사양 읽기</text>
+<text id="txt1" x="1245" y="44" font-size="20" fill="#435f73" font-weight="400" text-anchor="end">최저음 현의 스케일 · 가상 사례</text>
+<text id="txt2" x="35" y="101" font-size="37" fill="#27313a" font-weight="700" text-anchor="start">37인치라는 숫자로 어디까지 알 수 있을까?</text>
+<path d="M35 126H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt3" x="55" y="171" font-size="23" fill="#435f73" font-weight="700" text-anchor="start">판단의 근거</text>
+<text id="txt4" x="380" y="171" font-size="23" fill="#435f73" font-weight="700" text-anchor="start">말할 수 있는 범위</text>
+<text id="txt5" x="836" y="171" font-size="23" fill="#435f73" font-weight="700" text-anchor="start">더 필요한 정보</text>
+<rect x="35" y="193" width="1210" height="108" rx="6" fill="#f2f7fb" stroke="none" stroke-width="0"/>
+<rect x="35" y="193" width="319" height="108" rx="6" fill="#e5f0f8" stroke="none" stroke-width="0"/>
+<g transform="translate(91 248)">
+<rect x="-34" y="-13" width="68" height="31" rx="2" fill="#ffffff" stroke="#245579" stroke-width="3"/>
+<path d="M-27.2 -12v8" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-20.4 -12v15" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-13.600000000000001 -12v8" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-6.800000000000001 -12v15" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0.0 -12v8" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M6.799999999999997 -12v15" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13.600000000000001 -12v8" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M20.4 -12v15" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M27.199999999999996 -12v8" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-34 -26H34M-26 -32L-34 -26L-26 -20M26 -32L34 -26L26 -20" stroke="#9d1c20" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text id="txt6" x="147" y="256" font-size="23" fill="#245579" font-weight="700" text-anchor="start">사양표</text>
+<text id="txt7" x="380" y="237" font-size="27" fill="#27313a" font-weight="700" text-anchor="start">37인치</text>
+<text id="txt8" x="380" y="273" font-size="22" fill="#435f73" font-weight="400" text-anchor="start">최저음 현의 공칭 스케일</text>
+<path d="M812 211V283" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt9" x="836" y="256.0" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">도면에서 현별 스케일을 확인한다.</text>
+<rect x="35" y="307" width="1210" height="108" rx="6" fill="#f8fafc" stroke="none" stroke-width="0"/>
+<rect x="35" y="307" width="319" height="108" rx="6" fill="#e5f0f8" stroke="none" stroke-width="0"/>
+<g transform="translate(91 362)">
+<path d="M-29 -16V18M29 -16V18" stroke="#245579" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-31 0H31" stroke="#9d1c20" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-29 0Q0 -38 29 0" stroke="#245579" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M-7 17H-29M-21 10L-29 17L-21 24M7 17H29M21 10L29 17L21 24" stroke="#9d1c20" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text id="txt10" x="147" y="370" font-size="23" fill="#245579" font-weight="700" text-anchor="start">물리 모형</text>
+<text id="txt11" x="380" y="351" font-size="27" fill="#27313a" font-weight="700" text-anchor="start">장력 약 +18.4%</text>
+<text id="txt12" x="380" y="387" font-size="22" fill="#435f73" font-weight="400" text-anchor="start">34인치 대비 정적 장력 변화</text>
+<path d="M812 325V397" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt13" x="836" y="353.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">이상적인 현으로 가정하고</text>
+<text id="txt14" x="836" y="386.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">진동수와 선밀도를 고정한다.</text>
+<rect x="35" y="421" width="1210" height="108" rx="6" fill="#f2f7fb" stroke="none" stroke-width="0"/>
+<rect x="35" y="421" width="319" height="108" rx="6" fill="#e5f0f8" stroke="none" stroke-width="0"/>
+<g transform="translate(91 476)">
+<path d="M-34 0h2q3 -14 6 0t5 0t6 0h1" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M14 0h2q3 -14 6 0t5 0t6 0h1" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-11 0H11" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-6 -20V20M6 -20V20" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text id="txt15" x="147" y="484" font-size="23" fill="#245579" font-weight="700" text-anchor="start">연주 과제</text>
+<text id="txt16" x="380" y="465" font-size="27" fill="#27313a" font-weight="700" text-anchor="start">저음이 또렷한가?</text>
+<text id="txt17" x="380" y="501" font-size="22" fill="#435f73" font-weight="400" text-anchor="start">뮤트와 음의 선명도는 따로 평가</text>
+<path d="M812 439V511" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt18" x="836" y="467.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">같은 구절로 두 항목을</text>
+<text id="txt19" x="836" y="500.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">각각 시험한다.</text>
+<rect x="35" y="535" width="1210" height="108" rx="6" fill="#f8fafc" stroke="none" stroke-width="0"/>
+<rect x="35" y="535" width="319" height="108" rx="6" fill="#e5f0f8" stroke="none" stroke-width="0"/>
+<g transform="translate(91 590)">
+<path d="M-22 -25H22Q32 -25 32 -15V11Q32 20 22 20H0L-15 32V20H-22Q-32 20 -32 11V-15Q-32 -25 -22 -25Z" stroke="#245579" stroke-width="3" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-14" cy="-2" r="3.8" fill="#245579" stroke="none" stroke-width="0"/>
+<circle cx="0" cy="-2" r="3.8" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<circle cx="14" cy="-2" r="3.8" fill="#245579" stroke="none" stroke-width="0"/>
+</g>
+<text id="txt20" x="147" y="598" font-size="23" fill="#245579" font-weight="700" text-anchor="start">연주자 선호</text>
+<text id="txt21" x="380" y="579" font-size="27" fill="#27313a" font-weight="700" text-anchor="start">어느 쪽이 더 좋은가?</text>
+<text id="txt22" x="380" y="615" font-size="22" fill="#435f73" font-weight="400" text-anchor="start">선호는 미확인</text>
+<path d="M812 553V625" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt23" x="836" y="581.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">두 악기를 직접 연주한 뒤</text>
+<text id="txt24" x="836" y="614.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">선택과 이유를 기록한다.</text>
+<path d="M35 665H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt25" x="35" y="706" font-size="23" fill="#245579" font-weight="700" text-anchor="start">숫자를 해석할 때마다 그 판단에 필요한 근거도 함께 확인한다.</text>
+</svg>

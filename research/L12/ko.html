@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 — Against the Fetish of Specification — 사양표의 숫자로 연주자는 어디까지 예측할 수 있을까? · RavenForge</title><meta name="description" content="두 베이스 설명서가 고음현 높이를 똑같이 2.0 mm로 제시한다. 그런데 자를 대는 프렛이 다르다. L12에서는 낮은 A음부터 픽업 출력까지, 사양표의 수치가 어떻게 제품의 장점을 내세우는 문구가 되는지 살펴보고 연주자가 귀와 손으로 느끼는 차이를 검증할 방법을 제안한다.">
+<link rel="canonical" href="https://raven-deadwire.github.io/RavenForge-Luthier-Intelligence/research/L12/ko.html">
+<link rel="alternate" hreflang="ko" href="https://raven-deadwire.github.io/RavenForge-Luthier-Intelligence/research/L12/ko.html">
+<link rel="alternate" hreflang="en" href="https://raven-deadwire.github.io/RavenForge-Luthier-Intelligence/research/L12/en.html">
+<link rel="alternate" hreflang="de" href="https://raven-deadwire.github.io/RavenForge-Luthier-Intelligence/research/L12/de.html">
+<link rel="alternate" hreflang="x-default" href="https://raven-deadwire.github.io/RavenForge-Luthier-Intelligence/research/L12/en.html">
+<link rel="stylesheet" href="l12.css"></head><body><main id="top">
+<div class="top"><div><div class="brand">RAVENFORGE</div><p class="kicker">인문 연구일지 — L12</p></div>
+<nav class="langs" aria-label="언어">
+<a lang="ko" hreflang="ko" href="ko.html" aria-current="page">KO</a>
+<a lang="en" hreflang="en" href="en.html">EN</a>
+<a lang="de" hreflang="de" href="de.html">DE</a>
+</nav></div>
+<h1 lang="en">L12 — Against the Fetish of Specification</h1><p class="sub">사양표의 숫자로 연주자는 어디까지 예측할 수 있을까?</p>
+<p class="date"><time datetime="2026-12-24">2026-12-24</time> · v1.0 · 문헌 검토와 계산 사례 · 공방 실증 시험 전</p>
+<div class="purpose"><strong>문서 목적</strong>제품 설명서에 실린 사양 하나를 작업대와 연주 현장까지 따라가 본다. 단계마다 누가 비교 기준을 정했는지, 어떤 조건을 일정하게 유지해야 하는지, 무엇을 관찰하면 판단이 달라지는지 살펴본다.</div>
+<div class="table-wrap"><table class="meta" aria-label="인문 연구일지"><tbody><tr><th scope="row">코드</th><td>L12 — Against the Fetish of Specification</td></tr><tr><th scope="row">핵심 주제</th><td>수량화 · 비교 · 청취 · 연주자의 판단</td></tr><tr><th scope="row">근거</th><td>사회 이론, 측정학, 제조사 문서와 악기·연주 평가에 관한 실증 연구 세 편</td></tr><tr><th scope="row">적용 범위</th><td>베이스 셋업, 저음현 장력, 픽업 출력과 제품 소개 문구</td></tr><tr><th scope="row">선행 연구</th><td>B07 · B02 · L13 · A04</td></tr><tr><th scope="row">후속 연구</th><td>B01 — Neck Joint Load Paths and Mechanical Coupling</td></tr><tr><th scope="row">상태</th><td>문헌 검토와 계산 사례 · 공방 실증 시험 전</td></tr><tr><th scope="row">발행일 / 판본</th><td>2026-12-24 / v1.0</td></tr></tbody></table></div>
+<aside class="box"><strong>RavenForge의 입장</strong>유용한 사양은 다른 사람도 그 설명이 맞는지 확인할 수 있게 해 준다. 시험 조건은 독자가 짐작해야 하는데 제작자가 결론까지 미리 내려 놓으면 문제가 생긴다. 숫자와 함께 그 값을 어떻게 얻었는지 밝히고, 연주자가 다른 판단을 내릴 여지를 남겨 두자.</aside>
+<details><summary>목차</summary><ol>
+<li><a href="#s1">같은 2.0 mm, 어느 프렛에서 잴까?</a></li>
+<li><a href="#s2">제목에서 말하는 ‘물신화’란 무엇인가</a></li>
+<li><a href="#s3">공통의 척도는 누가 정했을까?</a></li>
+<li><a href="#s4">37인치로 예측할 수 있는 것</a></li>
+<li><a href="#s5">튜닝을 바꾸면 결과가 뒤집힌다</a></li>
+<li><a href="#s6">게이지가 .105로 같은 두 현</a></li>
+<li><a href="#s7">직류 저항 순서와 출력 순서가 뒤집히는 두 픽업</a></li>
+<li><a href="#s8">악기를 고르는 일과 제작 시기를 맞히는 일</a></li>
+<li><a href="#s9">블라인드 기타 시험에도 남는 변수</a></li>
+<li><a href="#s10">같은 녹음에 다른 소개를 붙이면 어떻게 될까?</a></li>
+<li><a href="#s11">가중 점수에 숨어 있는 결정</a></li>
+<li><a href="#s12">낮은 A음에 관한 한 문장을 세 가지 시험으로 나누기</a></li>
+<li><a href="#s13">서로 다른 판단을 그대로 남기는 기록지</a></li>
+<li><a href="#s14">제품 소개 문구에 담을 수 있는 것</a></li>
+<li><a href="#s15">사양으로 결정을 내릴 수 있는 경우</a></li>
+<li><a href="#s16">넥 접합부에서 이어지는 질문</a></li>
+</ol></details>
+<section id="s1"><h2>1. 같은 2.0 mm, 어느 프렛에서 잴까?</h2>
+<p>베이스를 수리점에 가져가 고음현 높이를 2.0 mm로 맞춰 달라고 한다. 수리 기사가 자를 꺼내며 몇 번째 프렛을 기준으로 하느냐고 묻는다. 두 사람 모두 설명서를 꼼꼼히 읽었을 수 있다.</p>
+<p>Fender의 베이스 셋업 지침은 지판 곡률 반경이 9.5~12인치일 때 고음현 쪽 2.0 mm, 저음현 쪽 2.4 mm를 제시한다. 17프렛 꼭대기에서 현 밑면까지의 거리다 <a href="#ref-1">[1]</a>. 2007년 Ibanez 일렉트릭 베이스 설명서는 12프렛을 기준으로 각각 2.0 mm와 2.5 mm를 제시한다 <a href="#ref-2">[2]</a>. 두 지침은 셋업의 출발점이다. 저음현 쪽 수치끼리 빼 봐도 어느 베이스의 현이 더 낮게 세팅됐는지는 알 수 없다.</p>
+<p>측정학에서는 측정하려는 양을 ‘측정량’이라고 한다. 무엇을 측정하는지 정의할 때는 그 값에 영향을 주는 대상의 상태까지 명시한다 <a href="#ref-3">[3]</a>. 새들을 조정하기 전에 어느 현과 프렛을 기준으로 삼을지, 튜닝과 넥 릴리프, 연주 자세를 어떻게 할지 합의한다. 같은 베이스에서 두 프렛의 현 높이를 각각 재고 두 값 모두 기록해 둔다. 사양표 한 칸에 담으며 놓쳤던 차이를 이렇게 간단히 되살릴 수 있다.</p>
+<figure><div class="wide"><a href="../../assets/works/gramr/timber-and-spec-sheet.webp" title="원본 크기로 보기"><img src="../../assets/works/gramr/timber-and-spec-sheet.webp" alt="RavenForge GRAMR 제작용 목재와 그 옆에 펼쳐 놓은 사양표 인쇄물" width="1600" height="739" loading="lazy" decoding="async"></a></div><figcaption><b>사진 1.</b> GRAMR 제작에 쓸 목재 옆에 사양표를 놓았다. 제작자는 도면을 보고 어디를 가공할지 정할 수 있다. 완성된 넥이 손에 어떻게 감기는지는 연주자가 직접 쥐어 봐야 안다.</figcaption></figure>
+</section>
+<section id="s2"><h2>2. 제목에서 말하는 ‘물신화’란 무엇인가</h2>
+<p>마르크스는 『자본론』에서 생산자 사이의 사회적 관계가 사물 사이의 관계처럼 보이는 과정을 설명한다 <a href="#ref-4">[4]</a>. 이 글의 제목은 그 문제의식을 비유로 빌렸다. 마르크스가 분석한 대상은 노동과 교환이었다. 여기서는 사람이 내린 판단이 어떻게 처음부터 악기에 깃들어 있던 속성처럼 보이게 되는지 묻는다.</p>
+<p>낮은 현 높이 옆에 붙은 ‘빠른 연주감’이라는 표현을 생각해 보자. 누군가 기준 프렛을 골랐고 어느 정도의 버징까지 허용할지 정했으며 특정한 세기로 현을 튕기는 연주자를 떠올렸다. 인쇄된 숫자는 남고, 그 결정을 내린 사람과 선택 과정은 보이지 않는다. 현을 더 세게 치는 연주자가 같은 폭의 강약 표현을 하려면 현과 프렛 사이에 여유가 더 필요할 수 있다. 첫 번째 셋업이 더 빠르다고 적는 순간, 누군가의 선호가 자의 눈금에 들어간다.</p>
+</section>
+<section id="s3"><h2>3. 공통의 척도는 누가 정했을까?</h2>
+<p>에스펠런드와 스티븐스는 성격이 서로 다른 대상을 공통의 척도로 바꾸어 비교하는 과정을 ‘통약화(commensuration)’라고 부른다 <a href="#ref-5">[5]</a>. 포터는 숫자로 명시한 규칙이 왜 판단을 공정해 보이게 하는지 설명한다 <a href="#ref-6">[6]</a>. 수리점에서는 이런 규칙이 유용하다. 다른 수리 기사가 고객을 몰라도 앞사람이 잰 값을 확인할 수 있다.</p>
+<p>구매자가 긴 스케일, 가벼운 바디, 높은 출력에 각각 점수를 매겨 모두 더하면 그 합계에 같은 신뢰를 주기는 어려워진다. 합산에는 한 항목의 이점으로 다른 항목의 손해를 메울 수 있다는 가정이 들어 있다. 한 세트를 연주하는 동안 첫 프렛에 손을 뻗기가 불편하다면, 출력이 몇 밀리볼트 더 높아야 그 불편을 감수할 만할까?</p>
+<p>B02에서는 음악적으로 무엇을 표현하려는지부터 묻고 그에 맞는 사양을 정해 갔다. 이번에는 거꾸로 가 보자. 서로 다른 의도에서 같은 치수가 나올 수 있다. 숫자만으로는 제작자가 어떤 연주를 염두에 두었는지 알아내기 어렵다.</p>
+<figure><a href="fig/claim-ko.svg" class="diagram"><img src="fig/claim-ko.svg" alt="최저음 현의 표기 스케일은 37인치다. 진동수와 선밀도가 같으면 이상적인 현의 정적 장력은 34인치보다 약 18.4% 높다. 저음 뮤트와 음의 선명도는 따로 시험하고 선호는 연주자에게 확인한다." width="1280" height="735" loading="lazy"></a><figcaption><b>그림 1 · 인포그래픽.</b> 위에서부터 네 문장을 읽어 보자. 첫 번째는 치수이고 두 번째는 물리 모형을 적용해야 얻을 수 있는 값이다. 마지막 두 질문에는 실제 연주에서 관찰한 결과가 필요하다. <a class="zoom" href="fig/claim-ko.svg">원본 크기로 보기</a></figcaption></figure>
+</section>
+<section id="s4"><h2>4. 37인치로 예측할 수 있는 것</h2>
+<p>L13에서는 악기가 연주자의 동작에 어떤 영향을 주는지 살펴봤다. 그때 다룬 긴 스케일 사례로 돌아가 질문을 좁혀 보자. 최저음 현의 음높이를 그대로 두고 길이를 34인치에서 37인치로 늘리면 정적 장력은 얼마나 달라질까?</p>
+<p>굽힘 강성을 무시한 이상적인 현의 장력은 T = μ(2Lf)²이다. T는 장력(N), μ는 단위 길이당 질량인 선밀도(kg/m), L은 현의 진동 길이(m), f는 진동수(Hz)다 <a href="#ref-7">[7]</a>. 이 예에서는 개방현의 진동 길이를 공칭 스케일로 근사한다. 실제 악기라면 인토네이션을 맞춘 뒤 현이 양쪽에서 지지되는 두 지점 사이의 거리를 확인한다.</p>
+<p>μ와 f를 고정하면 장력비는 (37/34)² ≈ 1.184이다. 이 모형에서는 장력이 약 18.4% 증가한다. 식에는 연주자가 음을 얼마나 빨리 끊을 수 있는지, 믹스에서 다음 음의 어택이 얼마나 또렷하게 들리는지를 나타내는 변수가 없다.</p>
+<figure><a href="fig/tension-ko.svg" class="diagram"><img src="fig/tension-ko.svg" alt="진동수와 선밀도가 같은 이상적인 현의 정적 장력을 계산했다. 34인치를 100.0%로 두면 35인치 106.0%, 36인치 112.1%, 37인치 118.4%다." width="1280" height="675" loading="lazy"></a><figcaption><b>그림 2 · 인포그래픽.</b> 각 막대는 음높이와 선밀도를 같게 두고 34인치에서의 장력과 비교한 값이다. 본문에서 낮은 A음으로 튜닝을 바꿔 계산한 사례는 비교 조건이 다르다. <a class="zoom" href="fig/tension-ko.svg">원본 크기로 보기</a></figcaption></figure>
+</section>
+<section id="s5"><h2>5. 튜닝을 바꾸면 결과가 뒤집힌다</h2>
+<p>스케일이 긴 베이스로 옮기는 연주자는 최저음도 로우 B에서 드롭 A로 바꿀 수 있다. 그러면 질문이 달라진다. 12평균율에서 B0를 온음만큼 내려 A0로 맞추면 진동수는 원래 값의 2^(−2/12)배가 된다 <a href="#ref-8">[8]</a>. 장력 식에서는 진동수도 제곱한다.</p>
+<p>선밀도는 그대로 둔다. 34인치의 B0를 기준으로 37인치의 A0를 비교하면 장력비는 (37/34)² × 2^(−4/12) ≈ 0.940이다. 이번에는 정적 장력이 약 6.0% 줄어든다. 두 악기를 모두 A0에 맞춰 비교하면 다시 18.4% 증가한다. 기준음을 밝히면 두 답 모두 쓸모가 있다.</p>
+<p>새 악기의 A0에서 기존 B0의 장력을 유지하는 것이 설계 목표라면, 이 모형으로 계산한 선밀도는 기존 현의 1/0.940 ≈ 1.064배다. 그래서 제작자는 현의 구조를 찾아봐야 한다. 계산만으로 현의 지름을 정하거나 현이 너트를 지난 뒤부터 가늘어지는지까지 알 수는 없다.</p>
+<div class="table-wrap"><table class="decisions" aria-label="튜닝을 바꾸면 결과가 뒤집힌다"><thead><tr><th scope="col">현의 진동 길이와 음높이</th><th scope="col">상대 선밀도</th><th scope="col">상대 정적 장력</th></tr></thead><tbody><tr><th scope="row">34″ · B0 기준</th><td>1.000</td><td>100.0%</td></tr><tr><th scope="row">37″ · B0</th><td>1.000</td><td>118.4%</td></tr><tr><th scope="row">37″ · A0</th><td>1.000</td><td>94.0%</td></tr><tr><th scope="row">37″ · A0에서 기준 장력 유지</th><td>약 1.064</td><td>약 100.0%</td></tr></tbody></table></div>
+</section>
+<section id="s6"><h2>6. 게이지가 .105로 같은 두 현</h2>
+<p>GHS Bass Boomers 표에서 DYB105의 단위 길이당 중량은 0.00207884 lb/in, DYB105X는 0.00214494 lb/in이다. E1 열에 적힌 장력은 각각 42.2 lbf와 43.6 lbf다 <a href="#ref-9">[9]</a>. 두 현의 게이지가 .105로 같아도 단위 길이당 질량은 다르다. 표 머리의 37.25인치와 38인치는 권선 길이다. 둘 중 어느 쪽이든 진동 길이 자리에 넣으면 계산 결과가 달라진다.</p>
+<p>이 표는 좋은 사양이 어떤 일을 해 주는지 보여 준다. 게이지만 보면 같아 보이는 두 후보를 구분할 수 있다. 작업지시서에는 현의 정확한 품번, 권선이 끝나는 지점, 계산에 쓴 길이를 남긴다. 현을 눌러 짚는 데 드는 힘과 벤딩 후 음정이 돌아오는 정도는 조립한 악기에서 확인한다.</p>
+<figure><div class="pair"><a href="../../assets/works/gramr/slotted-fingerboard.webp" title="원본 크기로 보기"><img src="../../assets/works/gramr/slotted-fingerboard.webp" alt="프렛 홈을 막 가공한 GRAMR 지판재" width="739" height="1600" loading="lazy" decoding="async"></a><a href="../../assets/works/work-01.webp" title="원본 크기로 보기"><img src="../../assets/works/work-01.webp" alt="공방에 나란히 걸린 일렉트릭 베이스 두 대" width="850" height="1512" loading="lazy" decoding="async"></a></div><figcaption><b>사진 2.</b> 왼쪽은 프렛 홈을 가공한 GRAMR 지판, 오른쪽은 수리 기록에 남은 베이스 두 대다. 홈을 보면 프렛이 들어갈 위치를 알 수 있다. 현 높이를 재려면 프렛과 현을 장착하고 악기의 상태를 정한 뒤 프렛 꼭대기를 기준으로 삼아야 한다. 두 사진은 서로 다른 작업을 기록한 것이다.</figcaption></figure>
+</section>
+<section id="s7"><h2>7. 직류 저항 순서와 출력 순서가 뒤집히는 두 픽업</h2>
+<p>B07에서 다룬 사례에서는 두 픽업을 함께 켰을 때 음량이 줄었다. 이제 출력을 높여 달라는 주문을 받고 구매 담당자가 교체 후보를 직류 저항 순으로 정렬했다고 하자. 한 제조사의 P형 픽업 두 모델을 보면 이 방법이 왜 빗나갈 수 있는지 알 수 있다.</p>
+<p>DiMarzio는 Sixties P의 사양을 13.76 kΩ, 162 mV <a href="#ref-10">[10]</a>, Relentless P의 사양을 11.74 kΩ, 178 mV로 제시한다 <a href="#ref-11">[11]</a>. 두 모델의 저항 순위와 출력 순위가 반대다. DiMarzio는 저항으로 권선 상태를 확인하며 출력 수치는 자사 제품끼리 상대 비교할 때 쓰는 값이라고 설명한다 <a href="#ref-12">[12]</a>. 이 카탈로그 수치로 출력 차이의 원인이나 특정 베이스에 장착했을 때의 실제 출력 전압까지 알 수는 없다.</p>
+<p>버퍼를 거치지 않는 패시브 픽업에서는 케이블 정전용량과 저항성 부하가 출력에서 관찰되는 공진에 영향을 준다 <a href="#ref-13">[13]</a>. 컨트롤 설정, 입력 임피던스, 케이블과 픽업 높이를 기록한다. 두 픽업을 함께 켰을 때만 음량이 줄어든다면 부품을 사기 전에 두 픽업의 상대 극성과 전환 회로부터 점검한다. 개별 부품의 사양만으로는 이 조합에서 나타난 증상을 진단하기 어렵다.</p>
+<div class="table-wrap"><table class="decisions" aria-label="직류 저항 순서와 출력 순서가 뒤집히는 두 픽업"><thead><tr><th scope="col">DiMarzio 모델</th><th scope="col">직류 저항</th><th scope="col">제조사 표기 출력</th></tr></thead><tbody><tr><th scope="row">Sixties P</th><td>13.76 kΩ</td><td>162 mV</td></tr><tr><th scope="row">Relentless P</th><td>11.74 kΩ</td><td>178 mV</td></tr></tbody></table></div>
+</section>
+<section id="s8"><h2>8. 악기를 고르는 일과 제작 시기를 맞히는 일</h2>
+<p>프리츠(Fritz)와 동료들은 독주자 10명에게 이중 블라인드 조건에서 오래된 이탈리아 바이올린 여섯 대와 새 바이올린 여섯 대를 평가하게 했다. 순회공연을 떠난다고 가정하고 자기 악기를 대신할 바이올린을 고르게 하자 여섯 명이 새 바이올린을 택했다 <a href="#ref-14">[14]</a>. 어느 악기를 택할지와 그 악기의 제작 시기를 구별할 수 있는지는 따로 시험했다.</p>
+<p>논문의 수치도 직접 대조해 볼 만하다. 7228쪽 본문에는 제작 시기 판정에서 정답 31건, 오답 33건으로 적혀 있다. 7227쪽 표 2의 각 행을 합산하면 정답 33건, 오답 31건이며 보충 자료의 통계 분석도 이 합계와 같다. 두 집계 모두 전체 69건 중 다섯 건은 신구를 판정하기 어려운 응답으로 분류했다. 이 차이를 확인할 수 있도록 두 기록을 모두 남기고 단일 정답률은 제시하지 않는다.</p>
+<p>저자들은 이 과제에서 연주자들이 제작 시기를 신뢰할 만한 수준으로 구별한다는 근거를 찾지 못했다. 음악가는 언제 만든 악기인지 확신하지 못해도 자신이 쓸 악기를 분명히 선택할 수 있다. 독주자 열 명이 바이올린 열두 대 중에서 고른 결과로 특정 연주자가 어떤 베이스를 선호할지 정할 수는 없다.</p>
+</section>
+<section id="s9"><h2>9. 블라인드 기타 시험에도 남는 변수</h2>
+<p>카르카뇨(Carcagno)와 동료들은 같은 설계를 바탕으로 뒷판과 측판의 수종을 달리해 만든 스틸 스트링 어쿠스틱 기타 여섯 대를 연구했다 <a href="#ref-15">[15]</a>. 제작자는 목재에 맞춰 판 두께를 조절했고, 수종별로 기타를 한 대씩 만들었다. 실제 제작 관행을 반영한 설계인 만큼 개별 기타 사이의 여러 차이에서 수종의 영향만 분리하기는 어렵다.</p>
+<p>시각 단서를 제한했을 때 기타 연주자 52명이 매긴 전반적인 음질의 평균 점수는 악기별로 비슷했다. 별도의 연주 시험에서는 기타 연주자 31명에게 X가 앞서 A로 연주한 기타인지 B로 연주한 기타인지 맞히게 했다. 이 시험에는 여섯 대 중 세 대를 썼다. 구별 능력은 낮았지만 무작위로 답할 때보다는 높았다. 연구진이 보고한 민감도 지표 d′의 95% 베이지안 신용구간은 0.21~0.80이었다.</p>
+<p>작은 차이를 구별하면서도 두 악기에 비슷한 점수를 줄 수 있다. 울림판을 바꾸거나 다른 제작자가 만들면 결과가 어떨지, 솔리드 바디 일렉트릭 베이스에서도 같은 결과가 나올지는 이 연구로 알 수 없다. 사양표에 적힌 수종 이름 하나로 그 비교를 대신할 수는 없다.</p>
+</section>
+<section id="s10"><h2>10. 같은 녹음에 다른 소개를 붙이면 어떻게 될까?</h2>
+<p>아이도안(Aydogan)과 동료들은 정규 음악 교육을 받지 않은 청취자 20명에게 피아노 연주 녹음 여덟 쌍을 들려줬다. 각 쌍을 다시 들려줄 때는 두 녹음에 붙인 ‘전문 연주자’와 ‘학생’이라는 소개를 서로 바꿨다. 같은 녹음에 대해 청취자가 느낀 즐거움은 7점 척도에서 전문 연주자로 소개했을 때 평균 4.74점, 학생으로 소개했을 때 4.48점이었다 <a href="#ref-16">[16]</a>. 이후 정정 공지에서 바로잡은 항목은 그림 2b와 2d의 표기다. 여기서 인용한 청취 평가 결과는 그림 1B에 실려 있다 <a href="#ref-17">[17]</a>.</p>
+<p>이 실험에서 바꾼 것은 청취자에게 제공한 정보다. 가격표나 픽업 브랜드, 수종 이름이 평가에 미치는 영향의 크기까지 추정할 수는 없다. 공방에서는 부품 목록을 보여 주기 전에 먼저 소리를 묘사해 달라고 해 볼 수 있다. 목록을 공개한 뒤 한 번 더 묻고 두 답변을 모두 남긴다.</p>
+<p>연주자에게는 누가 베이스를 만들었는지, 목재가 어디서 왔는지, 가까운 곳에서 수리받을 수 있는지가 중요할 수 있다. 주문서에 그런 이유를 적을 자리도 마련하자. 블라인드 청취 시험에서는 그 구매 결정에 핵심이 되는 정보를 의도적으로 가리게 된다.</p>
+</section>
+<section id="s11"><h2>11. 가중 점수에 숨어 있는 결정</h2>
+<p>시제품 두 대를 0점에서 10점 사이로 평가한다고 하자. A는 저음의 선명도 9점, 손을 뻗기 편한 정도 5점이다. B는 각각 7점과 8점이다. 설명을 위해 만든 가상 점수다. 계산할 때만 각 척도의 점수 간격이 일정하고 두 항목을 합산할 수 있다고 가정한다.</p>
+<p>저음의 선명도에 70%, 손을 뻗기 편한 정도에 30%의 가중치를 주면 A는 7.8점, B는 7.3점이다. 가중치를 똑같이 주면 A는 7.0점, B는 7.5점이다. 저음의 선명도에 주는 가중치가 60%일 때 두 악기가 동점이다. 악기는 그대로인데 순위가 뒤집혔다.</p>
+<p>연주자가 결과를 보기 전에 손을 뻗기 편한 정도가 최소 6점은 돼야 한다고 정했다면, 어느 쪽으로 가중치를 줘도 A는 탈락한다. 공방은 연주자가 양보할 수 없는 요건을 먼저 확인하고 남은 항목에서 무엇을 얼마나 조정할 수 있을지 논의해야 한다. 아래 표는 같은 평가 결과를 세 가지 규칙으로 해석한 사례다.</p>
+<div class="table-wrap"><table class="decisions" aria-label="가중 점수에 숨어 있는 결정"><thead><tr><th scope="col">판정 규칙</th><th scope="col">A</th><th scope="col">B</th><th scope="col">결과</th></tr></thead><tbody><tr><th scope="row">저음 선명도 70%, 손을 뻗기 편한 정도 30%</th><td>7.8</td><td>7.3</td><td>A가 앞선다</td></tr><tr><th scope="row">저음 선명도 50%, 손을 뻗기 편한 정도 50%</th><td>7.0</td><td>7.5</td><td>B가 앞선다</td></tr><tr><th scope="row">손을 뻗기 편한 정도 최소 6점</th><td>5</td><td>8</td><td>B만 통과</td></tr></tbody></table></div>
+</section>
+<section id="s12"><h2>12. 낮은 A음에 관한 한 문장을 세 가지 시험으로 나누기</h2>
+<p>연주자가 최저음 A 개방현을 뮤팅한 뒤 다음 음의 어택이 더 잘 들린다고 말한다고 하자. 혼자 연주할 때인지, 다른 악기와 함께 연주할 때인지, 현을 어느 정도 세게 칠 때인지 묻는다. 낮은 음을 내고 의도적으로 끊은 뒤 다음 음을 치는 동작을 반복하는 짧은 과제를 함께 정한다. 시험 내내 같은 과제를 쓴다.</p>
+<p>전기 출력을 비교하려면 가진 조건, 측정 지점, 입력 게인과 부하를 고정한다. 레벨을 조정하기 전에 전압과 측정 시간 구간을 기록한다. 청취용으로는 선정한 녹음을 복사해 미리 밝힌 방법으로 재생 레벨을 맞추고 조정량을 기록한다. 블라인드 ABX 비교에서는 무작위로 배정된 X가 A와 B 중 어느 쪽과 같은지 청취자가 맞힌다 <a href="#ref-18">[18]</a>. 시행 횟수와 판정 규칙을 미리 정하고 정답 수와 전체 시도 수를 함께 보고한다. 두 녹음에서 연주 자체가 다르면 결과는 해당 녹음끼리의 비교에 한정되며 스케일 길이의 영향만 분리할 수 없다.</p>
+<p>실연 선호를 비교할 때는 두 악기에 익숙해질 시간을 똑같이 주고, 여러 회차에 걸쳐 A를 먼저 연주하는 순서와 B를 먼저 연주하는 순서를 같은 횟수로 배정한다. 음을 끊은 뒤 원치 않는 울림이 남는지 기록하고, 어느 쪽도 선호하지 않는다는 응답까지 포함해 선택과 이유를 묻는다. 로고를 가려도 프렛 간격의 차이는 손에 느껴진다. 연주자가 어떤 단서를 알아챘는지도 남긴다. 여기까지는 시험 절차 제안이다.</p>
+<figure><a href="fig/test-ko.svg" class="diagram"><img src="fig/test-ko.svg" alt="출력은 입력 게인과 가진 조건을 고정해 전압으로 측정한다. 청취 시험에서는 같은 두 녹음의 음량을 맞춘 뒤 무작위 블라인드 ABX 정답 수와 시도 수를 기록한다. 연주 시험에서는 같은 과제를 AB와 BA 순서로 균형 있게 제시하고 선호와 이유를 묻는다." width="1280" height="740" loading="lazy"></a><figcaption><b>그림 3 · 인포그래픽.</b> 게인을 정하기 전에 무엇을 확인하려는지부터 정한다. 가운데 청취 시험에서는 재생 레벨을 맞추는 편이 유용하다. 첫 번째 시험에서 레벨을 맞추면 정작 측정하려던 출력 차이가 사라진다. <a class="zoom" href="fig/test-ko.svg">원본 크기로 보기</a></figcaption></figure>
+</section>
+<section id="s13"><h2>13. 서로 다른 판단을 그대로 남기는 기록지</h2>
+<p>비교 한 건마다 식별번호를 부여한다. 악기, 시행 회차, 질문이 달라질 때마다 새 행에 적는다. 원본 파일과 재생 레벨 조정량을 모두 보존한다. 응답을 확정할 때까지 청취자에게 무작위 배정표를 공개하지 않는다. 관찰값이 없으면 ‘미확인’이나 ‘미실시’로 기록한다.</p>
+<p>연주자가 직접 연주할 때는 일관되게 B를 선호하지만 녹음으로는 B를 가려내지 못했다면 두 결과를 모두 남긴다. 다음에 살필 항목은 손을 뻗기 편한 정도나 뮤팅일 수 있다. 레벨을 맞춘 뒤 유일하게 느꼈던 차이가 사라진다면, 첫인상이 음량 때문이었다고 결론짓기 전에 다른 녹음 한 쌍으로 비교를 반복한다.</p>
+<p>결과를 연주자에게 돌려줄 때는 연주자가 이의를 제기할 수 있을 만큼 구체적인 문장으로 쓴다. 어떤 과제를 수행했고 무엇을 바꿨으며 무엇을 일정하게 유지했는지 밝힌다. 결론이 악기와 녹음, 직접 연주한 사람 중 어디에 해당하는지도 명시한다.</p>
+<a class="download" href="L12-record-ko.csv" download>비교 기록지 빈 양식 내려받기(CSV)</a><p class="tip">관찰 한 건을 한 행에 적는다. 청취자용 사본에는 식별 코드만 쓰고 시험을 마친 뒤 어떤 악기였는지 공개한다. CSV에는 열 제목만 들어 있으며 예시 결과는 비워 두었다.</p>
+</section>
+<section id="s14"><h2>14. 제품 소개 문구에 담을 수 있는 것</h2>
+<p>37인치 스케일이라 낮은 A음이 더 선명하다고 약속하는 제품 소개 초안을 생각해 보자. 도면을 확인하면 해당 현의 공칭 길이를 공개할 수 있다. 장력 비교에는 가정한 튜닝과 현의 조건을 나란히 적는다. 믹스에서 음의 윤곽이 또렷하다는 설명에는 그 연주 과제에서 얻은 근거가 필요하다.</p>
+<p>아래 예시는 제품 소개 문구를 다듬기 위한 제안이다. RavenForge 양산 모델의 실제 구성과 성능 측정 결과는 이 예시의 범위에서 제외했다. 고객이 자신의 셋업과 대조해 어떤 조건이 다르면 이 비교를 적용하기 어려운지 찾을 수 있어야 한다.</p>
+<div class="table-wrap"><table class="decisions" aria-label="제품 소개 문구에 담을 수 있는 것"><thead><tr><th scope="col">초안 문구</th><th scope="col">표기할 수 있는 내용</th><th scope="col">추가로 확인할 사항</th></tr></thead><tbody><tr><th scope="row">낮은 현 높이</th><td>기록된 셋업에서 고음현 쪽 2.0 mm. 기준 프렛을 함께 표시한다.</td><td>연주자가 현을 치는 세기에 따른 버징과 강약 표현의 범위</td></tr><tr><th scope="row">더 탄탄한 낮은 A음</th><td>공칭 스케일, 현 품번과 튜닝을 밝힌다. 필요하면 조건을 명시한 장력비를 덧붙인다.</td><td>실제 연주에서의 뮤팅, 현을 짚는 데 드는 힘과 음의 선명도</td></tr><tr><th scope="row">더 높은 출력</th><td>비교 대상과 제조사 표기 출력을 밝히거나 전압과 측정 방법을 함께 제시한다.</td><td>장착 후 신호 레벨, 귀로 느끼는 음량과 선호</td></tr></tbody></table></div>
+</section>
+<section id="s15"><h2>15. 사양으로 결정을 내릴 수 있는 경우</h2>
+<p>교체할 현의 굵은 권선부가 예정된 지지점에 닿기 전에 끝난다고 하자. 연주자는 다른 베이스에 이 현을 걸었을 때의 소리를 무척 좋아할 수 있다. 필요한 권선 길이와 실제 현의 치수를 확인했다면, 이 현을 해당 악기에 장착할 수 있는지는 합주 전에 판단할 수 있다.</p>
+<p>정확한 사양은 바로 이럴 때 가장 큰 힘을 발휘한다. 맞지 않는 부품을 걸러 내고, 같은 수리 결과를 재현하며, 고객이 공방에 약속을 지켜 달라고 요구할 근거가 된다. 질문이 명확하고 답을 확인할 방법이 있을 때 사양을 믿고 결정할 수 있다.</p>
+<p>이제 첫 장면의 수리점에서 건넬 답은 짧다. 어느 현의 몇 번째 프렛에서 잴까요? 그러면 수리 기사가 높이를 맞추고, 연주자는 자신이 가장 세게 현을 칠 때도 음이 제대로 살아 있는지 판단할 수 있다.</p>
+</section>
+<section id="s16"><h2>16. 넥 접합부에서 이어지는 질문</h2>
+<p>볼트 개수는 사양표 한 칸에 쓰기 좋다. 하중이 접합부를 통해 전달되는 경로를 알려면 더 살펴볼 것이 있다. 어느 면과 어느 면이 맞닿는가? 접합부의 어느 지점에 체결력이 작용하는가? 미리 정한 하중을 가했을 때 움직임이 생기는지 어떻게 확인할까?</p>
+<p>B01 「Neck Joint Load Paths and Mechanical Coupling」에서는 이 질문들을 다룬다. 접촉면을 표시한 도면과 측정 방법 제안에서 출발한다. 서스테인에 관한 결론까지 내리려면 별도의 검증이 더 필요하다.</p>
+</section>
+<h2>외부 문헌과 확인 범위</h2><p>셋업 기준 [1–2], 측정학 [3], 사회 이론 [4–6], 현의 역학 [7–9], 픽업 자료 [10–13], 각 논문의 연구 대상에 한정한 실증 연구 [14–17], 청취 시험 방법론 [18]을 선별해 검토했다. 제조사 사례는 인용한 문서의 적용 범위에 한정한다. 점수 계산 사례와 시험 설계는 RavenForge의 제안이다.</p><div class="refs"><ol>
+<li id="ref-1"><a href="https://support.fender.com/hc/en-us/articles/42584762257819-How-do-I-set-up-my-bass-guitar-properly" lang="en">Fender. How do I set up my bass guitar properly? Intonation, Truss Rod and Action, 9.5–12 inch radius row.</a></li>
+<li id="ref-2"><a href="https://www.hoshinogakki.co.jp/pdf/ibanez/manual/en/eb/ElectricBasses_2007.pdf#page=6" lang="en">Ibanez (2007). Electric Basses, Action, printed p. 3, PDF p. 6.</a></li>
+<li id="ref-3"><a href="https://jcgm.bipm.org/vim/en/2.3.html" lang="en">JCGM 200:2012. International Vocabulary of Metrology, 3rd edition, § 2.3, Measurand, notes 1 and 3.</a></li>
+<li id="ref-4"><a href="https://www.marxists.org/archive/marx/works/1867-c1/ch01.htm#S4" lang="en">Karl Marx (1867). Capital, vol. I, ch. 1, § 4, The Fetishism of Commodities and the Secret Thereof. English translation.</a></li>
+<li id="ref-5"><a href="https://www.annualreviews.org/content/journals/10.1146/annurev.soc.24.1.313" lang="en">Wendy Nelson Espeland &amp; Mitchell L. Stevens (1998). Commensuration as a Social Process. Annual Review of Sociology 24, 313–343, abstract.</a></li>
+<li id="ref-6"><a href="https://doi.org/10.23943/princeton/9780691208411.003.0001" lang="en">Theodore M. Porter (2020 edition). Trust in Numbers. Introduction, Cultures of Objectivity, pp. 3–8, abstract.</a></li>
+<li id="ref-7"><a href="https://liutaiomottola.com/formulae/tension.htm" lang="en">R. M. Mottola. Pitch (Frequency of Vibration), String Tension, String Length, and String Weight. SI equation and variable definitions.</a></li>
+<li id="ref-8"><a href="https://newt.phys.unsw.edu.au/jw/notes.html" lang="en">UNSW Sydney, Music Acoustics. Note names, MIDI numbers and frequencies. Frequency ratios in equal temperament.</a></li>
+<li id="ref-9"><a href="https://ghsrep.net/uploads/2/2/2/5/22258814/2020-ghs-bass-guitar-tension.pdf#page=6" lang="en">GHS Strings (2020). String Tension Guide for Bass Guitar, pp. 3 and 6. Bass Boomers, DYB105 and DYB105X, unit weight and E1 columns.</a></li>
+<li id="ref-10"><a href="https://www.dimarzio.com/pickups/p-bass-hum-canceling/sixties-p" lang="en">DiMarzio. Sixties P. Specifications, Resistance and Output.</a></li>
+<li id="ref-11"><a href="https://www.dimarzio.com/pickups/p-bass-hum-canceling/relentless-p" lang="en">DiMarzio. Relentless P. Specifications, Resistance and Output.</a></li>
+<li id="ref-12"><a href="https://www.dimarzio.com/node/3362" lang="en">DiMarzio. Does a pickup’s DC resistance indicate tonal response or output? Explanation of relative output in mV.</a></li>
+<li id="ref-13"><a href="https://www.schematicsforfree.com/files/Audio/Circuits/Musician/Instruments/Guitars/The%20Secrets%20of%20Electric%20Guitar%20Pickups%20by%20Helmuth%20E.%20W%202003.pdf#page=3" lang="en">Helmuth E. W. Lemme. The Secrets of Electric Guitar Pickups. Figs. 3–5, passive pickups and external load. Archived copy.</a></li>
+<li id="ref-14"><a href="https://josephcurtinstudios.com/wp-content/uploads/2017/05/Soloist-evaluations-PNAS-2014.pdf#page=4" lang="en">Claudia Fritz et al. (2014). Soloist evaluations of six Old Italian and six new violins. PNAS 111, 7224–7229. Abstract, Table 2, Old or New? and supporting information, Old Versus New Guesses.</a></li>
+<li id="ref-15"><a href="https://pure.manchester.ac.uk/ws/portalfiles/portal/82600768/JASA_03561_R1.pdf" lang="en">Samuele Carcagno et al. (2018). Effect of back wood choice on the perceived quality of steel-string acoustic guitars. JASA 144, 3533–3547, §§ II, V and VI, Fig. 6. Accepted manuscript.</a></li>
+<li id="ref-16"><a href="https://www.nature.com/articles/s41598-018-24528-3.pdf#page=2" lang="en">Gökhan Aydogan et al. (2018). Overcoming Bias. Scientific Reports 8, 6229, Fig. 1B and Behavioral Analysis.</a></li>
+<li id="ref-17"><a href="https://www.nature.com/articles/s41598-018-26663-3" lang="en">Gökhan Aydogan et al. (2018). Author Correction to Overcoming Bias, Fig. 2b and 2d.</a></li>
+<li id="ref-18"><a href="https://aes.org/publications/elibrary-page/?id=3839" lang="en">David Clark (1982). High-Resolution Subjective Testing Using a Double-Blind Comparator. Journal of the Audio Engineering Society 30(5), 330–338, abstract.</a></li>
+</ol></div>
+<h2>관련 RavenForge 연구</h2><ul>
+<li><a href="../B07/ko.html">B07 · 완성 악기의 출고는 누가 승인하는가?</a></li>
+<li><a href="../legacy-2026-09-08-sound/ko.html">B02 · 음악적 목표를 설계 요구사항으로 옮기는 방법</a></li>
+<li><a href="../L13/ko.html">L13 · 매개로서의 기술</a></li>
+<li><a href="../legacy-2026-09-10-sound/ko.html">A04 · 패시브 픽업의 전기적 부하</a></li>
+</ul><aside class="box"><strong>완료와 미완료</strong>문헌 검토와 수치 대조를 마치고 비교 기록지와 제품 소개 문구 예시를 작성했다. 이번 연구에서 악기 실측, 청취 시험과 연주자 시험은 새로 진행하지 않았다. RavenForge 모델에 어떤 스케일, 현 높이, 픽업이 더 적합한지도 아직 결정하지 않았다.</aside>
+<footer class="foot">RAVENFORGE / L12 · 2026-12-24 · v1.0 · <a href="../../ko.html#research">연구 목록</a> · <a href="#top">맨 위로</a></footer>
+</main></body></html>
