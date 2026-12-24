@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="de" lang="de" width="1280" height="740" viewBox="0 0 1280 740" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, sans-serif">
+<title id="title">Ausgangsspannung, hörbarer Unterschied und Vorliebe</title>
+<desc id="desc">Die Ausgangsspannung bei gleicher Eingangsverstärkung und reproduzierbarer Anregung messen. Beim ABX-Blindtest dieselben pegelgleichen Aufnahmen einsetzen und X zufällig zuweisen. Treffer und Versuchszahl erfassen. Beim Spieltest dieselbe Aufgabe gleich oft in der Reihenfolge AB und BA stellen. Wahl und Grund festhalten.</desc>
+<rect x="0" y="0" width="1280" height="740" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="35" y="24" width="7" height="24" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<text id="txt212" x="55" y="44" font-size="20" fill="#245579" font-weight="700" text-anchor="start">RAVENFORGE   /   L12   ·   VERGLEICHE</text>
+<text id="txt213" x="1245" y="44" font-size="20" fill="#435f73" font-weight="400" text-anchor="end">Versuchsplan · noch keine Ergebnisse</text>
+<text id="txt214" x="35" y="101" font-size="37" fill="#27313a" font-weight="700" text-anchor="start">Ausgangsspannung, hörbarer Unterschied und Vorliebe</text>
+<path d="M35 126H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt215" x="55" y="172" font-size="23" fill="#435f73" font-weight="700" text-anchor="start">Fragestellung</text>
+<text id="txt216" x="461" y="172" font-size="23" fill="#435f73" font-weight="700" text-anchor="start">Bedingungen und Ablauf</text>
+<text id="txt217" x="998" y="172" font-size="23" fill="#435f73" font-weight="700" text-anchor="start">Protokoll</text>
+<rect x="35" y="194" width="1210" height="144" rx="7" fill="#f2f7fb" stroke="none" stroke-width="0"/>
+<rect x="973" y="194" width="272" height="144" rx="7" fill="#e5f0f8" stroke="none" stroke-width="0"/>
+<g transform="translate(94 248)">
+<rect x="-32" y="-25" width="64" height="45" rx="4" fill="#ffffff" stroke="#245579" stroke-width="3"/>
+<path d="M-23 -3Q0 -27 23 -3M-11 26H11M0 20V26" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0 10L14 -10" stroke="#9d1c20" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="10" r="3.4" fill="#9d1c20" stroke="none" stroke-width="0"/>
+</g>
+<text id="txt218" x="150" y="257" font-size="25" fill="#245579" font-weight="700" text-anchor="start">Elektrisches Signal</text>
+<text id="txt219" x="56" y="312" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Wie stark ist das Signal?</text>
+<path d="M437 210V322" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt220" x="461" y="257.0" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Eingangsverstärkung konstant halten.</text>
+<text id="txt221" x="461" y="291.0" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Die Saite reproduzierbar anregen.</text>
+<text id="txt222" x="998" y="274.0" font-size="22" fill="#245579" font-weight="700" text-anchor="start">Spannung in Volt</text>
+<rect x="35" y="346" width="1210" height="144" rx="7" fill="#f8fafc" stroke="none" stroke-width="0"/>
+<rect x="973" y="346" width="272" height="144" rx="7" fill="#e5f0f8" stroke="none" stroke-width="0"/>
+<g transform="translate(94 400)">
+<path d="M-28 7V-4C-28 -39 28 -39 28 -4V7" stroke="#245579" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-31" y="-5" width="14" height="30" rx="4" fill="#ffffff" stroke="#245579" stroke-width="3"/>
+<rect x="17" y="-5" width="14" height="30" rx="4" fill="#ffffff" stroke="#245579" stroke-width="3"/>
+<path d="M-8 6V14M0 0V20M8 6V14" stroke="#9d1c20" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text id="txt223" x="150" y="409" font-size="25" fill="#245579" font-weight="700" text-anchor="start">Blindhörtest</text>
+<text id="txt224" x="56" y="464" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Ist der Unterschied hörbar?</text>
+<path d="M437 362V474" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt225" x="461" y="392.0" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Dieselben Aufnahmen im Pegel angleichen.</text>
+<text id="txt226" x="461" y="426.0" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Im ABX-Test X zufällig A oder B zuordnen.</text>
+<text id="txt227" x="461" y="460.0" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Die Testperson bestimmt, ob X gleich A oder B ist.</text>
+<text id="txt228" x="998" y="408.5" font-size="22" fill="#245579" font-weight="700" text-anchor="start">Richtige Antworten</text>
+<text id="txt229" x="998" y="443.5" font-size="22" fill="#245579" font-weight="700" text-anchor="start">von allen Versuchen</text>
+<rect x="35" y="498" width="1210" height="144" rx="7" fill="#f2f7fb" stroke="none" stroke-width="0"/>
+<rect x="973" y="498" width="272" height="144" rx="7" fill="#e5f0f8" stroke="none" stroke-width="0"/>
+<g transform="translate(94 552)">
+<path d="M-30 -16H30V18H-30Z" stroke="#245579" stroke-width="3" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-32 -10H32" stroke="#245579" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-32 -3H32" stroke="#245579" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-32 4H32" stroke="#245579" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-32 11H32" stroke="#245579" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-12 -15V17M11 -15V17" stroke="#245579" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-21" cy="-3" r="5" fill="#9d1c20" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="0" cy="4" r="5" fill="#9d1c20" stroke="#ffffff" stroke-width="1.8"/>
+<circle cx="20" cy="11" r="5" fill="#9d1c20" stroke="#ffffff" stroke-width="1.8"/>
+</g>
+<text id="txt230" x="150" y="561" font-size="25" fill="#245579" font-weight="700" text-anchor="start">Spieltest</text>
+<text id="txt231" x="56" y="616" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Welcher Bass gefällt besser?</text>
+<path d="M437 514V626" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt232" x="461" y="544.0" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Dieselbe Aufgabe spielen lassen.</text>
+<text id="txt233" x="461" y="578.0" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Die Reihenfolgen AB und BA gleich oft einsetzen.</text>
+<text id="txt234" x="461" y="612.0" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Die Haptik kann die Wahl beeinflussen.</text>
+<text id="txt235" x="998" y="560.5" font-size="22" fill="#245579" font-weight="700" text-anchor="start">A / B / keine Vorliebe</text>
+<text id="txt236" x="998" y="595.5" font-size="22" fill="#245579" font-weight="700" text-anchor="start">Grund für die Wahl</text>
+<path d="M35 668H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt237" x="35" y="709" font-size="22" fill="#245579" font-weight="700" text-anchor="start">Die ursprünglichen Spannungsmesswerte getrennt von den pegelangepassten Hörbeispielen aufbewahren.</text>
+</svg>

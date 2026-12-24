@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" lang="ko" width="1280" height="675" viewBox="0 0 1280 675" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, sans-serif">
+<title id="title">34인치에서 37인치로 바꾸면 장력은 얼마나 늘어날까?</title>
+<desc id="desc">진동수와 선밀도가 같은 이상적인 현의 정적 장력을 계산했다. 34인치를 100.0%로 두면 35인치 106.0%, 36인치 112.1%, 37인치 118.4%다.</desc>
+<rect x="0" y="0" width="1280" height="675" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="35" y="24" width="7" height="24" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<text id="txt80" x="55" y="44" font-size="20" fill="#245579" font-weight="700" text-anchor="start">RAVENFORGE   /   L12   ·   현의 장력</text>
+<text id="txt81" x="1245" y="44" font-size="20" fill="#435f73" font-weight="400" text-anchor="end">이상적인 현 · 이론값</text>
+<text id="txt82" x="35" y="101" font-size="37" fill="#27313a" font-weight="700" text-anchor="start">34인치에서 37인치로 바꾸면 장력은 얼마나 늘어날까?</text>
+<path d="M35 126H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt83" x="35" y="175" font-size="22" fill="#435f73" font-weight="700" text-anchor="start">진동 길이</text>
+<text id="txt84" x="165" y="175" font-size="22" fill="#435f73" font-weight="700" text-anchor="start">34인치 기준 정적 장력 (%)</text>
+<path d="M165.0 205V543" stroke="#27313a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt85" x="165.0" y="578" font-size="22" fill="#435f73" font-weight="400" text-anchor="middle">0</text>
+<path d="M271.0 205V543" stroke="#bed0df" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt86" x="271.0" y="578" font-size="22" fill="#435f73" font-weight="400" text-anchor="middle">20</text>
+<path d="M377.0 205V543" stroke="#bed0df" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt87" x="377.0" y="578" font-size="22" fill="#435f73" font-weight="400" text-anchor="middle">40</text>
+<path d="M483.0 205V543" stroke="#bed0df" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt88" x="483.0" y="578" font-size="22" fill="#435f73" font-weight="400" text-anchor="middle">60</text>
+<path d="M589.0 205V543" stroke="#bed0df" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt89" x="589.0" y="578" font-size="22" fill="#435f73" font-weight="400" text-anchor="middle">80</text>
+<path d="M695.0 205V543" stroke="#bed0df" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt90" x="695.0" y="578" font-size="22" fill="#435f73" font-weight="700" text-anchor="middle">100</text>
+<path d="M801.0 205V543" stroke="#bed0df" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt91" x="801.0" y="578" font-size="22" fill="#435f73" font-weight="400" text-anchor="middle">120</text>
+<path d="M165 543H801" stroke="#27313a" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt92" x="107" y="256" font-size="27" fill="#27313a" font-weight="700" text-anchor="end">34″</text>
+<rect x="165" y="225" width="530" height="42" rx="0" fill="#245579" stroke="none" stroke-width="0"/>
+<rect x="701.0" y="229" width="122" height="34" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text id="txt93" x="711.0" y="255" font-size="25" fill="#27313a" font-weight="700" text-anchor="start">100.0%</text>
+<text id="txt94" x="107" y="341" font-size="27" fill="#27313a" font-weight="700" text-anchor="end">35″</text>
+<rect x="165" y="310" width="530" height="42" rx="0" fill="#245579" stroke="none" stroke-width="0"/>
+<rect x="695" y="310" width="31.63495" height="42" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<rect x="732.63495" y="314" width="122" height="34" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text id="txt95" x="742.63495" y="340" font-size="25" fill="#27313a" font-weight="700" text-anchor="start">106.0%</text>
+<text id="txt96" x="107" y="426" font-size="27" fill="#27313a" font-weight="700" text-anchor="end">36″</text>
+<rect x="165" y="395" width="530" height="42" rx="0" fill="#245579" stroke="none" stroke-width="0"/>
+<rect x="695" y="395" width="64.18685" height="42" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<rect x="765.18685" y="399" width="122" height="34" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text id="txt97" x="775.18685" y="425" font-size="25" fill="#27313a" font-weight="700" text-anchor="start">112.1%</text>
+<text id="txt98" x="107" y="511" font-size="27" fill="#27313a" font-weight="700" text-anchor="end">37″</text>
+<rect x="165" y="480" width="530" height="42" rx="0" fill="#245579" stroke="none" stroke-width="0"/>
+<rect x="695" y="480" width="97.65571" height="42" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<rect x="798.65571" y="484" width="122" height="34" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<text id="txt99" x="808.65571" y="510" font-size="25" fill="#27313a" font-weight="700" text-anchor="start">118.4%</text>
+<path d="M695 203V545" stroke="#435f73" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<rect x="943" y="200" width="302" height="343" rx="8" fill="#f2f7fb" stroke="#bed0df" stroke-width="1.5"/>
+<text id="txt100" x="970" y="250" font-size="24" fill="#245579" font-weight="700" text-anchor="start">고정 조건</text>
+<text id="txt101" x="970" y="301.0" font-size="23" fill="#27313a" font-weight="400" text-anchor="start">진동수 f</text>
+<text id="txt102" x="970" y="337.0" font-size="23" fill="#27313a" font-weight="400" text-anchor="start">선밀도 μ</text>
+<path d="M970 366H1218" stroke="#bed0df" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt103" x="970" y="415" font-size="24" fill="#245579" font-weight="700" text-anchor="start">계산식</text>
+<text id="txt104" x="970" y="465" font-size="30" fill="#27313a" font-weight="700" text-anchor="start">T = 4μf²L²</text>
+<text id="txt105" x="970" y="511" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">T(L) / T(34″) = (L / 34″)²</text>
+<path d="M35 608H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt106" x="35" y="649" font-size="23" fill="#245579" font-weight="700" text-anchor="start">37인치일 때 장력이 34인치보다 약 18.4% 높다. 연주감은 별도로 확인한다.</text>
+</svg>

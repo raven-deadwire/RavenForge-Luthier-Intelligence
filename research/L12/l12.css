@@ -1,0 +1,66 @@
+/* Typography and framing follow RavenForge L04. */
+*{box-sizing:border-box}
+html{scroll-padding-top:1.2rem}
+body{margin:0;background:#fff;color:#202830;font:16px/1.7 Arial,"Noto Sans KR","Malgun Gothic",sans-serif}
+main{max-width:920px;margin:auto;padding:52px 48px 70px;overflow-wrap:anywhere}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.brand{color:#9d1c20;font-weight:800;font-size:22px;letter-spacing:.05em}
+.kicker,.date{font-size:13px;color:#566370}
+.langs{white-space:nowrap}
+.langs a{display:inline-block;margin-left:6px;padding:5px 10px;border:1px solid #cbd8e5;text-decoration:none;color:#164d73}
+.langs a[aria-current=page]{background:#eaf1f8;font-weight:700;border-color:#376092}
+h1{font-size:34px;color:#27313a;line-height:1.2;margin:28px 0 8px;letter-spacing:-.017em}
+.sub{color:#495e70;font-size:19px;margin:0 0 20px;line-height:1.55}
+.purpose,.box{background:#eaf1f8;border:1px solid #d9e2f3;border-left:4px solid #376092;padding:16px 18px;margin:20px 0}
+.purpose strong,.box strong{display:block;color:#164d73;margin-bottom:5px}
+h2{font-size:23px;color:#325c89;margin:38px 0 13px;line-height:1.35}
+p{margin:0 0 15px}
+a{color:#205880;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:#941a1f}
+:focus-visible{outline:3px solid #a22c25;outline-offset:3px}
+:target{scroll-margin-top:1.5rem}
+.refs li:target{background:#fff2cb}
+.table-wrap{overflow:auto;margin:16px 0 22px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}
+th{background:#e0eaf4;color:#164d73;text-align:left}
+th,td{border:1px solid #cedbea;padding:9px 11px;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.meta th{width:24%}#s11 .decisions td:nth-child(2),#s11 .decisions td:nth-child(3){width:12%;text-align:center;font-variant-numeric:tabular-nums}#s11 .decisions th:first-child{width:38%}.decisions{min-width:530px}.decisions th:first-child{width:20%}
+figure{margin:24px 0}
+figcaption,.tip{font-size:13px;color:#496176;margin-top:8px;line-height:1.6}
+figure a{display:block}
+img{display:block;width:100%;height:auto}
+.pair{display:grid;grid-template-columns:minmax(0,0.822fr) minmax(0,1fr);gap:12px;max-width:540px;margin:auto}
+.pair{align-items:center}
+.wide{max-width:780px;margin:auto}
+.diagram{border:1px solid #d0ddea}
+.zoom{display:inline-block;margin:5px 0;font-size:13px}
+.refs{font-size:13px;line-height:1.6}
+.refs ol{padding-inline-start:2em}
+.refs li{padding:3px 5px;margin-bottom:4px}
+.refs a{overflow-wrap:anywhere}
+details{border-block:1px solid #d1dce8;margin-block:22px;padding:10px 0;color:#234f73}
+summary{cursor:pointer;font-weight:700}
+details ol{font-size:14px;columns:2;column-gap:3em;padding-inline-start:1.5em}
+details li{break-inside:avoid;margin:0 0 9px}
+.download{display:inline-block;background:#184d72;color:white;font-size:15px;font-weight:700;text-decoration:none;padding:9px 15px}
+.download:hover{background:#153951;color:white;text-decoration:underline}
+.foot{font-size:13px;color:#566370;border-top:1px solid #d9e2f3;margin-top:38px;padding-top:15px}
+html:lang(ko) p,html:lang(ko) h2,html:lang(ko) td{word-break:keep-all;overflow-wrap:anywhere}
+html:lang(de) p,html:lang(de) h2{hyphens:auto}
+@media(max-width:720px){
+ main{padding:28px 16px}.top{display:block}.langs{margin-top:12px}.langs a{margin:0 6px 0 0;padding:7px 12px}
+ h1{font-size:28px}h2{font-size:21px}.sub{font-size:17px}.purpose,.box{padding:13px}.meta th{width:30%}
+ td,th{padding:7px 8px}details ol{columns:1}.pair{gap:7px}
+ .decisions{min-width:0;font-size:13px}.decisions th:first-child{width:23%}
+}
+@media print{
+ @page{margin:16mm}
+ body{font-size:10.5pt}main{max-width:none;padding:0}.langs,details,.zoom,.download,.foot a:last-child{display:none}
+ h1{font-size:22pt}h2{font-size:15pt;break-after:avoid}p{orphans:3;widows:3}
+ figure,table,tr,.box,.purpose,.refs li{break-inside:avoid}.pair{max-width:92mm}.wide{max-width:140mm}a{color:inherit}
+ .table-wrap{overflow:visible}table{font-size:9pt}th,td{padding:4pt}figcaption,.tip,.refs{font-size:9pt}
+}
+
+#s5 .decisions th:first-child,#s7 .decisions th:first-child{width:38%}
+#s5 .decisions td,#s7 .decisions td{font-variant-numeric:tabular-nums}
+#s5 tbody tr:first-child td{background:#f4f7fb}

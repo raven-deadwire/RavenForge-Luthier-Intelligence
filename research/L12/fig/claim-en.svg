@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" lang="en" width="1280" height="735" viewBox="0 0 1280 735" role="img" aria-labelledby="title desc" font-family="Arial, Noto Sans CJK KR, Noto Sans KR, Malgun Gothic, sans-serif">
+<title id="title">How much can 37 inches tell us?</title>
+<desc id="desc">The lowest string has a nominal 37-inch scale. For an ideal string at the same frequency and mass per unit length, static tension is about 18.4% higher than at 34 inches. Muting and note definition need separate tests. Player preference is unknown.</desc>
+<rect x="0" y="0" width="1280" height="735" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<rect x="35" y="24" width="7" height="24" rx="0" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<text id="txt26" x="55" y="44" font-size="20" fill="#245579" font-weight="700" text-anchor="start">RAVENFORGE   /   L12   ·   READING A SPEC</text>
+<text id="txt27" x="1245" y="44" font-size="20" fill="#435f73" font-weight="400" text-anchor="end">Lowest string · illustrative example</text>
+<text id="txt28" x="35" y="101" font-size="37" fill="#27313a" font-weight="700" text-anchor="start">How much can 37 inches tell us?</text>
+<path d="M35 126H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt29" x="55" y="171" font-size="23" fill="#435f73" font-weight="700" text-anchor="start">Evidence</text>
+<text id="txt30" x="380" y="171" font-size="23" fill="#435f73" font-weight="700" text-anchor="start">Scope of the claim</text>
+<text id="txt31" x="836" y="171" font-size="23" fill="#435f73" font-weight="700" text-anchor="start">What else do we need?</text>
+<rect x="35" y="193" width="1210" height="108" rx="6" fill="#f2f7fb" stroke="none" stroke-width="0"/>
+<rect x="35" y="193" width="319" height="108" rx="6" fill="#e5f0f8" stroke="none" stroke-width="0"/>
+<g transform="translate(91 248)">
+<rect x="-34" y="-13" width="68" height="31" rx="2" fill="#ffffff" stroke="#245579" stroke-width="3"/>
+<path d="M-27.2 -12v8" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-20.4 -12v15" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-13.600000000000001 -12v8" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-6.800000000000001 -12v15" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M0.0 -12v8" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M6.799999999999997 -12v15" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M13.600000000000001 -12v8" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M20.4 -12v15" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M27.199999999999996 -12v8" stroke="#245579" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-34 -26H34M-26 -32L-34 -26L-26 -20M26 -32L34 -26L26 -20" stroke="#9d1c20" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text id="txt32" x="147" y="256" font-size="23" fill="#245579" font-weight="700" text-anchor="start">Spec sheet</text>
+<text id="txt33" x="380" y="237" font-size="27" fill="#27313a" font-weight="700" text-anchor="start">37 inches</text>
+<text id="txt34" x="380" y="273" font-size="22" fill="#435f73" font-weight="400" text-anchor="start">Nominal scale of the lowest string</text>
+<path d="M812 211V283" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt35" x="836" y="239.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Check the scale for each string</text>
+<text id="txt36" x="836" y="272.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">on the drawing.</text>
+<rect x="35" y="307" width="1210" height="108" rx="6" fill="#f8fafc" stroke="none" stroke-width="0"/>
+<rect x="35" y="307" width="319" height="108" rx="6" fill="#e5f0f8" stroke="none" stroke-width="0"/>
+<g transform="translate(91 362)">
+<path d="M-29 -16V18M29 -16V18" stroke="#245579" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-31 0H31" stroke="#9d1c20" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-29 0Q0 -38 29 0" stroke="#245579" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M-7 17H-29M-21 10L-29 17L-21 24M7 17H29M21 10L29 17L21 24" stroke="#9d1c20" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text id="txt37" x="147" y="370" font-size="23" fill="#245579" font-weight="700" text-anchor="start">Physical model</text>
+<text id="txt38" x="380" y="351" font-size="27" fill="#27313a" font-weight="700" text-anchor="start">About 18.4% more tension</text>
+<text id="txt39" x="380" y="387" font-size="22" fill="#435f73" font-weight="400" text-anchor="start">Static tension compared with 34 inches</text>
+<path d="M812 325V397" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt40" x="836" y="353.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Assume an ideal string. Fix frequency</text>
+<text id="txt41" x="836" y="386.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">and mass per unit length.</text>
+<rect x="35" y="421" width="1210" height="108" rx="6" fill="#f2f7fb" stroke="none" stroke-width="0"/>
+<rect x="35" y="421" width="319" height="108" rx="6" fill="#e5f0f8" stroke="none" stroke-width="0"/>
+<g transform="translate(91 476)">
+<path d="M-34 0h2q3 -14 6 0t5 0t6 0h1" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M14 0h2q3 -14 6 0t5 0t6 0h1" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-11 0H11" stroke="#245579" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-6 -20V20M6 -20V20" stroke="#9d1c20" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text id="txt42" x="147" y="484" font-size="23" fill="#245579" font-weight="700" text-anchor="start">Playing task</text>
+<text id="txt43" x="380" y="465" font-size="27" fill="#27313a" font-weight="700" text-anchor="start">Do low notes sound clear?</text>
+<text id="txt44" x="380" y="501" font-size="22" fill="#435f73" font-weight="400" text-anchor="start">Muting and note definition can differ.</text>
+<path d="M812 439V511" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt45" x="836" y="467.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Test each on the same passage</text>
+<text id="txt46" x="836" y="500.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">and record them separately.</text>
+<rect x="35" y="535" width="1210" height="108" rx="6" fill="#f8fafc" stroke="none" stroke-width="0"/>
+<rect x="35" y="535" width="319" height="108" rx="6" fill="#e5f0f8" stroke="none" stroke-width="0"/>
+<g transform="translate(91 590)">
+<path d="M-22 -25H22Q32 -25 32 -15V11Q32 20 22 20H0L-15 32V20H-22Q-32 20 -32 11V-15Q-32 -25 -22 -25Z" stroke="#245579" stroke-width="3" fill="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-14" cy="-2" r="3.8" fill="#245579" stroke="none" stroke-width="0"/>
+<circle cx="0" cy="-2" r="3.8" fill="#9d1c20" stroke="none" stroke-width="0"/>
+<circle cx="14" cy="-2" r="3.8" fill="#245579" stroke="none" stroke-width="0"/>
+</g>
+<text id="txt47" x="147" y="598" font-size="23" fill="#245579" font-weight="700" text-anchor="start">Player preference</text>
+<text id="txt48" x="380" y="579" font-size="27" fill="#27313a" font-weight="700" text-anchor="start">Which bass feels right?</text>
+<text id="txt49" x="380" y="615" font-size="22" fill="#435f73" font-weight="400" text-anchor="start">Preference is still unknown.</text>
+<path d="M812 553V625" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt50" x="836" y="581.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">Have the player try both basses</text>
+<text id="txt51" x="836" y="614.5" font-size="22" fill="#27313a" font-weight="400" text-anchor="start">and explain their choice.</text>
+<path d="M35 665H1245" stroke="#bed0df" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text id="txt52" x="35" y="706" font-size="23" fill="#245579" font-weight="700" text-anchor="start">Each claim needs its own evidence, from the string specification to the player’s choice.</text>
+</svg>

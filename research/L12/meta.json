@@ -1,0 +1,20 @@
+{
+  "id": "L12",
+  "date": "2026-12-24",
+  "category": "liberal",
+  "ko": {
+    "title": "Against the Fetish of Specification — 사양표의 숫자로 연주자는 어디까지 예측할 수 있을까?",
+    "excerpt": "두 베이스 설명서가 고음현 높이를 똑같이 2.0 mm로 제시한다. 그런데 자를 대는 프렛이 다르다. L12에서는 낮은 A음부터 픽업 출력까지, 사양표의 수치가 어떻게 제품의 장점을 내세우는 문구가 되는지 살펴보고 연주자가 귀와 손으로 느끼는 차이를 검증할 방법을 제안한다.",
+    "link": "research/L12/ko.html"
+  },
+  "en": {
+    "title": "Against the Fetish of Specification — What can a player infer from a number on a spec sheet?",
+    "excerpt": "Two bass manuals both say 2.0 mm. They measure at different frets. From a low A to a pickup’s output, L12 examines how a dimension becomes a sales claim and how to test the part a player can actually hear or feel.",
+    "link": "research/L12/en.html"
+  },
+  "de": {
+    "title": "Against the Fetish of Specification — Was verrät eine Zahl im Datenblatt über das Spielen eines Instruments?",
+    "excerpt": "In zwei Handbüchern für E-Bässe stehen jeweils 2,0 mm. Gemessen wird an unterschiedlichen Bünden. Vom tiefen A bis zum Ausgangspegel eines Tonabnehmers untersucht L12, wie aus einem Messwert ein Verkaufsargument wird und wie sich prüfen lässt, was beim Spielen tatsächlich zu hören oder zu spüren ist.",
+    "link": "research/L12/de.html"
+  }
+}
