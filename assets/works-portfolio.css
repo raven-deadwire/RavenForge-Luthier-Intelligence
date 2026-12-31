@@ -53,6 +53,18 @@ html[lang="ko"] #about-content-works :is(h3, h4, p, a, button, li, time) { word-
 @media (max-width: 480px) {
   .rf-build-gallery { grid-template-columns: minmax(0, 1fr); }
 }
+/* Keep both portrait views uncropped and the foot rails clear of the label. */
+.rf-sabang-project .rf-works-media img { aspect-ratio: auto; }
+.rf-sabang-project .rf-works-media-label { bottom: auto; top: .6rem; }
+@media (max-width: 420px), (min-width: 721px) and (max-width: 950px) {
+  .rf-sabang-project .rf-works-media-label { position: static; display: block; }
+}
+.rf-sabang-project .rf-sabang-setting { display: grid; grid-template-columns: minmax(0, 36%) 1fr; gap: 1rem; align-items: center; text-align: start; background: transparent; color: #774222; font-size: .875rem; font-weight: 600; line-height: 1.55; margin-bottom: .9rem; }
+.rf-sabang-setting img { border: 1px solid var(--rf-line, #cbd2cc); }
+.rf-sabang-setting:is(:hover, :focus-visible) img { border-color: var(--rf-accent, #9a542e); }
+@media (min-width: 721px) {
+  .rf-sabang-project { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+}
 /* The chest photos are portraits. Keep the whole chest and the drawing visible. */
 @media (min-width: 721px) {
   .rf-chest-project { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }

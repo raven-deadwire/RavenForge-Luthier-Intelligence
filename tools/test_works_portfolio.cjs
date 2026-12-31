@@ -48,7 +48,7 @@ async function main() {
     await page.goto(base+({en:'index.html',ko:'ko.html',de:'de.html'}[lang])+'?about=works#about');
     await page.locator('.rf-works-toolbar').waitFor({state:'visible'});
     assert.equal(await page.locator('html').getAttribute('lang'),lang);
-    assert.equal(await page.locator('[data-works-categories]:visible').count(),5);
+    assert.equal(await page.locator('[data-works-categories]:visible').count(),6);
     assert.equal(await page.locator('#works-repairs img').count(),15);
     assert.equal(await page.locator('#about-content-works #works-repairs .rf-repair-photo').count(),15);
     assert.equal(await page.locator('#btn-about-repairs, #about-content-repairs').count(),0);
@@ -63,34 +63,44 @@ async function main() {
       const response=await context.request.get(href);assert.equal(response.status(),200,href);
       if(href.endsWith('.pdf')) assert((await response.body()).subarray(0,5).equals(Buffer.from('%PDF-')));
     }
-    for(const [filter,projects,photos] of [['builds',1,0],['furniture',2,0],['drawings',2,0],['models',3,0],['all',5,15],['repairs',0,15]]) {
+    for(const [filter,projects,photos] of [['builds',1,0],['furniture',3,0],['drawings',2,0],['models',3,0],['all',6,15],['repairs',0,15]]) {
       await page.locator(`[data-works-filter="${filter}"]`).press('Enter');
       assert.equal(await page.locator('[data-works-categories]:visible').count(),projects);
       assert.equal(await page.locator('#works-repairs img:visible').count(),photos);
       assert.equal(await page.locator(`[data-works-filter="${filter}"]`).getAttribute('aria-pressed'),'true');
       if (filter === 'furniture') {
+        const sabang = page.locator('[aria-labelledby="works-sabang-title"]');
+        assert.equal(await sabang.isVisible(), true);
+        const sabangPdf = sabang.locator('a[type="application/pdf"]');
         const chest = page.locator('[aria-labelledby="works-chest-title"]');
         assert.equal(await chest.isVisible(), true);
         const pdf = chest.locator('a[type="application/pdf"]');
-        const checkChest = async locale => {
+        const checkFurniture = async locale => {
           assert.equal(await pdf.textContent(), translations[locale].worksChestPdf.replace(/<[^>]*>/g, ''));
           const detail = chest.locator('[data-works-label="chestJoint"]');
           const image = `assets/works/portfolio/dovetail-${locale}.webp`;
           assert.equal(await detail.getAttribute('data-works-image'), image);
           assert.equal(await detail.locator('img').getAttribute('src'), image);
           const suffix = locale === 'ko' ? '' : '-' + locale;
+          assert.equal(await sabangPdf.textContent(), translations[locale].worksSabangPdf.replace(/<[^>]*>/g, ''));
+          assert.equal(await sabangPdf.getAttribute('hreflang'), locale);
+          assert.equal(await sabangPdf.getAttribute('href'), `assets/works/portfolio/sabangtakja${suffix}.pdf`);
+          assert.equal(await sabang.locator('h4').textContent(), translations[locale].worksSabangTitle);
           assert.equal(await pdf.getAttribute('hreflang'), locale);
           assert.equal(await pdf.getAttribute('href'), `assets/works/portfolio/layers-of-color${suffix}.pdf`);
         };
-        await checkChest(lang);
+        await checkFurniture(lang);
         if (width === 1440) {
           for (const next of ['de', 'ko', 'en', lang]) {
             await page.locator(`#lang-${next === 'ko' ? 'kr' : next}-btn`).click();
-            await checkChest(next);
+            await checkFurniture(next);
           }
         }
-        for (const key of ['chest', 'chestDaily', 'chestJoint']) {
-          const opener = chest.locator(`[data-works-label="${key}"]`);
+        for (const [key, project, expectedWidth] of [
+          ['sabang', sabang, 1122], ['sabangPlants', sabang, 1122],
+          ['chest', chest, 1136], ['chestDaily', chest, 1136], ['chestJoint', chest, 1800]
+        ]) {
+          const opener = project.locator(`[data-works-label="${key}"]`);
           const img = opener.locator('img');
           assert.equal(await img.getAttribute('src'), await opener.getAttribute('data-works-image'));
           await opener.press('Enter');
@@ -99,7 +109,7 @@ async function main() {
           await popup.evaluate(el => el.decode());
           assert.equal(await popup.getAttribute('src'), await img.getAttribute('src'));
           assert.equal(await popup.getAttribute('alt'), await img.getAttribute('alt'));
-          assert.equal(await popup.evaluate(el => el.naturalWidth), key === 'chestJoint' ? 1800 : 1136);
+          assert.equal(await popup.evaluate(el => el.naturalWidth), expectedWidth);
           await page.keyboard.press('Escape');
           await page.locator('#image-popup').waitFor({state:'hidden'});
           assert.equal(await opener.evaluate(el => el === document.activeElement), true);
