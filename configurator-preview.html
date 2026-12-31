@@ -2026,7 +2026,7 @@ const handleOptionChange = (categoryId, optionId) => {
                       {pdfError && <p role="alert" className="text-sm text-red-700 mt-3">{pdfError}</p>}
                       <button 
                         className={`w-full mt-6 text-white font-bold py-4 px-4 rounded-xl transition-all duration-200 shadow-lg flex justify-center items-center uppercase tracking-widest text-sm ${isGeneratingPDF ? 'bg-slate-400 cursor-wait' : 'bg-red-700 hover:bg-red-800 active:transform active:scale-95'}`}
-                        onClick={handleRequestQuote}
+                        data-save-pdf onClick={handleRequestQuote}
                         disabled={isGeneratingPDF}
                       >
                         {isGeneratingPDF ? ui.generatingPDF : ui.savePDF}

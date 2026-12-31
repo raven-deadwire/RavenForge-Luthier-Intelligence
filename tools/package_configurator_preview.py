@@ -3,10 +3,13 @@
 import argparse
 from pathlib import Path
 import zipfile
-from build_configurator_standalone import build
+from build_configurator_standalone import NOTICES, build
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
+    'tools/build_configurator_standalone.py', 'assets/favicon.png', 'assets/apple-touch-icon.png',
+    *['assets/vendor/' + name for name in (*NOTICES, 'react.production.min.js',
+       'react-dom.production.min.js', 'babel.min.js', 'html2pdf.bundle.min.js')],
     'assets/configurator-bass-front-geometry.js', 'tools/extract_bass_front_geometry.py',
     'assets/configurator-materials/native-v15.json', 'docs/CONFIGURATOR_DRAWING_AUDIT.md',
     *[str(p.relative_to(ROOT)) for p in sorted((ROOT/'docs/validation/v15').glob('*.jpg'))],
