@@ -48,7 +48,7 @@ async function main() {
     await page.goto(base+({en:'index.html',ko:'ko.html',de:'de.html'}[lang])+'?about=works#about');
     await page.locator('.rf-works-toolbar').waitFor({state:'visible'});
     assert.equal(await page.locator('html').getAttribute('lang'),lang);
-    assert.equal(await page.locator('[data-works-categories]:visible').count(),6);
+    assert.equal(await page.locator('[data-works-categories]:visible').count(),7);
     assert.equal(await page.locator('#works-repairs img').count(),15);
     assert.equal(await page.locator('#about-content-works #works-repairs .rf-repair-photo').count(),15);
     assert.equal(await page.locator('#btn-about-repairs, #about-content-repairs').count(),0);
@@ -63,11 +63,49 @@ async function main() {
       const response=await context.request.get(href);assert.equal(response.status(),200,href);
       if(href.endsWith('.pdf')) assert((await response.body()).subarray(0,5).equals(Buffer.from('%PDF-')));
     }
-    for(const [filter,projects,photos] of [['builds',1,0],['furniture',3,0],['drawings',2,0],['models',3,0],['all',6,15],['repairs',0,15]]) {
+    for(const [filter,projects,photos] of [['builds',1,0],['furniture',3,0],['drawings',3,0],['models',3,0],['all',7,15],['repairs',0,15]]) {
       await page.locator(`[data-works-filter="${filter}"]`).press('Enter');
       assert.equal(await page.locator('[data-works-categories]:visible').count(),projects);
       assert.equal(await page.locator('#works-repairs img:visible').count(),photos);
       assert.equal(await page.locator(`[data-works-filter="${filter}"]`).getAttribute('aria-pressed'),'true');
+      const practice = page.locator('[aria-labelledby="works-practice-title"]');
+      assert.equal(await practice.isVisible(), filter === 'all' || filter === 'drawings');
+      if (filter === 'drawings') {
+        assert.equal(await page.locator('[data-works-categories]:visible').first().getAttribute('aria-labelledby'), 'works-practice-title');
+        const checkDrawings = async locale => {
+          const pdf = practice.locator('a[type="application/pdf"]');
+          const suffix = locale === 'ko' ? '' : '-' + locale;
+          assert.equal(await pdf.getAttribute('href'), `assets/works/portfolio/practice-room-revh${suffix}.pdf`);
+          assert.equal(await pdf.getAttribute('hreflang'), locale);
+          assert.equal(await practice.locator('h4').textContent(), translations[locale].worksPracticeTitle);
+        };
+        await checkDrawings(lang);
+        if (width === 1440) {
+          for (const next of ['de', 'ko', 'en', lang]) {
+            await page.locator(`#lang-${next === 'ko' ? 'kr' : next}-btn`).click();
+            await checkDrawings(next);
+          }
+        }
+        for (const [key, file, w, h] of [
+          ['practiceStool', 'rest01', 1400, 1750],
+          ['practiceCabinet', 'a09', 1600, 1000]
+        ]) {
+          const opener = practice.locator(`[data-works-label="${key}"]`);
+          const src = `assets/works/portfolio/${file}-revh.webp`;
+          assert.equal(await opener.getAttribute('data-works-image'), src);
+          assert.equal(await opener.locator('img').getAttribute('src'), src);
+          await opener.press('Enter');
+          await page.locator('#image-popup').waitFor({state:'visible'});
+          const popup = page.locator('#popup-img');
+          await popup.evaluate(el => el.decode());
+          assert.equal(await popup.getAttribute('src'), src);
+          assert.equal(await popup.getAttribute('alt'), await opener.locator('img').getAttribute('alt'));
+          assert.deepEqual(await popup.evaluate(el => [el.naturalWidth, el.naturalHeight]), [w,h]);
+          await page.keyboard.press('Escape');
+          await page.locator('#image-popup').waitFor({state:'hidden'});
+          assert.equal(await opener.evaluate(el => el === document.activeElement), true);
+        }
+      }
       if (filter === 'furniture') {
         const sabang = page.locator('[aria-labelledby="works-sabang-title"]');
         assert.equal(await sabang.isVisible(), true);
@@ -185,6 +223,9 @@ async function main() {
   for(const [lang,file,marker] of [['de','de.html','Vergrößern'],['ko','ko.html','크게 보기']]) {
     await staticPage.goto(base+file);
     for(const button of await staticPage.locator('[data-works-image]').all()) assert((await button.getAttribute('aria-label')).includes(marker));
+    const practicePdf = staticPage.locator('[aria-labelledby="works-practice-title"] a[type="application/pdf"]');
+    assert.equal(await practicePdf.getAttribute('hreflang'), lang);
+    assert.equal(await practicePdf.getAttribute('href'), `assets/works/portfolio/practice-room-revh${lang === 'ko' ? '' : '-' + lang}.pdf`);
     const joint = staticPage.locator('[data-works-label="chestJoint"]');
     assert.equal(await joint.getAttribute('data-works-image'), `assets/works/portfolio/dovetail-${lang}.webp`);
     assert.equal(await joint.locator('img').getAttribute('src'), await joint.getAttribute('data-works-image'));

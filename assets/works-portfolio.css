@@ -77,6 +77,19 @@ html[lang="ko"] #about-content-works :is(h3, h4, p, a, button, li, time) { word-
 @media (max-width: 440px) {
   .rf-chest-details { grid-template-columns: minmax(0, 1fr); }
 }
+/* Technical drawings need the whole sheet clear, including the corner notes. */
+.rf-practice-project .rf-works-title { text-wrap: balance; }
+.rf-practice-project .rf-works-media img { aspect-ratio: auto; }
+.rf-practice-project .rf-works-media-label { position: static; display: block; }
+.rf-practice-project .rf-practice-cabinet { display: grid; grid-template-columns: minmax(0, 56%) 1fr; gap: 1rem; align-items: center; margin-bottom: 1rem; text-align: start; font-size: .875rem; color: #774222; font-weight: 600; line-height: 1.5; background: transparent; }
+.rf-practice-cabinet img { border: 1px solid var(--rf-line, #cbd2cc); }
+.rf-practice-cabinet:is(:hover, :focus-visible) img { border-color: var(--rf-accent, #9a542e); }
+@media (min-width: 721px) {
+  .rf-practice-project { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+}
+@media (max-width: 420px), (min-width: 721px) and (max-width: 950px) {
+  .rf-practice-project .rf-practice-cabinet { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+}
 @media print {
   .rf-works-toolbar, .rf-works-media-label { display: none; }
   .rf-works-card { break-inside: avoid; }
