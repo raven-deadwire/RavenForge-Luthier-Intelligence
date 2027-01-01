@@ -77,18 +77,44 @@ html[lang="ko"] #about-content-works :is(h3, h4, p, a, button, li, time) { word-
 @media (max-width: 440px) {
   .rf-chest-details { grid-template-columns: minmax(0, 1fr); }
 }
-/* Technical drawings need the whole sheet clear, including the corner notes. */
-.rf-practice-project .rf-works-title { text-wrap: balance; }
-.rf-practice-project .rf-works-media img { aspect-ratio: auto; }
-.rf-practice-project .rf-works-media-label { position: static; display: block; }
-.rf-practice-project .rf-practice-cabinet { display: grid; grid-template-columns: minmax(0, 56%) 1fr; gap: 1rem; align-items: center; margin-bottom: 1rem; text-align: start; font-size: .875rem; color: #774222; font-weight: 600; line-height: 1.5; background: transparent; }
-.rf-practice-cabinet img { border: 1px solid var(--rf-line, #cbd2cc); }
-.rf-practice-cabinet:is(:hover, :focus-visible) img { border-color: var(--rf-accent, #9a542e); }
-@media (min-width: 721px) {
-  .rf-practice-project { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+/* Three alternatives for one graduation project. Keep all drawing labels in view. */
+.rf-works-card.rf-practice-project { display: block; padding: clamp(1rem, 2.6vw, 2.1rem); }
+.rf-proposal-intro { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-bottom: 1.55rem; }
+.rf-proposal-intro .rf-works-stage { display: inline-block; font-size: .8rem; margin-bottom: .65rem; }
+.rf-proposal-intro .rf-works-title { text-wrap: balance; }
+.rf-proposal-intro .rf-works-description { max-width: 46rem; margin: 0; text-wrap: pretty; }
+.rf-proposal-intro .rf-works-links { margin: 0; flex-shrink: 0; }
+.rf-proposal-intro .rf-works-links a { color: #fff; background: #19453f; padding: .65rem 1rem; line-height: 1.5; text-decoration: none; }
+.rf-proposal-intro .rf-works-links a:is(:hover, :focus-visible) { color: #fff; background: #774222; }
+.rf-proposals { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.7rem); }
+.rf-proposals > li { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.rf-proposals .rf-works-media { border: 1px solid var(--rf-line, #cbd2cc); }
+.rf-proposals .rf-works-media img { aspect-ratio: 15 / 13; }
+.rf-proposals .rf-works-media-label { position: static; display: block; padding: .58rem; font-size: .82rem; background: #283b3b; }
+.rf-proposals .rf-works-media:is(:hover, :focus-visible) .rf-works-media-label { background: #774222; }
+#about-content-works .rf-proposals h5 { margin: 1.15rem 0 .5rem; letter-spacing: -.02em; font-size: 1.17rem; font-weight: 600; line-height: 1.45; }
+.rf-proposals p { font-size: .93rem; line-height: 1.75; margin: 0 0 1rem; text-wrap: pretty; }
+.rf-proposals .rf-proposal-check { color: #485855; border-top: 1px solid var(--rf-line, #cbd2cc); padding-top: .8rem; font-size: .85rem; margin: auto 0 0; }
+@media (max-width: 950px) {
+  .rf-proposal-intro { flex-direction: column; align-items: flex-start; }
 }
-@media (max-width: 420px), (min-width: 721px) and (max-width: 950px) {
-  .rf-practice-project .rf-practice-cabinet { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+@media (max-width: 800px) {
+  .rf-proposals { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+  .rf-proposals > li { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); column-gap: 1.25rem; }
+  .rf-proposals .rf-works-media { grid-row: 1 / 4; align-self: start; }
+  #about-content-works .rf-proposals h5 { margin-top: 0; }
+}
+@media (max-width: 580px) {
+  .rf-proposals > li { display: flex; }
+  #about-content-works .rf-proposals h5 { margin-top: 1rem; }
+}
+.rf-proposals .rf-works-media-label, .rf-proposal-intro .rf-works-links a { font-family: 'Roboto', 'Noto Sans KR', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 801px) {
+    .rf-proposals { row-gap: 0; }
+    .rf-proposals > li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    .rf-proposals .rf-proposal-check { margin-top: 0; }
+  }
 }
 @media print {
   .rf-works-toolbar, .rf-works-media-label { display: none; }

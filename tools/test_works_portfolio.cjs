@@ -74,8 +74,10 @@ async function main() {
         assert.equal(await page.locator('[data-works-categories]:visible').first().getAttribute('aria-labelledby'), 'works-practice-title');
         const checkDrawings = async locale => {
           const pdf = practice.locator('a[type="application/pdf"]');
-          const suffix = locale === 'ko' ? '' : '-' + locale;
-          assert.equal(await pdf.getAttribute('href'), `assets/works/portfolio/practice-room-revh${suffix}.pdf`);
+          assert.equal(await pdf.getAttribute('href'), `assets/works/portfolio/graduation-proposals-${locale}.pdf`);
+          assert.deepEqual(await practice.locator('h5').allTextContents(),
+            ['Stool', 'Cabinet', 'Till'].map(name => translations[locale][`worksPractice${name}Title`]));
+          assert.equal(await practice.locator('.rf-proposal-check').count(), 3);
           assert.equal(await pdf.getAttribute('hreflang'), locale);
           assert.equal(await practice.locator('h4').textContent(), translations[locale].worksPracticeTitle);
         };
@@ -87,11 +89,12 @@ async function main() {
           }
         }
         for (const [key, file, w, h] of [
-          ['practiceStool', 'rest01', 1400, 1750],
-          ['practiceCabinet', 'a09', 1600, 1000]
+          ['practiceStool', 'rest01', 1500, 1300],
+          ['practiceCabinet', 'a09', 1500, 1300],
+          ['practiceTill', 'pt01', 1500, 1300]
         ]) {
           const opener = practice.locator(`[data-works-label="${key}"]`);
-          const src = `assets/works/portfolio/${file}-revh.webp`;
+          const src = `assets/works/portfolio/proposal-${file}.webp`;
           assert.equal(await opener.getAttribute('data-works-image'), src);
           assert.equal(await opener.locator('img').getAttribute('src'), src);
           await opener.press('Enter');
@@ -225,7 +228,7 @@ async function main() {
     for(const button of await staticPage.locator('[data-works-image]').all()) assert((await button.getAttribute('aria-label')).includes(marker));
     const practicePdf = staticPage.locator('[aria-labelledby="works-practice-title"] a[type="application/pdf"]');
     assert.equal(await practicePdf.getAttribute('hreflang'), lang);
-    assert.equal(await practicePdf.getAttribute('href'), `assets/works/portfolio/practice-room-revh${lang === 'ko' ? '' : '-' + lang}.pdf`);
+    assert.equal(await practicePdf.getAttribute('href'), `assets/works/portfolio/graduation-proposals-${lang}.pdf`);
     const joint = staticPage.locator('[data-works-label="chestJoint"]');
     assert.equal(await joint.getAttribute('data-works-image'), `assets/works/portfolio/dovetail-${lang}.webp`);
     assert.equal(await joint.locator('img').getAttribute('src'), await joint.getAttribute('data-works-image'));
